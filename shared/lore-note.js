@@ -88,6 +88,15 @@ const loreNotes = {
       text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe despre plante rătăcind prin grădini și pajiști, prin bucătăriile bunicilor și prin aburul oalelor care fierb încet pe foc. Niciun fir de rozmarin nu poate lua locul grijii unui medic, iar nu orice plantă se potrivește oricărui trup, oricărui tratament sau unei sarcini, așa că ai grijă la flacără, păstrează aceste vrăji pentru reflecție și încântare, iar grijile legate de sănătate, minte, lege și bani du-le la un specialist calificat.",
     },
   },
+  ursitoare: {
+    picture: "ursitoare.svg",
+    title: "A word from the Ursitoare",
+    text: "This guide is intended for cosmic inspiration and entertainment, rather than a professional or scholarly review. We have gathered its lore on the third night after many a birth, spinning the thread of fate beside village cradles and listening to grandmothers whisper their descântece over glasses of unstarted water. Not even we can weave a cure into a clove of garlic, so if a sudden malaise will not pass, keep these charms for reflection and delight, and carry matters of body, mind, law and coins to a qualified professional.",
+    ro: {
+      title: "Un cuvânt de la Ursitoare",
+      text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe în a treia noapte de după multe nașteri, torcând firul sorții lângă leagănele de la sat și ascultând bunicile cum își șoptesc descântecele deasupra paharelor cu apă neîncepută. Nici măcar noi nu putem țese un leac într-un cățel de usturoi, așa că, dacă o stare de rău nu trece, păstrează aceste descântece pentru reflecție și încântare, iar grijile legate de sănătate, minte, lege și bani du-le la un specialist calificat.",
+    },
+  },
 };
 
 // Pages under /ro/ have <html lang="ro">: their notes speak Romanian where a translation exists

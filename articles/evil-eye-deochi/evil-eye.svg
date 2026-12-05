@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
+<title>A golden eye turning away the evil eye</title>
+<style>
+.ring{transform-box:view-box;transform-origin:300px 160px;animation:turn 120s linear infinite}
+.aura{animation:breathe 7s ease-in-out infinite}
+.rays{animation:glow 4s ease-in-out infinite}
+.iris{animation:look 9s ease-in-out infinite}
+.braid{transform-box:view-box;transform-origin:92px 0;animation:sway 6s ease-in-out infinite}
+.thread{animation:drift 7s ease-in-out infinite}
+.glance{animation:glance 1.6s linear infinite}
+.tw{animation:tw 3.6s ease-in-out infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{opacity:.6}}
+@keyframes glow{50%{opacity:.45}}
+@keyframes look{0%,30%,100%{transform:translateX(0)}40%,55%{transform:translateX(-10px)}65%,80%{transform:translateX(10px)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes drift{50%{transform:translateY(-4px)}}
+@keyframes glance{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<radialGradient id="aura"><stop offset="0" stop-color="#4f78e0" stop-opacity="0.55"/><stop offset="0.5" stop-color="#7f60d9" stop-opacity="0.2"/><stop offset="1" stop-color="#7f60d9" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="320"><stop offset="0" stop-color="#f3dfa6"/><stop offset="0.55" stop-color="#d6b36a"/><stop offset="1" stop-color="#a47e36"/></linearGradient>
+<radialGradient id="white" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#d9c8a3"/></radialGradient>
+<radialGradient id="blue" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#3a64c8"/><stop offset="1" stop-color="#16307e"/></radialGradient>
+<radialGradient id="pale" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#b4dcf6"/><stop offset="1" stop-color="#5f9edb"/></radialGradient>
+<linearGradient id="garlic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf3e4"/><stop offset="0.55" stop-color="#ecccd2"/><stop offset="1" stop-color="#b6809f"/></linearGradient>
+<path id="spark" d="M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z"/>
+<!-- The almond of the eye, used to fill it and to keep the wandering iris inside its lids -->
+<path id="almond" d="M170 160Q300 60 430 160Q300 260 170 160Z"/>
+<clipPath id="lids"><use href="#almond"/></clipPath>
+
+<!-- A bulb of red garlic, drawn around 0,0 -->
+<g id="bulb">
+<path d="M0 -26Q-2 -34 2 -42" fill="none" stroke="url(#gold)" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M0 -26C-16 -21 -24 -5 -19 9C-14 22 14 22 19 9C24 -5 16 -21 0 -26Z" fill="url(#garlic)" stroke="url(#gold)" stroke-width="1.4"/>
+<path d="M0 -24Q-10 -4 -6 19M0 -24Q10 -4 6 19M0 -25V20" fill="none" stroke="#a47e36" stroke-width="0.9" stroke-opacity="0.7"/>
+<path d="M-6 20l-2 5M-2 21l-1 5M2 21l1 5M6 20l2 5" fill="none" stroke="url(#gold)" stroke-width="1.1" stroke-linecap="round"/>
+</g>
+</defs>
+
+<circle class="aura" cx="300" cy="160" r="160" fill="url(#aura)"/>
+<circle class="ring" cx="300" cy="160" r="142" fill="none" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0.1 7"/>
+<circle cx="300" cy="160" r="122" fill="none" stroke="url(#gold)" stroke-width="0.8" stroke-opacity="0.45" stroke-dasharray="2 6"/>
+
+<!-- Envious glances coming in from every side, stopped at the gold ring -->
+<g fill="none" stroke="#cdb2ec" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 7" stroke-opacity="0.8">
+<path class="glance" d="M18 304L180 232"/>
+<path class="glance" d="M596 150L442 160"/>
+<path class="glance" d="M372 0L334 22"/>
+</g>
+<g fill="url(#gold)">
+<use class="tw" href="#spark" transform="translate(180 232) scale(0.7)"/>
+<use class="tw" style="animation-delay:-1.2s" href="#spark" transform="translate(442 160) scale(0.7)"/>
+<use class="tw" style="animation-delay:-2.4s" href="#spark" transform="translate(334 22) scale(0.6)"/>
+</g>
+
+<!-- Gold rays shining out around the eye -->
+<path class="rays" d="M384.9 111L397 104M215.1 111L203 104M363 84.9L372 74.2M237 84.9L228 74.2M333.5 67.9L338.3 54.7M266.5 67.9L261.7 54.7M300 62V48 M384.9 209L397 216M215.1 209L203 216M363 235.1L372 245.8M237 235.1L228 245.8M333.5 252.1L338.3 265.3M266.5 252.1L261.7 265.3M300 258V272" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+
+<!-- The great eye: an ivory white, and a blue iris ringed like the old glass eye beads, looking from side to side -->
+<use href="#almond" fill="url(#white)"/>
+<g clip-path="url(#lids)">
+<g class="iris">
+<circle cx="300" cy="160" r="52" fill="url(#blue)" stroke="url(#gold)" stroke-width="1.6"/>
+<circle cx="300" cy="160" r="36" fill="#f3eeff"/>
+<circle cx="300" cy="160" r="27" fill="url(#pale)"/>
+<circle cx="300" cy="160" r="15" fill="#0a0416"/>
+<circle cx="300" cy="160" r="44" fill="none" stroke="url(#gold)" stroke-width="0.8" stroke-dasharray="1 4" stroke-opacity="0.8"/>
+<circle cx="292" cy="152" r="5" fill="#fff" fill-opacity="0.85"/>
+</g>
+</g>
+<use href="#almond" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M219.9 123.5L215.7 114.4M246.5 113.2L242.7 100.8M273.2 107.1L271 92.2M300 105V89M326.8 107.1L329 92.2M353.5 113.2L357.3 100.8M380.1 123.5L384.3 114.4 M246.2 207.7L245.1 211.6M300 216V220M353.8 207.7L354.9 211.6" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+
+<!-- A braid of red garlic hanging from a red ribbon, swinging gently -->
+<g class="braid">
+<path d="M92 0C88 40 104 70 90 100C80 126 104 140 98 150" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M92 16C80 6 76 22 92 16C104 6 108 22 92 16Z M92 16L86 30M92 16L98 30" fill="none" stroke="#d0525a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#bulb" transform="translate(98 70)"/>
+<use href="#bulb" transform="translate(84 118) rotate(-12)"/>
+<use href="#bulb" transform="translate(100 164) rotate(10) scale(0.9)"/>
+</g>
+
+<!-- A red thread with a little blue eye bead, the charm tied around a baby's wrist -->
+<g class="thread">
+<path d="M446 296C470 258 520 300 540 268C556 242 520 230 512 252C504 274 548 284 568 252" fill="none" stroke="#d0525a" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="574" cy="246" r="8" fill="url(#blue)" stroke="url(#gold)" stroke-width="1"/>
+<circle cx="574" cy="246" r="5" fill="#f3eeff"/>
+<circle cx="574" cy="246" r="3.2" fill="url(#pale)"/>
+<circle cx="574" cy="246" r="1.6" fill="#0a0416"/>
+</g>
+
+<!-- The crescent moon -->
+<path d="M522 34A20 20 0 0 0 522 74A25 25 0 0 1 522 34Z" fill="url(#gold)"/>
+
+<g fill="#fff">
+<use class="tw" href="#spark" transform="translate(470 112) scale(0.8)"/>
+<use class="tw" style="animation-delay:-1.3s" href="#spark" transform="translate(232 284) scale(0.55)"/>
+<use class="tw" style="animation-delay:-2.6s" href="#spark" transform="translate(150 60) scale(0.45)"/>
+</g>
+<g fill="url(#gold)">
+<use class="tw" style="animation-delay:-0.5s" href="#spark" transform="translate(560 186) scale(0.9)"/>
+<use class="tw" style="animation-delay:-2.3s" href="#spark" transform="translate(40 210) scale(0.7)"/>
+<use class="tw" style="animation-delay:-1.7s" href="#spark" transform="translate(140 262) scale(0.5)"/>
+<use class="tw" style="animation-delay:-3.1s" href="#spark" transform="translate(426 36) scale(0.55)"/>
+<use class="tw" style="animation-delay:-0.9s" href="#spark" transform="translate(480 18) scale(0.4)"/>
+<use class="tw" style="animation-delay:-2s" href="#spark" transform="translate(390 300) scale(0.45)"/>
+</g>
+</svg>

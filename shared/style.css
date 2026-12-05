@@ -1385,7 +1385,7 @@ h3 {
   padding: 10px 22px;
 }
 
-/* The notes from the cauldron, the fairies, the banshees, the elves, the gnomes, the Iele and the Sânziene (lore-note.js): the cookie banner's twin, with a gold drawing at its side.
+/* The notes from the cauldron, the fairies, the banshees, the elves, the gnomes, the Iele, the Sânziene and the Ursitoare (lore-note.js): the cookie banner's twin, with a gold drawing at its side.
    On very short screens it scrolls, so its button can always be reached. */
 .lore-banner {
   display: flex;
@@ -1855,7 +1855,8 @@ h3 {
 /* The Romanian folklore drawings: brooms, doors and bread (articles/romanian-household-superstitions),
    basil, rings, tinsel and wedding bread (articles/romanian-love-superstitions),
    butterflies, birds, bells and funeral bread (articles/butterfly-souls),
-   rosemary, basil, cinnamon, spoons, pots and candles (articles/kitchen-herbs-spells).
+   rosemary, basil, cinnamon, spoons, pots and candles (articles/kitchen-herbs-spells),
+   eyes, garlic, coals, cradles and amulets (articles/evil-eye-deochi).
    Each superstition borrows the .element-entry box of the zodiac elements, with its own object drawn behind the words. */
 .rf-article {
   position: relative;
@@ -1943,4 +1944,18 @@ h3 {
   .rf-entry {
     padding-right: 22px;
   }
+}
+
+/* The words of a descântec: the Romanian incantation, then its English translation (articles/evil-eye-deochi) */
+.element-entry .rf-verse {
+  margin: 8px 0 10px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(214, 179, 106, 0.45);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--gold-light);
+}
+
+.element-entry .rf-verse-translation {
+  color: var(--lilac);
 }
