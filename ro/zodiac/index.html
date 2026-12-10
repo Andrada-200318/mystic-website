@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hartă natală gratuită: calculator pentru zodia solară, lunară și ascendent | Mystic Space</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <meta name="description" content="Află-ți zodia solară, zodia lunară și ascendentul din data, ora și locul nașterii, apoi verifică-ți compatibilitatea în dragoste cu orice zodie. Gratuit și calculat în browserul tău.">
+    <link rel="alternate" hreflang="en" href="https://andrada-200318.github.io/mystic-website/zodiac/">
+    <link rel="alternate" hreflang="ro" href="https://andrada-200318.github.io/mystic-website/ro/zodiac/">
+    <link rel="alternate" hreflang="x-default" href="https://andrada-200318.github.io/mystic-website/zodiac/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/style.css">
+    <link rel="stylesheet" href="../../zodiac/zodiac.css">
+
+    <script src="../../shared/consent.js" defer></script>
+    <script src="../../shared/menu.js" defer></script>
+
+    <script data-goatcounter="https://mystic-space-website.goatcounter.com/count"
+           async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Mystic Space</h1>
+      <nav>
+        <a href="../../">Acasă</a>
+        <details class="nav-menu">
+          <summary>Jocuri mistice</summary>
+          <div class="nav-menu-list">
+            <a href="../tarot/">Tarotul zilei</a>
+            <a href="../wish/">Globul dorințelor</a>
+            <a href="../moon/">Altarul Lunii</a>
+            <a href="../stars/">Țesătorul de stele</a>
+            <a href="../tea/">Frunze de ceai</a>
+            <a href="../tide/">Bazinul mareei</a>
+          </div>
+        </details>
+        <details class="nav-menu is-active">
+          <summary>Zodiac</summary>
+          <div class="nav-menu-list">
+            <a href="../zodiac/" class="active">Soare, Lună și Ascendent</a>
+            <a href="../zodiac/#compatibility">Compatibilitate în dragoste</a>
+            <a href="../chinese-zodiac/">Zodiacul chinezesc</a>
+          </div>
+        </details>
+        <a href="../../articles/">Articole</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="ornament">☾ ✦ ☽</p>
+        <h2>Harta ta natală</h2>
+        <nav class="lang-switch" aria-label="Limba jocului">
+          <a href="../../zodiac/" hreflang="en" lang="en">English</a>
+          <span class="lang-current" aria-current="page">Română</span>
+        </nav>
+        <p>În clipa în care te-ai născut, cerul avea un model care era numai al tău. Spune-ne când și unde ai venit pe lume, iar noi îți vom găsi zodia solară, zodia lunară și ascendentul: inima ta, mareele tale lăuntrice și chipul pe care îl arăți lumii.</p>
+      </section>
+
+      <form class="zodiac-form" id="chartForm" novalidate>
+        <h3>Când și unde te-ai născut?</h3>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Data nașterii</span>
+            <input type="date" id="birthDate" min="1900-01-01" max="2100-12-31" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Ora nașterii</span>
+            <input type="time" id="birthTime">
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" id="unknownTime"> Nu știu ora nașterii</label>
+
+        <div class="field place-field">
+          <label class="field-label" for="birthPlace">Locul nașterii</label>
+          <input type="text" id="birthPlace" placeholder="Începe să scrii numele unei localități" autocomplete="off" spellcheck="false"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="placeList">
+          <ul class="place-list" id="placeList" role="listbox" aria-label="Locuri potrivite" hidden></ul>
+          <p class="place-chosen" id="placeChosen"></p>
+        </div>
+
+        <p class="form-error" id="chartError" role="alert"></p>
+        <button class="redraw" type="submit">Citește stelele</button>
+        <p class="form-note">Harta ta e calculată în browser, iar data și ora nașterii nu sunt trimise nicăieri. Doar locul pe care îl scrii e trimis la <a href="https://open-meteo.com/">Open-Meteo</a>, ca să fie găsit pe hartă.</p>
+      </form>
+
+      <section class="chart" id="chart" hidden>
+        <p class="ornament">✦ ☾ ✦</p>
+        <h2>Cei trei mari ai tăi</h2>
+        <p class="chart-summary" id="chartSummary"></p>
+        <svg class="chart-wheel" id="chartWheel" viewBox="0 0 400 400" role="img"></svg>
+        <div class="placements" id="placements"></div>
+      </section>
+
+      <section class="compat" id="compatibility" aria-labelledby="compatHeading">
+        <p class="ornament">✦ ♡ ✦</p>
+        <h2 id="compatHeading">Compatibilitate în dragoste</h2>
+        <p class="compat-intro">Compară două zodii solare ca să vezi cum se întâlnesc elementele voastre. Alege o zodie sau introdu o zi de naștere, iar noi o vom găsi pentru tine.</p>
+        <div class="compat-pair">
+          <div class="compat-person">
+            <h3>Tu</h3>
+            <label class="field">
+              <span class="field-label">Zodia solară</span>
+              <select id="signA"></select>
+            </label>
+            <label class="field">
+              <span class="field-label">sau ziua ta de naștere</span>
+              <input type="date" id="dateA" min="1900-01-01" max="2100-12-31">
+            </label>
+          </div>
+          <span class="compat-heart" aria-hidden="true">♡</span>
+          <div class="compat-person">
+            <h3>Persoana iubită</h3>
+            <label class="field">
+              <span class="field-label">Zodia solară</span>
+              <select id="signB"></select>
+            </label>
+            <label class="field">
+              <span class="field-label">sau ziua ei de naștere</span>
+              <input type="date" id="dateB" min="1900-01-01" max="2100-12-31">
+            </label>
+          </div>
+        </div>
+        <div class="compat-result" id="compatResult" aria-live="polite" hidden></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="ornament">☾ ✦ ☽</p>
+      <nav class="footer-links">
+        <a href="../../articles/">Articole</a>
+        <a href="../../privacy/">Confidențialitate</a>
+        <button class="footer-button" type="button" data-cookie-settings>Setări cookie-uri</button>
+      </nav>
+      <p class="footer-note">Citirile noastre sunt pentru reflecție și divertisment. Nu înlocuiesc sfaturile medicale, juridice sau financiare.</p>
+      <p class="footer-copy">© 2026 Mystic Space</p>
+    </footer>
+
+    <script src="../../zodiac/zodiac.ro.js"></script>
+    <script src="../../zodiac/zodiac.js"></script>
+  </body>
+</html>

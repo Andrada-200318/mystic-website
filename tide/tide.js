@@ -1,23 +1,58 @@
+// ---------- Every sentence the game writes by itself ----------
+// The Romanian page (ro/tide/) also loads tide.ro.js, which holds the same sentences in Romanian,
+// plus the Romanian words for every treasure.
+
+const words = {
+  phases: ["New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous", "Full Moon", "Waning Gibbous", "Last Quarter", "Waning Crescent"],
+  tides: {
+    spring: { name: "Spring tide", story: "a strong spring tide washed up more treasures than usual, so the sea has a lot to say." },
+    neap: { name: "Neap tide", story: "a gentle neap tide left only a few treasures, so each one matters." },
+    steady: { name: "Steady tide", story: "a steady tide brought a fair handful of treasures to the shore." }
+  },
+  positions: ["What the sea brings", "What it asks of you", "What it carries away"],
+  closings: [
+    "Keep a small token of tonight with you this week, a shell, a stone or a scrap of blue, as a reminder.",
+    "Listen to the waves before you sleep tonight. The rest of the answer may come in a dream.",
+    "The sea always comes back. So will whatever is meant for you."
+  ],
+  tonight: (phaseIndex, tide) => `Tonight's moon: <strong>${words.phases[phaseIndex]}</strong> · <strong>${tide.name}</strong>`,
+  moonTitle: (phaseIndex) => `Tonight's moon: ${words.phases[phaseIndex]}`,
+  mermaidTitle: "The mermaid on her rock",
+  mermaidFull: "The moon is full and the mermaid is singing. Her tears may wash ashore tonight.",
+  mermaidWaiting: (days) => `The mermaid only weeps her pearl tears under a full moon. Next full moon ${days <= 1 ? "tomorrow" : `in ${days} days`}.`,
+  hintStart: "Hold your question in your mind, then call the tide.",
+  hintComing: "Here comes the sea…",
+  hintSweep: "Sweep the wet sand with your finger or mouse to uncover what the tide left behind. You can also tap a mound to dig.",
+  hintTear: "A mermaid's tear! Out on her rock, the mermaid is singing for you.",
+  hintGather: (left) => `Tap a treasure to pick it up. ${left === 1 ? "One more" : `${left} more`} to choose.`,
+  hintDone: "The sea has spoken.",
+  moundLabel: "A mound of wet sand. Dig here",
+  pickLabel: (treasure) => `Pick up the ${treasure.name}`,
+  treasureTitle: (treasure) => "The " + treasure.name,
+  summary: (phaseIndex, tide, brings, asks, away) => {
+    const phase = words.phases[phaseIndex].toLowerCase();
+    const moon = phase.includes("moon") ? phase : `${phase} moon`;
+    return `Under tonight's ${moon}, ${tide.story} The sea brings you ${brings.keyword}, asks you to make room for ${asks.keyword}, and clears the way for ${away.keyword}.`;
+  }
+};
+
+const text = document.documentElement.lang === "ro" && window.tideRo ? window.tideRo : words;
+
 // ---------- Tonight's moon and tide, using the same reckoning as the Moon Altar ----------
 
 const synodicMonth = 29.530588853;
 const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14);
-const phaseNames = ["New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous", "Full Moon", "Waning Gibbous", "Last Quarter", "Waning Crescent"];
 
 const now = new Date();
 const age = (((now.getTime() - knownNewMoon) / 86400000) % synodicMonth + synodicMonth) % synodicMonth;
 const fraction = age / synodicMonth;
-const phaseName = phaseNames[Math.floor(fraction * 8 + 0.5) % 8];
-const isFullMoon = phaseName === "Full Moon";
+const phaseIndex = Math.floor(fraction * 8 + 0.5) % 8;
+const isFullMoon = phaseIndex === 4;
 const daysToFull = Math.round((synodicMonth / 2 - age + synodicMonth) % synodicMonth);
 
 // Spring tides come with the new and full moon, gentle neap tides with the quarter moons
 const tidePull = Math.abs(Math.cos(fraction * 2 * Math.PI));
-const tide = tidePull > 0.7
-  ? { name: "Spring tide", story: "a strong spring tide washed up more treasures than usual, so the sea has a lot to say." }
-  : tidePull < 0.3
-    ? { name: "Neap tide", story: "a gentle neap tide left only a few treasures, so each one matters." }
-    : { name: "Steady tide", story: "a steady tide brought a fair handful of treasures to the shore." };
+const tide = tidePull > 0.7 ? text.tides.spring : tidePull < 0.3 ? text.tides.neap : text.tides.steady;
 const treasureCount = 4 + Math.round(tidePull * 3);
 const tearChance = 0.6;
 
@@ -184,16 +219,16 @@ function starfishPath() {
   return path + "Z";
 }
 
-const positions = [
-  { label: "What the sea brings", key: "brings" },
-  { label: "What it asks of you", key: "asks" },
-  { label: "What it carries away", key: "away" }
-];
+// On the Romanian page, the Romanian words replace the English ones in each treasure
+if (text !== words) {
+  treasures.forEach((treasure, index) => Object.assign(treasure, text.treasures[index]));
+  Object.assign(mermaidTear, text.mermaidTear);
+}
 
-const closings = [
-  "Keep a small token of tonight with you this week, a shell, a stone or a scrap of blue, as a reminder.",
-  "Listen to the waves before you sleep tonight. The rest of the answer may come in a dream.",
-  "The sea always comes back. So will whatever is meant for you."
+const positions = [
+  { label: text.positions[0], key: "brings" },
+  { label: text.positions[1], key: "asks" },
+  { label: text.positions[2], key: "away" }
 ];
 
 // ---------- The scene: sky, moon, sea, the mermaid's rock and the beach ----------
@@ -281,7 +316,7 @@ function drawScene() {
     <rect width="800" height="240" fill="url(#tideSky)"/>
     <g class="scene-stars">${stars}</g>
     <g>
-      <title>Tonight's moon: ${phaseName}</title>
+      <title>${text.moonTitle(phaseIndex)}</title>
       <circle cx="${moon.x}" cy="${moon.y}" r="${moon.r * 3}" fill="url(#tideMoonGlow)" opacity="${fixed(0.25 + illumination * 0.75)}"/>
       <circle class="scene-moon-dark" cx="${moon.x}" cy="${moon.y}" r="${moon.r}"/>
       <path class="scene-moon" d="${lit}"/>
@@ -308,7 +343,7 @@ function drawScene() {
     <g class="glitter">${glitter}</g>
 
     <g class="mermaid" id="mermaid" transform="translate(226 262) scale(1.35) translate(-192 -262)">
-      <title>The mermaid on her rock</title>
+      <title>${text.mermaidTitle}</title>
       <ellipse class="ripple" cx="196" cy="262" rx="78" ry="5"/>
       <path class="rock" d="M126 263L136 238L149 223L164 212L180 207L198 202L217 205L233 215L247 232L257 263Z"/>
       <path class="rock-lit" d="M198 202L217 205L233 215L247 232L257 263L238 263L226 230L212 212Z"/>
@@ -388,7 +423,7 @@ function buryTreasures() {
     button.style.setProperty("--tilt", `${Math.round((Math.random() - 0.5) * 50)}deg`);
     button.style.setProperty("--sand", "1");
     button.style.setProperty("--delay", `${index * 90}ms`);
-    button.setAttribute("aria-label", "A mound of wet sand. Dig here");
+    button.setAttribute("aria-label", text.moundLabel);
     button.innerHTML = `
       <svg class="treasure-art" viewBox="-30 -30 60 60" aria-hidden="true">${treasure.art}</svg>
       <span class="sand-mound" aria-hidden="true"></span>
@@ -415,7 +450,7 @@ function callTide() {
   if (step !== "call") return;
   setStep("sweep");
   callButton.hidden = true;
-  tideHint.textContent = "Here comes the sea…";
+  tideHint.textContent = text.hintComing;
   buryTreasures();
   shore.classList.add("is-under-water");
 
@@ -428,7 +463,7 @@ function callTide() {
     setTimeout(() => shore.classList.remove("is-under-water"), fall * 0.35);
     setTimeout(() => {
       scene.classList.remove("is-wet");
-      tideHint.textContent = "Sweep the wet sand with your finger or mouse to uncover what the tide left behind. You can also tap a mound to dig.";
+      tideHint.textContent = text.hintSweep;
     }, fall * 0.6);
   }, rise + 400);
 }
@@ -445,10 +480,10 @@ function reveal(spot) {
   spot.sand = 0;
   spot.button.style.setProperty("--sand", "0");
   spot.button.classList.add("is-revealed");
-  spot.button.setAttribute("aria-label", `Pick up the ${spot.treasure.name}`);
+  spot.button.setAttribute("aria-label", text.pickLabel(spot.treasure));
   if (step === "sweep") setStep("gather");
   if (spot.treasure.rare) {
-    tideHint.textContent = "A mermaid's tear! Out on her rock, the mermaid is singing for you.";
+    tideHint.textContent = text.hintTear;
     singFor(4500);
   } else {
     updateGatherHint();
@@ -457,7 +492,7 @@ function reveal(spot) {
 
 function updateGatherHint() {
   const left = 3 - picked.length;
-  tideHint.textContent = `Tap a treasure to pick it up. ${left === 1 ? "One more" : `${left} more`} to choose.`;
+  tideHint.textContent = text.hintGather(left);
 }
 
 function singFor(duration) {
@@ -481,7 +516,7 @@ function pick(spot) {
     return;
   }
   setStep("read");
-  tideHint.textContent = "The sea has spoken.";
+  tideHint.textContent = text.hintDone;
   onShore.forEach((other) => {
     if (other.button.disabled) return;
     other.button.disabled = true;
@@ -490,21 +525,16 @@ function pick(spot) {
   setTimeout(showReading, reduceMotion ? 100 : 900);
 }
 
-function moonPhrase() {
-  const lower = phaseName.toLowerCase();
-  return lower.includes("moon") ? lower : `${lower} moon`;
-}
-
 function showReading() {
   readingCards.innerHTML = picked.map((treasure, index) => `
     <div class="reading-entry">
       <p class="reading-entry-position">${positions[index].label}</p>
-      <p class="reading-entry-name">The ${treasure.name}</p>
+      <p class="reading-entry-name">${text.treasureTitle(treasure)}</p>
       <p class="reading-entry-meaning">${treasure[positions[index].key]}</p>
     </div>`).join("");
 
   const [brings, asks, away] = picked;
-  readingSummary.textContent = `Under tonight's ${moonPhrase()}, ${tide.story} The sea brings you ${brings.keyword}, asks you to make room for ${asks.keyword}, and clears the way for ${away.keyword}. ${closings[Math.floor(Math.random() * closings.length)]}`;
+  readingSummary.textContent = `${text.summary(phaseIndex, tide, brings, asks, away)} ${text.closings[Math.floor(Math.random() * text.closings.length)]}`;
 
   reading.hidden = false;
   requestAnimationFrame(() => {
@@ -595,12 +625,10 @@ againButton.addEventListener("click", () => {
 
 // ---------- Tonight ----------
 
-document.getElementById("tideTonight").innerHTML = `Tonight's moon: <strong>${phaseName}</strong> · <strong>${tide.name}</strong>`;
-document.getElementById("tideMermaid").textContent = isFullMoon
-  ? "The moon is full and the mermaid is singing. Her tears may wash ashore tonight."
-  : `The mermaid only weeps her pearl tears under a full moon. Next full moon ${daysToFull <= 1 ? "tomorrow" : `in ${daysToFull} days`}.`;
+document.getElementById("tideTonight").innerHTML = text.tonight(phaseIndex, tide);
+document.getElementById("tideMermaid").textContent = isFullMoon ? text.mermaidFull : text.mermaidWaiting(daysToFull);
 
 drawScene();
 setStep("call");
-tideHint.textContent = "Hold your question in your mind, then call the tide.";
+tideHint.textContent = text.hintStart;
 setInterval(() => { if (step === "call" && !reduceMotion) singFor(3000); }, 15000);

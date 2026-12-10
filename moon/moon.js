@@ -114,7 +114,57 @@ const offerings = {
   ]
 };
 
-const kindLabels = { candle: "Candle", crystal: "Crystal", herb: "Herb" };
+// Every sentence the game writes by itself. The Romanian page (ro/moon/) also loads moon.ro.js,
+// which holds the same sentences in Romanian, plus the Romanian words for every phase and offering.
+const words = {
+  kinds: { candle: "Candle", crystal: "Crystal", herb: "Herb" },
+  moonLabel: (phase, illumination) => `The moon tonight: ${phase.name}, ${illumination}% illuminated`,
+  fullTonight: "Tonight",
+  nextFull: (when, days) => `${when} · in ${days} ${days === 1 ? "day" : "days"}`,
+  themeLine: (phase) => `A time of ${phase.theme.toLowerCase()}`,
+  moonAge: (day) => `Day ${day} of 29.5`,
+  favouredTitle: "Favoured tonight",
+  favouredHidden: ", favoured tonight",
+  hintLit: "The flame is burning. Your ritual has begun",
+  labelLit: "The candle is lit",
+  hintEmpty: "Choose a candle, a crystal and a herb from the offerings below",
+  labelEmpty: "Candle spot, empty",
+  hintMissing: (kinds) => "Your altar still needs " + kinds.map((kind) => "a " + kind).join(" and "),
+  labelNotReady: (candle) => `${candle.name}, not ready to light`,
+  hintReady: "Your altar is ready. Tap the candle to light it",
+  labelLight: (candle) => `Light the ${candle.name}`,
+  keywordList: (a, b, c) => `${a}, ${b} and ${c}`,
+  callsIn: (list) => `your altar calls in ${list}`,
+  clearsWay: (list) => `your altar clears the way for ${list}`,
+  harmonyAll: "Every offering is in harmony with tonight's moon, so your ritual carries extra power.",
+  harmonySome: "The moon smiles on part of your altar, and your own instinct chose the rest.",
+  harmonyNone: "You followed your own instinct tonight rather than the moon's suggestions, and that is a kind of magic too.",
+  summary: (phase, action, harmony) => `Under the ${phase.name}, a time of ${phase.theme.toLowerCase()}, ${action}. ${harmony} ${phase.closing}`,
+  favouredChoice: " Tonight the moon favours this choice.",
+  logToday: (phase) => `You already held a ritual under tonight's ${phase.name}. You are always welcome to hold another.`,
+  logBefore: (phase, when) => `Your last ritual was under the ${phase.name} on ${when}.`,
+  dateLocale: undefined // the visitor's own language
+};
+
+const text = document.documentElement.lang === "ro" && window.moonRo ? window.moonRo : words;
+const kindLabels = text.kinds;
+
+// The English phase name is the phase's id (it is what the browser remembers), so keep it before translating
+const phaseIds = phases.map(function(phase) {
+  return phase.name;
+});
+
+// On the Romanian page, the Romanian words replace the English ones in each phase and offering
+if (text !== words) {
+  phases.forEach(function(phase, index) {
+    Object.assign(phase, text.phases[index]);
+  });
+  Object.keys(offerings).forEach(function(kind) {
+    offerings[kind].forEach(function(item) {
+      Object.assign(item, text.offerings[item.id]);
+    });
+  });
+}
 
 const synodicMonth = 29.530588853;
 const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14);
@@ -139,7 +189,8 @@ const clearButton = document.getElementById("clearButton");
 const now = new Date();
 const age = moonAge(now);
 const fraction = age / synodicMonth;
-const phase = phases[Math.floor(fraction * 8 + 0.5) % 8];
+const phaseIndex = Math.floor(fraction * 8 + 0.5) % 8;
+const phase = phases[phaseIndex];
 
 let choices = { candle: null, crystal: null, herb: null };
 let isLit = false;
@@ -171,25 +222,26 @@ function showMoon() {
   moonLit.setAttribute("d", path);
   litClipPath.setAttribute("d", path);
   moon.style.setProperty("--glow", (0.25 + illumination / 100 * 0.75).toFixed(2));
-  moon.setAttribute("aria-label", `The moon tonight: ${phase.name}, ${illumination}% illuminated`);
+  moon.setAttribute("aria-label", text.moonLabel(phase, illumination));
 
   const daysToFull = (synodicMonth / 2 - age + synodicMonth) % synodicMonth;
   const fullDate = new Date(now.getTime() + daysToFull * dayMs);
   const wholeDays = Math.round(daysToFull);
   let nextFull;
-  if (phase.name === "Full Moon" && (daysToFull < 2 || daysToFull > synodicMonth - 2)) {
-    nextFull = "Tonight";
+  // The Full Moon is the fifth phase (index 4)
+  if (phaseIndex === 4 && (daysToFull < 2 || daysToFull > synodicMonth - 2)) {
+    nextFull = text.fullTonight;
   } else {
-    const when = fullDate.toLocaleDateString(undefined, { day: "numeric", month: "short" });
-    nextFull = `${when} · in ${wholeDays} ${wholeDays === 1 ? "day" : "days"}`;
+    const when = fullDate.toLocaleDateString(text.dateLocale, { day: "numeric", month: "short" });
+    nextFull = text.nextFull(when, wholeDays);
   }
 
-  document.getElementById("moonDate").textContent = now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("moonDate").textContent = now.toLocaleDateString(text.dateLocale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   document.getElementById("phaseName").textContent = phase.name;
-  document.getElementById("phaseTheme").textContent = `A time of ${phase.theme.toLowerCase()}`;
+  document.getElementById("phaseTheme").textContent = text.themeLine(phase);
   document.getElementById("phaseText").textContent = phase.text;
   document.getElementById("moonIllumination").textContent = illumination + "%";
-  document.getElementById("moonAge").textContent = `Day ${Math.floor(age) + 1} of 29.5`;
+  document.getElementById("moonAge").textContent = text.moonAge(Math.floor(age) + 1);
   document.getElementById("nextFull").textContent = nextFull;
 }
 
@@ -297,7 +349,7 @@ function buildOfferings() {
         <button class="offering${favoured ? " is-favoured" : ""}" type="button" data-kind="${kind}" data-id="${item.id}" aria-pressed="false">
           <span class="offering-art offering-art-${kind}">${drawings[kind](item)}</span>
           <span class="offering-name">${item.short}</span>
-          ${favoured ? '<span class="offering-star" title="Favoured tonight">✦</span><span class="visually-hidden">, favoured tonight</span>' : ""}
+          ${favoured ? `<span class="offering-star" title="${text.favouredTitle}">✦</span><span class="visually-hidden">${text.favouredHidden}</span>` : ""}
         </button>`;
     }).join("");
   });
@@ -325,20 +377,17 @@ function updateHint() {
   candleSpot.classList.toggle("is-ready", !candleSpot.disabled);
 
   if (isLit) {
-    altarHint.textContent = "The flame is burning. Your ritual has begun";
-    candleSpot.setAttribute("aria-label", "The candle is lit");
+    altarHint.textContent = text.hintLit;
+    candleSpot.setAttribute("aria-label", text.labelLit);
   } else if (missing.length === 3) {
-    altarHint.textContent = "Choose a candle, a crystal and a herb from the offerings below";
-    candleSpot.setAttribute("aria-label", "Candle spot, empty");
+    altarHint.textContent = text.hintEmpty;
+    candleSpot.setAttribute("aria-label", text.labelEmpty);
   } else if (missing.length > 0) {
-    const names = missing.map(function(kind) {
-      return "a " + kind;
-    });
-    altarHint.textContent = "Your altar still needs " + names.join(" and ");
-    candleSpot.setAttribute("aria-label", choices.candle ? `${choices.candle.name}, not ready to light` : "Candle spot, empty");
+    altarHint.textContent = text.hintMissing(missing);
+    candleSpot.setAttribute("aria-label", choices.candle ? text.labelNotReady(choices.candle) : text.labelEmpty);
   } else {
-    altarHint.textContent = "Your altar is ready. Tap the candle to light it";
-    candleSpot.setAttribute("aria-label", `Light the ${choices.candle.name}`);
+    altarHint.textContent = text.hintReady;
+    candleSpot.setAttribute("aria-label", text.labelLight(choices.candle));
   }
 }
 
@@ -375,26 +424,26 @@ function isFavoured(item) {
 
 function buildSummary() {
   const items = [choices.candle, choices.crystal, choices.herb];
-  const list = `${items[0].keyword}, ${items[1].keyword} and ${items[2].keyword}`;
-  const action = phase.mode === "draw" ? `your altar calls in ${list}` : `your altar clears the way for ${list}`;
+  const list = text.keywordList(items[0].keyword, items[1].keyword, items[2].keyword);
+  const action = phase.mode === "draw" ? text.callsIn(list) : text.clearsWay(list);
   const favouredCount = items.filter(isFavoured).length;
 
   let harmony;
   if (favouredCount === 3) {
-    harmony = "Every offering is in harmony with tonight's moon, so your ritual carries extra power.";
+    harmony = text.harmonyAll;
   } else if (favouredCount > 0) {
-    harmony = "The moon smiles on part of your altar, and your own instinct chose the rest.";
+    harmony = text.harmonySome;
   } else {
-    harmony = "You followed your own instinct tonight rather than the moon's suggestions, and that is a kind of magic too.";
+    harmony = text.harmonyNone;
   }
 
-  return `Under the ${phase.name}, a time of ${phase.theme.toLowerCase()}, ${action}. ${harmony} ${phase.closing}`;
+  return text.summary(phase, action, harmony);
 }
 
 function finishRitual() {
   readingCards.innerHTML = Object.keys(choices).map(function(kind) {
     const item = choices[kind];
-    const favoured = isFavoured(item) ? " Tonight the moon favours this choice." : "";
+    const favoured = isFavoured(item) ? text.favouredChoice : "";
     return `
       <div class="reading-entry">
         <p class="reading-entry-position">${kindLabels[kind]}</p>
@@ -432,11 +481,14 @@ function showRitualLog() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if (!saved) return;
+    // The phase is saved by its English name, so each page can show it in its own language
+    const savedPhase = phases[phaseIds.indexOf(saved.phase)];
+    if (!savedPhase) return;
     if (saved.date === now.toDateString()) {
-      ritualLog.textContent = `You already held a ritual under tonight's ${saved.phase}. You are always welcome to hold another.`;
+      ritualLog.textContent = text.logToday(savedPhase);
     } else {
-      const when = new Date(saved.date).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
-      ritualLog.textContent = `Your last ritual was under the ${saved.phase} on ${when}.`;
+      const when = new Date(saved.date).toLocaleDateString(text.dateLocale, { weekday: "long", day: "numeric", month: "long" });
+      ritualLog.textContent = text.logBefore(savedPhase, when);
     }
   } catch (error) {
     // Storage can be unavailable (e.g. private browsing); the altar still works for this visit
@@ -445,7 +497,7 @@ function showRitualLog() {
 
 function saveRitual() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ date: now.toDateString(), phase: phase.name }));
+    localStorage.setItem(storageKey, JSON.stringify({ date: now.toDateString(), phase: phaseIds[phaseIndex] }));
   } catch (error) {
     // Nothing to remember if storage is unavailable
   }

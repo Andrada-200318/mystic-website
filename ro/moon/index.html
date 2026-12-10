@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Faza Lunii în noaptea asta și ritualul lunar | Mystic Space</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <meta name="description" content="Află în ce fază e Luna în noaptea asta, pregătește-ți altarul cu o lumânare, un cristal și o plantă și primește un ritual simplu, potrivit cu locul Lunii în ciclul ei.">
+    <link rel="alternate" hreflang="en" href="https://andrada-200318.github.io/mystic-website/moon/">
+    <link rel="alternate" hreflang="ro" href="https://andrada-200318.github.io/mystic-website/ro/moon/">
+    <link rel="alternate" hreflang="x-default" href="https://andrada-200318.github.io/mystic-website/moon/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/style.css">
+    <link rel="stylesheet" href="../../moon/moon.css">
+  </head>
+
+    <script src="../../shared/consent.js" defer></script>
+    <script src="../../shared/menu.js" defer></script>
+  
+    <script data-goatcounter="https://mystic-space-website.goatcounter.com/count"
+           async src="//gc.zgo.at/count.js"></script>
+  <body>
+    <header class="site-header">
+      <h1>Mystic Space</h1>
+      <nav>
+        <a href="../../">Acasă</a>
+        <details class="nav-menu is-active">
+          <summary>Jocuri mistice</summary>
+          <div class="nav-menu-list">
+            <a href="../tarot/">Tarotul zilei</a>
+            <a href="../wish/">Globul dorințelor</a>
+            <a href="../moon/" class="active">Altarul Lunii</a>
+            <a href="../stars/">Țesătorul de stele</a>
+            <a href="../tea/">Frunze de ceai</a>
+            <a href="../tide/">Bazinul mareei</a>
+          </div>
+        </details>
+        <details class="nav-menu">
+          <summary>Zodiac</summary>
+          <div class="nav-menu-list">
+            <a href="../zodiac/">Soare, Lună și Ascendent</a>
+            <a href="../zodiac/#compatibility">Compatibilitate în dragoste</a>
+            <a href="../chinese-zodiac/">Zodiacul chinezesc</a>
+          </div>
+        </details>
+        <a href="../../articles/">Articole</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="ornament">☾ ✦ ☽</p>
+        <h2>Altarul Lunii</h2>
+        <nav class="lang-switch" aria-label="Limba jocului">
+          <a href="../../moon/" hreflang="en" lang="en">English</a>
+          <span class="lang-current" aria-current="page">Română</span>
+        </nav>
+        <p>În fiecare noapte, Luna își arată alt chip, și fiecare cere alt fel de magie. Vezi unde se află în ciclul ei în noaptea asta, apoi pregătește-ți altarul cu o lumânare, un cristal și o plantă. Aprinde lumânarea când ești gata.</p>
+      </section>
+
+      <section class="moon-sky" aria-labelledby="phaseName">
+        <svg class="moon" id="moon" viewBox="0 0 200 200" role="img">
+          <defs>
+            <radialGradient id="moonLight" cx="40%" cy="38%" r="70%">
+              <stop offset="0" stop-color="#fffdf2"/>
+              <stop offset="0.6" stop-color="#f1e6c6"/>
+              <stop offset="1" stop-color="#cbb98f"/>
+            </radialGradient>
+            <clipPath id="litClip"><path id="litClipPath"/></clipPath>
+          </defs>
+          <circle class="moon-dark" cx="100" cy="100" r="80"/>
+          <path class="moon-lit" id="moonLit"/>
+          <g class="moon-craters" clip-path="url(#litClip)">
+            <circle cx="72" cy="70" r="14"/>
+            <circle cx="122" cy="58" r="8"/>
+            <circle cx="135" cy="112" r="17"/>
+            <circle cx="90" cy="128" r="10"/>
+            <circle cx="62" cy="112" r="6"/>
+            <circle cx="108" cy="92" r="5"/>
+            <circle cx="114" cy="152" r="7"/>
+          </g>
+        </svg>
+
+        <div class="moon-info">
+          <p class="moon-date" id="moonDate"></p>
+          <h2 class="moon-phase" id="phaseName"></h2>
+          <p class="moon-theme" id="phaseTheme"></p>
+          <p class="moon-text" id="phaseText"></p>
+          <ul class="moon-facts">
+            <li><span>Luminată</span><strong id="moonIllumination"></strong></li>
+            <li><span>Vârsta Lunii</span><strong id="moonAge"></strong></li>
+            <li><span>Următoarea Lună plină</span><strong id="nextFull"></strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="altar-scene" aria-label="Altarul tău">
+        <div class="altar" id="altar">
+          <div class="altar-glow"></div>
+          <div class="altar-items">
+            <div class="altar-spot" id="crystalSpot"></div>
+            <button class="altar-spot altar-candle" id="candleSpot" type="button" disabled></button>
+            <div class="altar-spot" id="herbSpot"></div>
+          </div>
+          <div class="altar-top"></div>
+          <div class="altar-cloth"><span>☾ ✦ ☽</span></div>
+        </div>
+        <p class="altar-hint" id="altarHint" aria-live="polite"></p>
+      </section>
+
+      <section class="offerings" aria-label="Ofrande">
+        <div class="offering-group">
+          <h3>Lumânări</h3>
+          <div class="offering-row" id="candleRow"></div>
+        </div>
+        <div class="offering-group">
+          <h3>Cristale</h3>
+          <div class="offering-row" id="crystalRow"></div>
+        </div>
+        <div class="offering-group">
+          <h3>Plante</h3>
+          <div class="offering-row" id="herbRow"></div>
+        </div>
+        <p class="offering-key"><span>✦</span> arată ce îi place Lunii în noaptea asta</p>
+      </section>
+
+      <p class="ritual-log" id="ritualLog"></p>
+
+      <section class="reading" id="reading" hidden>
+        <h2>Ritualul tău lunar</h2>
+        <div class="reading-cards" id="readingCards"></div>
+        <p class="ornament">✦ ☾ ✦</p>
+        <h3>Mesajul Lunii</h3>
+        <p class="reading-summary" id="readingSummary"></p>
+        <button class="redraw" id="clearButton">Curăță altarul</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="ornament">☾ ✦ ☽</p>
+      <nav class="footer-links">
+        <a href="../../articles/">Articole</a>
+        <a href="../../privacy/">Confidențialitate</a>
+        <button class="footer-button" type="button" data-cookie-settings>Setări cookie-uri</button>
+      </nav>
+      <p class="footer-note">Citirile noastre sunt pentru reflecție și divertisment. Nu înlocuiesc sfaturile medicale, juridice sau financiare.</p>
+      <p class="footer-copy">© 2026 Mystic Space</p>
+    </footer>
+
+    <!-- Shading shared by the candles drawn on the altar and in the offerings -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="waxShade" x1="0" x2="1">
+          <stop offset="0" stop-color="#000" stop-opacity="0.35"/>
+          <stop offset="0.35" stop-color="#fff" stop-opacity="0.25"/>
+          <stop offset="0.6" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity="0.4"/>
+        </linearGradient>
+        <linearGradient id="brass" x1="0" x2="1">
+          <stop offset="0" stop-color="#4a3010"/>
+          <stop offset="0.35" stop-color="#d6b36a"/>
+          <stop offset="0.5" stop-color="#f3dfa6"/>
+          <stop offset="0.75" stop-color="#b88a3e"/>
+          <stop offset="1" stop-color="#4a3010"/>
+        </linearGradient>
+        <radialGradient id="flameFill" cx="50%" cy="75%" r="70%">
+          <stop offset="0" stop-color="#fff8d8"/>
+          <stop offset="0.45" stop-color="#ffc35a"/>
+          <stop offset="1" stop-color="#e2611c"/>
+        </radialGradient>
+      </defs>
+    </svg>
+
+    <script src="../../moon/moon.ro.js"></script>
+    <script src="../../moon/moon.js"></script>
+  </body>
+</html>

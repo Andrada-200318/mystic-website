@@ -127,6 +127,30 @@ const hints = {
   read: "The leaves have settled. Look closely at the shapes"
 };
 
+// Every sentence the game writes by itself. The Romanian page (ro/tea/) also loads tea.ro.js,
+// which holds the same sentences in Romanian, plus the Romanian words for every symbol and part of the cup.
+const words = {
+  closings: closings,
+  hints: hints,
+  cupLabel: (hint) => "Teacup. " + hint,
+  symbolTitle: (symbol) => "The " + symbol.name,
+  sunwise: "You swirled the leaves sunwise, the old way of drawing good things toward you.",
+  againstSun: "You swirled the leaves against the sun, the old way of sending troubles away.",
+  summary: (near, middle, far) => `Your cup speaks of ${near.keyword} in the days ahead, ${middle.keyword} in the weeks to come, and ${far.keyword} further down the path.`
+};
+
+const text = document.documentElement.lang === "ro" && window.teaRo ? window.teaRo : words;
+
+// On the Romanian page, the Romanian words replace the English ones in each symbol and part of the cup
+if (text !== words) {
+  symbols.forEach(function(symbol, index) {
+    Object.assign(symbol, text.symbols[index]);
+  });
+  zones.forEach(function(zone, index) {
+    Object.assign(zone, text.zones[index]);
+  });
+}
+
 const cupCenter = 150;
 const leafColors = ["#3b2a14", "#4a3a1a", "#2f2610", "#55401c"];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -255,14 +279,14 @@ function setStep(name) {
     item.classList.toggle("is-current", item.dataset.step === visible);
     item.classList.toggle("is-done", position < order.indexOf(visible));
   });
-  setHint(hints[name]);
+  setHint(text.hints[name]);
   teaProgress.classList.toggle("is-hidden", name !== "sip" && name !== "swirl");
   cup.classList.toggle("is-swirlable", name === "swirl");
 }
 
-function setHint(text) {
-  teaHint.textContent = text;
-  cup.setAttribute("aria-label", "Teacup. " + text);
+function setHint(hint) {
+  teaHint.textContent = hint;
+  cup.setAttribute("aria-label", text.cupLabel(hint));
 }
 
 function setProgress(value) {
@@ -308,7 +332,7 @@ function stopSipping() {
   if (!isSipping) return;
   isSipping = false;
   cup.classList.remove("is-sipping");
-  if (step === "sip" && sipProgress > 0) setHint(hints.sipping);
+  if (step === "sip" && sipProgress > 0) setHint(text.hints.sipping);
 }
 
 // ---------- Swirl: drag in circles around the cup ----------
@@ -396,9 +420,7 @@ function revealShapes() {
 }
 
 function swirlDirectionText() {
-  return swirlTotal > 0
-    ? "You swirled the leaves sunwise, the old way of drawing good things toward you."
-    : "You swirled the leaves against the sun, the old way of sending troubles away.";
+  return swirlTotal > 0 ? text.sunwise : text.againstSun;
 }
 
 function showReading() {
@@ -406,13 +428,13 @@ function showReading() {
     return `
       <div class="reading-entry">
         <p class="reading-entry-position">${zones[index].place} · ${zones[index].time}</p>
-        <p class="reading-entry-name">The ${symbol.name}</p>
+        <p class="reading-entry-name">${text.symbolTitle(symbol)}</p>
         <p class="reading-entry-meaning">${symbol.meaning}</p>
       </div>`;
   }).join("");
 
   const [near, middle, far] = chosen;
-  readingSummary.textContent = `Your cup speaks of ${near.keyword} in the days ahead, ${middle.keyword} in the weeks to come, and ${far.keyword} further down the path. ${swirlDirectionText()} ${closings[Math.floor(Math.random() * closings.length)]}`;
+  readingSummary.textContent = `${text.summary(near, middle, far)} ${swirlDirectionText()} ${text.closings[Math.floor(Math.random() * text.closings.length)]}`;
 
   reading.hidden = false;
   requestAnimationFrame(function() {

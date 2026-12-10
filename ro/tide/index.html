@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bazinul mareei: o citire în scoici și sticlă de mare | Mystic Space</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <meta name="description" content="Cheamă mareea sub Luna adevărată din noaptea asta, mătură nisipul ud după sticlă de mare și scoici și lasă trei comori de pe țărm să-ți dea o citire. La Lună plină, caută lacrimile sirenei.">
+    <link rel="alternate" hreflang="en" href="https://andrada-200318.github.io/mystic-website/tide/">
+    <link rel="alternate" hreflang="ro" href="https://andrada-200318.github.io/mystic-website/ro/tide/">
+    <link rel="alternate" hreflang="x-default" href="https://andrada-200318.github.io/mystic-website/tide/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/style.css">
+    <link rel="stylesheet" href="../../tide/tide.css">
+
+    <script src="../../shared/consent.js" defer></script>
+    <script src="../../shared/menu.js" defer></script>
+
+    <script data-goatcounter="https://mystic-space-website.goatcounter.com/count"
+           async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Mystic Space</h1>
+      <nav>
+        <a href="../../">Acasă</a>
+        <details class="nav-menu is-active">
+          <summary>Jocuri mistice</summary>
+          <div class="nav-menu-list">
+            <a href="../tarot/">Tarotul zilei</a>
+            <a href="../wish/">Globul dorințelor</a>
+            <a href="../moon/">Altarul Lunii</a>
+            <a href="../stars/">Țesătorul de stele</a>
+            <a href="../tea/">Frunze de ceai</a>
+            <a href="../tide/" class="active">Bazinul mareei</a>
+          </div>
+        </details>
+        <details class="nav-menu">
+          <summary>Zodiac</summary>
+          <div class="nav-menu-list">
+            <a href="../zodiac/">Soare, Lună și Ascendent</a>
+            <a href="../zodiac/#compatibility">Compatibilitate în dragoste</a>
+            <a href="../chinese-zodiac/">Zodiacul chinezesc</a>
+          </div>
+        </details>
+        <a href="../../articles/">Articole</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="ornament">☾ ✦ ☽</p>
+        <h2>Bazinul mareei</h2>
+        <nav class="lang-switch" aria-label="Limba jocului">
+          <a href="../../tide/" hreflang="en" lang="en">English</a>
+          <span class="lang-current" aria-current="page">Română</span>
+        </nav>
+        <p>Luna trage marea după ea, iar marea dă înapoi ce a adunat. Păstrează o întrebare în minte și cheamă mareea. Când apa se retrage, mătură nisipul ud și alege trei comori de pe țărm. Acolo, pe stânca ei, sirena privește.</p>
+      </section>
+
+      <section class="tide-shore">
+        <ol class="tide-steps" id="tideSteps">
+          <li data-step="call">Cheamă</li>
+          <li data-step="sweep">Mătură</li>
+          <li data-step="gather">Adună</li>
+          <li data-step="read">Citește</li>
+        </ol>
+
+        <p class="tide-tonight" id="tideTonight"></p>
+
+        <div class="tide-scene" id="tideScene">
+          <svg class="scene-art" id="sceneArt" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <div class="shore" id="shore" aria-label="Țărmul"></div>
+        </div>
+
+        <p class="tide-mermaid" id="tideMermaid"></p>
+        <p class="tide-hint" id="tideHint" aria-live="polite"></p>
+        <button class="redraw" id="callButton" type="button">Cheamă mareea</button>
+
+        <div class="tide-tray" id="tideTray">
+          <div class="tray-slot">
+            <div class="tray-frame"><span class="tray-numeral">I</span></div>
+            <p class="tray-label">Ce îți aduce marea</p>
+            <p class="tray-name"></p>
+          </div>
+          <div class="tray-slot">
+            <div class="tray-frame"><span class="tray-numeral">II</span></div>
+            <p class="tray-label">Ce îți cere</p>
+            <p class="tray-name"></p>
+          </div>
+          <div class="tray-slot">
+            <div class="tray-frame"><span class="tray-numeral">III</span></div>
+            <p class="tray-label">Ce ia cu ea</p>
+            <p class="tray-name"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="reading" id="reading" hidden>
+        <h2>Citirea ta</h2>
+        <div class="reading-cards" id="readingCards"></div>
+        <p class="ornament">✦ ☾ ✦</p>
+        <h3>Ce spune marea</h3>
+        <p class="reading-summary" id="readingSummary"></p>
+        <button class="redraw" id="againButton" type="button">Cheamă altă maree</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="ornament">☾ ✦ ☽</p>
+      <nav class="footer-links">
+        <a href="../../articles/">Articole</a>
+        <a href="../../privacy/">Confidențialitate</a>
+        <button class="footer-button" type="button" data-cookie-settings>Setări cookie-uri</button>
+      </nav>
+      <p class="footer-note">Citirile noastre sunt pentru reflecție și divertisment. Nu înlocuiesc sfaturile medicale, juridice sau financiare.</p>
+      <p class="footer-copy">© 2026 Mystic Space</p>
+    </footer>
+
+    <script src="../../tide/tide.ro.js"></script>
+    <script src="../../tide/tide.js"></script>
+  </body>
+</html>

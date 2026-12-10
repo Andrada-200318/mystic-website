@@ -75,6 +75,46 @@ const signs = [
   }
 ];
 
+// Every sentence the page writes by itself. The Romanian page (ro/zodiac/) also loads zodiac.ro.js,
+// which holds the same sentences in Romanian, plus the Romanian words for every sign and match.
+const words = {
+  ruledBy: (ruler) => `ruled by ${ruler}`,
+  bodies: { sun: "Sun", moon: "Moon" },
+  changeNote: (body, from, to, time) => `The ${body} moved from ${from} into ${to} at about ${time} on the day you were born. Born before then? Your ${body} is in ${from}. Born after? ${to}.`,
+  bornKnown: (day, time, place) => `Born on ${day} at ${time} in ${place}`,
+  bornUnknown: (day, place) => `Born on ${day} (time unknown) in ${place}`,
+  sunKind: "Sun sign · your core self",
+  sunTitle: "Sun in",
+  moonKind: "Moon sign · your inner world",
+  moonTitle: "Moon in",
+  risingKind: "Rising sign · how others see you",
+  risingTitle: "Rising in",
+  risingUnknownTitle: "Rising sign unknown",
+  risingUnknownText: "The rising sign changes about every two hours, so it needs your birth time. Your birth certificate, or a parent, may remember it.",
+  errorDate: "Please enter your date of birth.",
+  errorTime: "Please enter your birth time, or tick “I don't know my birth time”.",
+  errorPlace: "Please choose your birthplace from the list.",
+  noPlaces: "No places found. Try another spelling, or a nearby larger town.",
+  placesOffline: "We could not reach the map of places. Check your connection and try again.",
+  compass: { north: "N", south: "S", east: "E", west: "W" },
+  placeLanguage: "en",
+  dateLocale: "en-GB",
+  wheelSun: (degrees, sign) => `Sun ${degrees} ${sign}`,
+  wheelMoon: (degrees, sign, timeKnown) => `Moon ${degrees} ${sign}${timeKnown ? "" : " (around midday)"}`,
+  wheelAscendant: (degrees, sign) => `Ascendant ${degrees} ${sign}`,
+  wheelLabel: (sun, moon, rising) => `Chart wheel showing the Sun in ${sun} and the Moon in ${moon}${rising ? `, with ${rising} rising` : ""}.`,
+  chooseSign: "Choose a sign",
+  hearts: (count) => `${count} out of 5 hearts`
+};
+
+const text = document.documentElement.lang === "ro" && window.zodiacRo ? window.zodiacRo : words;
+
+// The English element stays each sign's id (it picks the colours and the element match), so only what is shown is translated
+signs.forEach((sign, index) => {
+  sign.elementId = sign.element;
+  if (text !== words) Object.assign(sign, text.signs[index]);
+});
+
 // The text-style variation selector keeps phones from turning the glyphs into emoji
 const glyph = (sign) => sign.glyph + "︎";
 
@@ -205,8 +245,8 @@ function placeLabel(place) {
 }
 
 function coordinates(place) {
-  const lat = `${Math.abs(place.latitude).toFixed(2)}°${place.latitude >= 0 ? "N" : "S"}`;
-  const lon = `${Math.abs(place.longitude).toFixed(2)}°${place.longitude >= 0 ? "E" : "W"}`;
+  const lat = `${Math.abs(place.latitude).toFixed(2)}°${place.latitude >= 0 ? text.compass.north : text.compass.south}`;
+  const lon = `${Math.abs(place.longitude).toFixed(2)}°${place.longitude >= 0 ? text.compass.east : text.compass.west}`;
   return `${lat} ${lon}`;
 }
 
@@ -225,7 +265,7 @@ function showPlaceMessage(message) {
 
 function renderPlaces() {
   if (!placeResults.length) {
-    showPlaceMessage("No places found. Try another spelling, or a nearby larger town.");
+    showPlaceMessage(text.noPlaces);
     return;
   }
   placeList.innerHTML = placeResults.map((place, index) => `
@@ -238,13 +278,13 @@ function renderPlaces() {
 
 async function searchPlaces(query) {
   try {
-    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=6&language=en&format=json`;
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=6&language=${text.placeLanguage}&format=json`;
     const data = await (await fetch(url)).json();
     if (placeInput.value.trim() !== query) return;
     placeResults = (data.results || []).filter((place) => place.timezone);
     renderPlaces();
   } catch {
-    showPlaceMessage("We could not reach the map of places. Check your connection and try again.");
+    showPlaceMessage(text.placesOffline);
   }
 }
 
@@ -324,18 +364,18 @@ function changeNote(body, change, timeZone) {
   if (!change) return "";
   const from = signs[change.before].name;
   const to = signs[change.after].name;
-  return `The ${body} moved from ${from} into ${to} at about ${localTime(change.at, timeZone)} on the day you were born. Born before then? Your ${body} is in ${from}. Born after? ${to}.`;
+  return text.changeNote(text.bodies[body], from, to, localTime(change.at, timeZone));
 }
 
-function placementCard(kind, title, longitude, text, note) {
+function placementCard(kind, title, longitude, key, note) {
   const sign = signs[signOf(longitude)];
   return `
     <article class="placement">
       <span class="placement-glyph" aria-hidden="true">${glyph(sign)}</span>
       <p class="placement-kind">${kind}</p>
       <h3>${title} ${sign.name}</h3>
-      <p class="placement-degree">${degreesIn(longitude)} ${sign.name} · ${sign.element} · ${sign.modality} · ruled by ${sign.ruler}</p>
-      <p>${sign[text]}</p>
+      <p class="placement-degree">${degreesIn(longitude)} ${sign.name} · ${sign.element} · ${sign.modality} · ${text.ruledBy(sign.ruler)}</p>
+      <p>${sign[key]}</p>
       ${note ? `<p class="placement-note">${note}</p>` : ""}
     </article>`;
 }
@@ -353,26 +393,26 @@ function readChart() {
   if (!timeKnown) {
     const dayStart = localToUtc(birthDate.value, "00:00", zone);
     const dayEnd = localToUtc(birthDate.value, "23:59", zone);
-    sunNote = changeNote("Sun", signChangeDuring(sunLongitude, dayStart, dayEnd), zone);
-    moonNote = changeNote("Moon", signChangeDuring(moonLongitude, dayStart, dayEnd), zone);
+    sunNote = changeNote("sun", signChangeDuring(sunLongitude, dayStart, dayEnd), zone);
+    moonNote = changeNote("moon", signChangeDuring(moonLongitude, dayStart, dayEnd), zone);
   }
 
-  const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+  const day = new Intl.DateTimeFormat(text.dateLocale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
     .format(new Date(`${birthDate.value}T12:00:00Z`));
   document.getElementById("chartSummary").textContent = timeKnown
-    ? `Born on ${day} at ${birthTime.value} in ${placeLabel(chosenPlace)}`
-    : `Born on ${day} (time unknown) in ${placeLabel(chosenPlace)}`;
+    ? text.bornKnown(day, birthTime.value, placeLabel(chosenPlace))
+    : text.bornUnknown(day, placeLabel(chosenPlace));
 
-  let cards = placementCard("Sun sign · your core self", "Sun in", sun, "sun", sunNote)
-    + placementCard("Moon sign · your inner world", "Moon in", moon, "moon", moonNote);
+  let cards = placementCard(text.sunKind, text.sunTitle, sun, "sun", sunNote)
+    + placementCard(text.moonKind, text.moonTitle, moon, "moon", moonNote);
   cards += rising === null
     ? `<article class="placement is-unknown">
         <span class="placement-glyph" aria-hidden="true">?</span>
-        <p class="placement-kind">Rising sign · how others see you</p>
-        <h3>Rising sign unknown</h3>
-        <p>The rising sign changes about every two hours, so it needs your birth time. Your birth certificate, or a parent, may remember it.</p>
+        <p class="placement-kind">${text.risingKind}</p>
+        <h3>${text.risingUnknownTitle}</h3>
+        <p>${text.risingUnknownText}</p>
       </article>`
-    : placementCard("Rising sign · how others see you", "Rising in", rising, "rising", "");
+    : placementCard(text.risingKind, text.risingTitle, rising, "rising", "");
   document.getElementById("placements").innerHTML = cards;
 
   drawWheel(sun, moon, rising, timeKnown);
@@ -386,16 +426,16 @@ chartForm.addEventListener("submit", (event) => {
   event.preventDefault();
   chartError.textContent = "";
   if (!birthDate.value) {
-    chartError.textContent = "Please enter your date of birth.";
+    chartError.textContent = text.errorDate;
     return;
   }
   if (!unknownTime.checked && !birthTime.value) {
-    chartError.textContent = "Please enter your birth time, or tick “I don't know my birth time”.";
+    chartError.textContent = text.errorTime;
     return;
   }
   if (!chosenPlace && placeResults.length) choosePlace(placeResults[0]);
   if (!chosenPlace) {
-    chartError.textContent = "Please choose your birthplace from the list.";
+    chartError.textContent = text.errorPlace;
     return;
   }
   readChart();
@@ -415,7 +455,7 @@ function drawWheel(sun, moon, rising, timeKnown) {
   signs.forEach((sign, index) => {
     const from = index * 30;
     const to = from + 30;
-    segments += `<path class="wheel-sign is-${sign.element.toLowerCase()}" d="M${xy(point(from, 190))}A190 190 0 0 0 ${xy(point(to, 190))}L${xy(point(to, 150))}A150 150 0 0 1 ${xy(point(from, 150))}Z"/>`;
+    segments += `<path class="wheel-sign is-${sign.elementId.toLowerCase()}" d="M${xy(point(from, 190))}A190 190 0 0 0 ${xy(point(to, 190))}L${xy(point(to, 150))}A150 150 0 0 1 ${xy(point(from, 150))}Z"/>`;
     const [gx, gy] = point(from + 15, 170);
     segments += `<text class="wheel-glyph" x="${gx.toFixed(1)}" y="${gy.toFixed(1)}">${glyph(sign)}</text>`;
   });
@@ -428,13 +468,13 @@ function drawWheel(sun, moon, rising, timeKnown) {
 
   const [sx, sy] = point(sun, 112);
   const [mx, my] = point(moon, 112);
-  const sunMarker = `<g class="wheel-sun"><title>Sun ${degreesIn(sun)} ${signs[signOf(sun)].name}</title>
+  const sunMarker = `<g class="wheel-sun"><title>${text.wheelSun(degreesIn(sun), signs[signOf(sun)].name)}</title>
       <path class="wheel-spoke" d="M200 200L${xy(point(sun, 134))}"/>
       <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="12"/><circle class="dot" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="3"/></g>`;
-  const moonMarker = `<g class="wheel-moon"><title>Moon ${degreesIn(moon)} ${signs[signOf(moon)].name}${timeKnown ? "" : " (around midday)"}</title>
+  const moonMarker = `<g class="wheel-moon"><title>${text.wheelMoon(degreesIn(moon), signs[signOf(moon)].name, timeKnown)}</title>
       <path class="wheel-spoke" d="M200 200L${xy(point(moon, 134))}"/>
       <path d="M${(mx + 5.5).toFixed(1)} ${(my - 9.5).toFixed(1)}A11 11 0 1 0 ${(mx + 5.5).toFixed(1)} ${(my + 9.5).toFixed(1)}A13 13 0 0 1 ${(mx + 5.5).toFixed(1)} ${(my - 9.5).toFixed(1)}Z"/></g>`;
-  const horizon = rising === null ? "" : `<g class="wheel-horizon"><title>Ascendant ${degreesIn(rising)} ${signs[signOf(rising)].name}</title>
+  const horizon = rising === null ? "" : `<g class="wheel-horizon"><title>${text.wheelAscendant(degreesIn(rising), signs[signOf(rising)].name)}</title>
       <path d="M8 200H392"/><text x="76" y="192">ASC</text><text x="324" y="192" text-anchor="end">DSC</text></g>`;
 
   wheel.innerHTML = `
@@ -447,7 +487,7 @@ function drawWheel(sun, moon, rising, timeKnown) {
     ${moonMarker}
     ${sunMarker}
     <path class="wheel-star" d="M200 188l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>`;
-  wheel.setAttribute("aria-label", `Chart wheel showing the Sun in ${signs[signOf(sun)].name} and the Moon in ${signs[signOf(moon)].name}${rising === null ? "" : `, with ${signs[signOf(rising)].name} rising`}.`);
+  wheel.setAttribute("aria-label", text.wheelLabel(signs[signOf(sun)].name, signs[signOf(moon)].name, rising === null ? "" : signs[signOf(rising)].name));
 }
 
 // ---------- Love compatibility ----------
@@ -475,6 +515,12 @@ const elementPairs = {
   "Water Water": "Two water signs understand each other's depths without a word. Your bond can be profound, as long as you do not drown in each other's moods."
 };
 
+// On the Romanian page, the matches are read in Romanian (the element pairs keep their English keys)
+if (text !== words) {
+  aspects.forEach((aspect, index) => Object.assign(aspect, text.aspects[index]));
+  Object.assign(elementPairs, text.elementPairs);
+}
+
 const signA = document.getElementById("signA");
 const signB = document.getElementById("signB");
 const dateA = document.getElementById("dateA");
@@ -482,7 +528,7 @@ const dateB = document.getElementById("dateB");
 const compatResult = document.getElementById("compatResult");
 
 [signA, signB].forEach((select) => {
-  select.innerHTML = `<option value="">Choose a sign</option>` + signs.map((sign, index) => `<option value="${index}">${glyph(sign)} ${sign.name}</option>`).join("");
+  select.innerHTML = `<option value="">${text.chooseSign}</option>` + signs.map((sign, index) => `<option value="${index}">${glyph(sign)} ${sign.name}</option>`).join("");
 });
 
 function showCompatibility() {
@@ -494,11 +540,11 @@ function showCompatibility() {
   const b = signs[Number(signB.value)];
   const gap = Math.abs(Number(signA.value) - Number(signB.value));
   const aspect = aspects[Math.min(gap, 12 - gap)];
-  const elements = [a.element, b.element].sort().join(" ");
+  const elements = [a.elementId, b.elementId].sort().join(" ");
 
   compatResult.innerHTML = `
     <p class="compat-signs"><span>${glyph(a)} ${a.name}</span><span class="compat-and">&amp;</span><span>${glyph(b)} ${b.name}</span></p>
-    <p class="compat-hearts" aria-label="${aspect.hearts} out of 5 hearts">${"♥".repeat(aspect.hearts)}<span>${"♥".repeat(5 - aspect.hearts)}</span></p>
+    <p class="compat-hearts" aria-label="${text.hearts(aspect.hearts)}">${"♥".repeat(aspect.hearts)}<span>${"♥".repeat(5 - aspect.hearts)}</span></p>
     <h3>${aspect.title}</h3>
     <p>${aspect.text}</p>
     <p>${elementPairs[elements]}</p>`;

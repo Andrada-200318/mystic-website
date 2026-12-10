@@ -11,54 +11,78 @@ const dayMs = 86400000;
 
 const starNames = ["Velmira", "Astrael", "Sorrin", "Ilyth", "Caelan", "Noctara", "Eluna", "Vesper", "Oriel", "Seraphe", "Lumen", "Thessa", "Mirael", "Zephyra", "Calyx", "Nyra"];
 
-const adjectives = {
-  small: ["Little", "Quiet", "Hidden"],
-  medium: ["Silver", "Wandering", "Dreaming"],
-  large: ["Great", "Ancient", "Eternal"]
+// Every sentence the game writes by itself. The Romanian page (ro/stars/) also loads stars.ro.js,
+// which holds the same words in Romanian. Its lists are as long as these, so a shape gets the same name in both.
+const words = {
+  adjectives: {
+    small: ["Little", "Quiet", "Hidden"],
+    medium: ["Silver", "Wandering", "Dreaming"],
+    large: ["Great", "Ancient", "Eternal"]
+  },
+
+  // Each kind of shape has its own figures and its own origin story
+  figures: {
+    loop: {
+      names: ["Lantern", "Mirror", "Chalice", "Wreath", "Gate"],
+      story: "Long ago, the stars joined hands in a circle so that nothing precious would be lost in the dark. That circle became {name}, and it still keeps watch over everything we love."
+    },
+    hub: {
+      names: ["Crown", "Lotus", "Compass", "Sun-Wheel", "Spider"],
+      story: "In the first age, a single star called its sisters close, and together they became {name}. Every thread of it still leads back to that one bright heart."
+    },
+    tall: {
+      names: ["Tower", "Serpent", "Ladder", "Spire", "Willow"],
+      story: "They say {name} was raised by a dreamer who wanted to climb to the moon one star at a time. The dreamer never stopped climbing, and the sky kept the path."
+    },
+    wide: {
+      names: ["River", "Bridge", "Swan", "Arrow", "Wing"],
+      story: "Sailors once followed {name} across the dark sea, for it always stretched toward home."
+    },
+    wander: {
+      names: ["Wanderer", "Lantern-Bearer", "Dancer", "Weaver", "Fox"],
+      story: "{name} is said to roam the sky in search of something it lost before time began. Wherever it passes, lost things are found again."
+    }
+  },
+
+  makeName: (adjective, figure) => `The ${adjective} ${figure}`,
+
+  traits: [
+    "gentle but impossible to break",
+    "always the first to find the way",
+    "keepers of secrets and old songs",
+    "brave in the dark and soft in the light",
+    "lucky in love and slow to anger",
+    "dreamers who make their dreams real",
+    "healers without ever knowing it",
+    "restless, curious and kind"
+  ],
+
+  blessings: [
+    "When it rises, make a wish and let it go.",
+    "Look for it on nights when you need courage.",
+    "It is said to shine brightest for those who are starting over.",
+    "If you find it again, it means someone is thinking of you.",
+    "Whisper a question to it and listen for the answer in your dreams."
+  ],
+
+  wovenFrom: (count, starName) => `It is woven from ${count} stars, and the brightest of them is called ${starName}.`,
+  bornBeneath: (trait) => `Those born beneath it are said to be ${trait}.`,
+  starLabel: (number) => `Star ${number}`,
+  hintNamed: "Your constellation has been named",
+  hintStart: "Tap any star to begin",
+  hintJoin: "Now tap another star to join them",
+  hintKeep: "Keep weaving. Tap the glowing star again to lift your thread",
+  hintAsk: "When your shape feels finished, ask the sky for its name",
+  save: "Add to My Sky",
+  saved: "Added to My Sky ✦",
+  saveFailed: "Your browser could not save it",
+  skyNone: "The constellations you save will gather here for seven nights.",
+  skyOne: "1 constellation shines in your sky this week.",
+  skyMany: (count) => `${count} constellations shine in your sky this week.`,
+  dateLocale: undefined // the visitor's own language
 };
 
-// Each kind of shape has its own figures and its own origin story
-const figures = {
-  loop: {
-    names: ["Lantern", "Mirror", "Chalice", "Wreath", "Gate"],
-    story: "Long ago, the stars joined hands in a circle so that nothing precious would be lost in the dark. That circle became {name}, and it still keeps watch over everything we love."
-  },
-  hub: {
-    names: ["Crown", "Lotus", "Compass", "Sun-Wheel", "Spider"],
-    story: "In the first age, a single star called its sisters close, and together they became {name}. Every thread of it still leads back to that one bright heart."
-  },
-  tall: {
-    names: ["Tower", "Serpent", "Ladder", "Spire", "Willow"],
-    story: "They say {name} was raised by a dreamer who wanted to climb to the moon one star at a time. The dreamer never stopped climbing, and the sky kept the path."
-  },
-  wide: {
-    names: ["River", "Bridge", "Swan", "Arrow", "Wing"],
-    story: "Sailors once followed {name} across the dark sea, for it always stretched toward home."
-  },
-  wander: {
-    names: ["Wanderer", "Lantern-Bearer", "Dancer", "Weaver", "Fox"],
-    story: "{name} is said to roam the sky in search of something it lost before time began. Wherever it passes, lost things are found again."
-  }
-};
-
-const traits = [
-  "gentle but impossible to break",
-  "always the first to find the way",
-  "keepers of secrets and old songs",
-  "brave in the dark and soft in the light",
-  "lucky in love and slow to anger",
-  "dreamers who make their dreams real",
-  "healers without ever knowing it",
-  "restless, curious and kind"
-];
-
-const blessings = [
-  "When it rises, make a wish and let it go.",
-  "Look for it on nights when you need courage.",
-  "It is said to shine brightest for those who are starting over.",
-  "If you find it again, it means someone is thinking of you.",
-  "Whisper a question to it and listen for the answer in your dreams."
-];
+const text = document.documentElement.lang === "ro" && window.starsRo ? window.starsRo : words;
 
 const sky = document.getElementById("sky");
 const milkyWay = document.getElementById("milkyWay");
@@ -98,10 +122,10 @@ function createRandom(seed) {
   };
 }
 
-function hashString(text) {
+function hashString(value) {
   let hash = 2166136261;
-  for (let i = 0; i < text.length; i++) {
-    hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
+  for (let i = 0; i < value.length; i++) {
+    hash = Math.imul(hash ^ value.charCodeAt(i), 16777619);
   }
   return hash >>> 0;
 }
@@ -141,7 +165,7 @@ function createSky() {
   skyStars.innerHTML = stars.map(function(star, index) {
     const twinkle = `animation-duration: ${(2.5 + random() * 4).toFixed(1)}s; animation-delay: -${(random() * 6).toFixed(1)}s`;
     return `
-      <g class="star" data-index="${index}" tabindex="0" role="button" aria-label="Star ${index + 1}" transform="translate(${star.x.toFixed(1)} ${star.y.toFixed(1)})">
+      <g class="star" data-index="${index}" tabindex="0" role="button" aria-label="${text.starLabel(index + 1)}" transform="translate(${star.x.toFixed(1)} ${star.y.toFixed(1)})">
         <circle class="star-ring" r="${(star.r + 9).toFixed(1)}"/>
         <circle class="star-glow" r="${(star.r * 4).toFixed(1)}" style="${twinkle}"/>
         <circle class="star-core" r="${star.r.toFixed(1)}"/>
@@ -217,15 +241,15 @@ function render(animateNewest) {
 
 function updateHint() {
   if (isNamed) {
-    skyHint.textContent = "Your constellation has been named";
+    skyHint.textContent = text.hintNamed;
   } else if (threads.length === 0 && activeStar === null) {
-    skyHint.textContent = "Tap any star to begin";
+    skyHint.textContent = text.hintStart;
   } else if (threads.length === 0) {
-    skyHint.textContent = "Now tap another star to join them";
+    skyHint.textContent = text.hintJoin;
   } else if (threads.length < 2) {
-    skyHint.textContent = "Keep weaving. Tap the glowing star again to lift your thread";
+    skyHint.textContent = text.hintKeep;
   } else {
-    skyHint.textContent = "When your shape feels finished, ask the sky for its name";
+    skyHint.textContent = text.hintAsk;
   }
 }
 
@@ -289,12 +313,17 @@ function shapeOf(used) {
   return "wander";
 }
 
+// The name is rebuilt from its size, shape and seed, so a saved constellation reads in the language of the page
+function nameFor(size, shape, seed) {
+  return text.makeName(pick(text.adjectives[size], seed), pick(text.figures[shape].names, seed >>> 3));
+}
+
 function nameConstellation() {
   const used = usedStars();
   const shape = shapeOf(used);
   const seed = hashString(today.toDateString() + threads.map(function(thread) { return thread.join("-"); }).join("|"));
   const size = used.length <= 3 ? "small" : used.length <= 6 ? "medium" : "large";
-  const name = `The ${pick(adjectives[size], seed)} ${pick(figures[shape].names, seed >>> 3)}`;
+  const name = nameFor(size, shape, seed);
 
   const brightest = used.reduce(function(best, index) {
     return stars[index].brightness > stars[best].brightness ? index : best;
@@ -302,14 +331,17 @@ function nameConstellation() {
   const starName = pick(starNames, (seed >>> 5) + brightest);
 
   const myth = [
-    figures[shape].story.replace("{name}", name),
-    `It is woven from ${used.length} stars, and the brightest of them is called ${starName}.`,
-    `Those born beneath it are said to be ${pick(traits, seed >>> 7)}.`,
-    pick(blessings, seed >>> 9)
+    text.figures[shape].story.replace("{name}", name),
+    text.wovenFrom(used.length, starName),
+    text.bornBeneath(pick(text.traits, seed >>> 7)),
+    pick(text.blessings, seed >>> 9)
   ].join(" ");
 
   currentFigure = {
     name: name,
+    size: size,
+    shape: shape,
+    seed: seed,
     stars: used.map(function(index) {
       return [Math.round(stars[index].x), Math.round(stars[index].y), Number(stars[index].r.toFixed(1))];
     }),
@@ -326,7 +358,7 @@ function nameConstellation() {
   mythFigure.innerHTML = figureSVG(currentFigure, 200, 140);
   mythText.textContent = myth;
   saveButton.disabled = false;
-  saveButton.textContent = "Add to My Sky";
+  saveButton.textContent = text.save;
 
   reading.hidden = false;
   requestAnimationFrame(function() {
@@ -384,9 +416,9 @@ function saveToMySky() {
   mySky.push(Object.assign({ savedAt: Date.now() }, currentFigure));
   try {
     localStorage.setItem(storageKey, JSON.stringify(mySky));
-    saveButton.textContent = "Added to My Sky ✦";
+    saveButton.textContent = text.saved;
   } catch (error) {
-    saveButton.textContent = "Your browser could not save it";
+    saveButton.textContent = text.saveFailed;
   }
   saveButton.disabled = true;
   renderMySky();
@@ -396,19 +428,19 @@ function renderMySky() {
   const mySky = loadMySky();
 
   if (mySky.length === 0) {
-    mySkyNote.textContent = "The constellations you save will gather here for seven nights.";
+    mySkyNote.textContent = text.skyNone;
   } else if (mySky.length === 1) {
-    mySkyNote.textContent = "1 constellation shines in your sky this week.";
+    mySkyNote.textContent = text.skyOne;
   } else {
-    mySkyNote.textContent = `${mySky.length} constellations shine in your sky this week.`;
+    mySkyNote.textContent = text.skyMany(mySky.length);
   }
 
   mySkyList.innerHTML = mySky.slice().reverse().map(function(figure) {
-    const day = new Date(figure.savedAt).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" });
+    const day = new Date(figure.savedAt).toLocaleDateString(text.dateLocale, { weekday: "long", day: "numeric", month: "short" });
     return `
       <li class="my-sky-item">
         <svg viewBox="0 0 200 140" aria-hidden="true">${figureSVG(figure, 200, 140)}</svg>
-        <p class="my-sky-name">${figure.name}</p>
+        <p class="my-sky-name">${figure.shape ? nameFor(figure.size, figure.shape, figure.seed) : figure.name}</p>
         <p class="my-sky-date">${day}</p>
       </li>`;
   }).join("");

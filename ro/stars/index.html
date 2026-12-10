@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Țesătorul de stele: desenează-ți propria constelație | Mystic Space</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <meta name="description" content="Unește stelele ca să-ți desenezi propria constelație, apoi lasă cerul nopții să-i dezvăluie numele și mitul. Un joc interactiv și liniștitor sub stele.">
+    <link rel="alternate" hreflang="en" href="https://andrada-200318.github.io/mystic-website/stars/">
+    <link rel="alternate" hreflang="ro" href="https://andrada-200318.github.io/mystic-website/ro/stars/">
+    <link rel="alternate" hreflang="x-default" href="https://andrada-200318.github.io/mystic-website/stars/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/style.css">
+    <link rel="stylesheet" href="../../stars/stars.css">
+  </head>
+
+    <script src="../../shared/consent.js" defer></script>
+    <script src="../../shared/menu.js" defer></script>
+  
+    <script data-goatcounter="https://mystic-space-website.goatcounter.com/count"
+           async src="//gc.zgo.at/count.js"></script>
+  <body>
+    <header class="site-header">
+      <h1>Mystic Space</h1>
+      <nav>
+        <a href="../../">Acasă</a>
+        <details class="nav-menu is-active">
+          <summary>Jocuri mistice</summary>
+          <div class="nav-menu-list">
+            <a href="../tarot/">Tarotul zilei</a>
+            <a href="../wish/">Globul dorințelor</a>
+            <a href="../moon/">Altarul Lunii</a>
+            <a href="../stars/" class="active">Țesătorul de stele</a>
+            <a href="../tea/">Frunze de ceai</a>
+            <a href="../tide/">Bazinul mareei</a>
+          </div>
+        </details>
+        <details class="nav-menu">
+          <summary>Zodiac</summary>
+          <div class="nav-menu-list">
+            <a href="../zodiac/">Soare, Lună și Ascendent</a>
+            <a href="../zodiac/#compatibility">Compatibilitate în dragoste</a>
+            <a href="../chinese-zodiac/">Zodiacul chinezesc</a>
+          </div>
+        </details>
+        <a href="../../articles/">Articole</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="ornament">☾ ✦ ☽</p>
+        <h2>Țesătorul de stele</h2>
+        <nav class="lang-switch" aria-label="Limba jocului">
+          <a href="../../stars/" hreflang="en" lang="en">English</a>
+          <span class="lang-current" aria-current="page">Română</span>
+        </nav>
+        <p>Cerul din noaptea asta așteaptă o poveste nouă. Atinge o stea, apoi încă una, ca să tragi între ele un fir de lumină. Țese mai departe până apare o formă, apoi cere-i cerului numele și mitul ei.</p>
+      </section>
+
+      <section class="sky-wrap">
+        <svg class="sky" id="sky" viewBox="0 0 1000 620" aria-label="Cerul din noaptea asta. Folosește Tab ca să treci de la o stea la alta și Enter ca să le unești.">
+          <defs>
+            <radialGradient id="starGlow">
+              <stop offset="0" stop-color="#fffbe9" stop-opacity="0.9"/>
+              <stop offset="0.3" stop-color="#e8d8ff" stop-opacity="0.35"/>
+              <stop offset="1" stop-color="#cdb2ec" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="milkyWayGlow">
+              <stop offset="0" stop-color="#cdb2ec" stop-opacity="0.35"/>
+              <stop offset="0.6" stop-color="#8a5cc4" stop-opacity="0.12"/>
+              <stop offset="1" stop-color="#8a5cc4" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="threadGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <ellipse id="milkyWay" cx="0" cy="0" rx="620" ry="120" fill="url(#milkyWayGlow)"/>
+          <g id="skyDust"></g>
+          <g id="skyThreads" filter="url(#threadGlow)"></g>
+          <line class="guide-thread" id="guideThread" x1="0" y1="0" x2="0" y2="0"/>
+          <g id="skyStars"></g>
+        </svg>
+
+        <div class="sky-controls">
+          <p class="sky-hint" id="skyHint" aria-live="polite"></p>
+          <div class="sky-buttons">
+            <button class="ghost-button" id="undoButton" type="button">Anulează</button>
+            <button class="ghost-button" id="clearButton" type="button">Șterge</button>
+            <button class="redraw" id="nameButton" type="button">Numește-mi constelația</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="reading" id="reading" hidden>
+        <p class="reading-entry-position">O constelație nouă</p>
+        <h2 id="constellationName"></h2>
+        <svg class="myth-figure" id="mythFigure" viewBox="0 0 200 140" aria-hidden="true"></svg>
+        <p class="reading-summary" id="mythText"></p>
+        <div class="reading-buttons">
+          <button class="redraw" id="saveButton" type="button">Adaug-o pe cerul meu</button>
+          <button class="ghost-button" id="againButton" type="button">Țese încă una</button>
+        </div>
+      </section>
+
+      <section class="my-sky" aria-labelledby="mySkyTitle">
+        <p class="ornament">✦ ☾ ✦</p>
+        <h2 id="mySkyTitle">Cerul meu</h2>
+        <p class="my-sky-note" id="mySkyNote"></p>
+        <ul class="my-sky-list" id="mySkyList"></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="ornament">☾ ✦ ☽</p>
+      <nav class="footer-links">
+        <a href="../../articles/">Articole</a>
+        <a href="../../privacy/">Confidențialitate</a>
+        <button class="footer-button" type="button" data-cookie-settings>Setări cookie-uri</button>
+      </nav>
+      <p class="footer-note">Citirile noastre sunt pentru reflecție și divertisment. Nu înlocuiesc sfaturile medicale, juridice sau financiare.</p>
+      <p class="footer-copy">© 2026 Mystic Space</p>
+    </footer>
+
+    <script src="../../stars/stars.ro.js"></script>
+    <script src="../../stars/stars.js"></script>
+  </body>
+</html>

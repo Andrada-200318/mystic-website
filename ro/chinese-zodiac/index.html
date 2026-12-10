@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculator de zodiac chinezesc: află-ți animalul și elementul | Mystic Space</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <meta name="description" content="Introdu-ți ziua de naștere ca să afli animalul și elementul tău din zodiacul chinezesc, după data reală a Anului Nou Chinezesc. Descoperă-ți animalul interior, cele mai bune potriviri și semnul care se ciocnește cu al tău.">
+    <link rel="alternate" hreflang="en" href="https://andrada-200318.github.io/mystic-website/chinese-zodiac/">
+    <link rel="alternate" hreflang="ro" href="https://andrada-200318.github.io/mystic-website/ro/chinese-zodiac/">
+    <link rel="alternate" hreflang="x-default" href="https://andrada-200318.github.io/mystic-website/chinese-zodiac/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Only the twelve animal characters, so the font file stays tiny -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&text=%E9%BC%A0%E7%89%9B%E8%99%8E%E5%85%94%E9%BE%8D%E8%9B%87%E9%A6%AC%E7%BE%8A%E7%8C%B4%E9%9B%9E%E7%8B%97%E8%B1%AC&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/style.css">
+    <link rel="stylesheet" href="../../zodiac/zodiac.css">
+
+    <script src="../../shared/consent.js" defer></script>
+    <script src="../../shared/menu.js" defer></script>
+
+    <script data-goatcounter="https://mystic-space-website.goatcounter.com/count"
+           async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Mystic Space</h1>
+      <nav>
+        <a href="../../">Acasă</a>
+        <details class="nav-menu">
+          <summary>Jocuri mistice</summary>
+          <div class="nav-menu-list">
+            <a href="../tarot/">Tarotul zilei</a>
+            <a href="../wish/">Globul dorințelor</a>
+            <a href="../moon/">Altarul Lunii</a>
+            <a href="../stars/">Țesătorul de stele</a>
+            <a href="../tea/">Frunze de ceai</a>
+            <a href="../tide/">Bazinul mareei</a>
+          </div>
+        </details>
+        <details class="nav-menu is-active">
+          <summary>Zodiac</summary>
+          <div class="nav-menu-list">
+            <a href="../zodiac/">Soare, Lună și Ascendent</a>
+            <a href="../zodiac/#compatibility">Compatibilitate în dragoste</a>
+            <a href="../chinese-zodiac/" class="active">Zodiacul chinezesc</a>
+          </div>
+        </details>
+        <a href="../../articles/">Articole</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="ornament">☾ ✦ ☽</p>
+        <h2>Zodiacul chinezesc</h2>
+        <nav class="lang-switch" aria-label="Limba jocului">
+          <a href="../../chinese-zodiac/" hreflang="en" lang="en">English</a>
+          <span class="lang-current" aria-current="page">Română</span>
+        </nav>
+        <p>Odinioară, douăsprezece animale s-au întrecut peste un râu ca să ajungă la Împăratul de Jad, iar acum fiecare guvernează, pe rând, câte un an. Animalul tău e stabilit de Anul Nou Chinezesc, care urmează Luna și cade în fiecare an în altă zi. Introdu-ți ziua de naștere ca să-l cunoști pe al tău.</p>
+      </section>
+
+      <form class="zodiac-form" id="chineseForm" novalidate>
+        <h3>Când te-ai născut?</h3>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Data nașterii</span>
+            <input type="date" id="cnDate" min="1900-01-01" max="2100-12-31" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Ora nașterii <em>(opțional)</em></span>
+            <input type="time" id="cnTime">
+          </label>
+        </div>
+        <p class="form-error" id="cnError" role="alert"></p>
+        <button class="redraw" type="submit">Află-mi animalul</button>
+        <p class="form-note">Totul e calculat în browserul tău. Nimic din ce introduci nu e trimis nicăieri.</p>
+      </form>
+
+      <section class="cn-result" id="cnResult" hidden>
+        <div class="cn-medallion"><span class="cn-char" id="cnChar"></span></div>
+        <p class="placement-kind">Zodia ta chinezească</p>
+        <h2 id="cnTitle"></h2>
+        <p class="cn-meta" id="cnMeta"></p>
+        <p class="cn-year" id="cnYear"></p>
+        <p class="placement-note cn-cusp" id="cnCusp" hidden></p>
+        <p id="cnAnimalText"></p>
+        <p id="cnElementText"></p>
+        <p class="cn-inner" id="cnInner" hidden></p>
+
+        <p class="ornament">✦ ☾ ✦</p>
+        <h3>Prieteni și rivali</h3>
+        <svg class="cn-wheel" id="cnWheel" viewBox="0 0 400 400" role="img"></svg>
+        <div class="cn-matches" id="cnMatches"></div>
+        <p class="cn-other-years" id="cnOtherYears"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="ornament">☾ ✦ ☽</p>
+      <nav class="footer-links">
+        <a href="../../articles/">Articole</a>
+        <a href="../../privacy/">Confidențialitate</a>
+        <button class="footer-button" type="button" data-cookie-settings>Setări cookie-uri</button>
+      </nav>
+      <p class="footer-note">Citirile noastre sunt pentru reflecție și divertisment. Nu înlocuiesc sfaturile medicale, juridice sau financiare.</p>
+      <p class="footer-copy">© 2026 Mystic Space</p>
+    </footer>
+
+    <script src="../../chinese-zodiac/chinese-zodiac.ro.js"></script>
+    <script src="../../chinese-zodiac/chinese-zodiac.js"></script>
+  </body>
+</html>

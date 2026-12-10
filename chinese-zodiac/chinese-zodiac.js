@@ -23,6 +23,35 @@ const elements = [
   { name: "Water", colour: "#6aa8ec", text: "Water brings intuition, flexibility and depth. It makes your animal more perceptive, diplomatic and attuned to others." }
 ];
 
+// Every sentence the page writes by itself. The Romanian page (ro/chinese-zodiac/) also loads chinese-zodiac.ro.js,
+// which holds the same sentences in Romanian, plus the Romanian words for every animal and element.
+const words = {
+  title: (element, animal) => `${element.name} ${animal.name}`,
+  meta: (polarity, element, animal, year) => `${polarity} · ${element.name} · Year of the ${animal.name} ${year}`,
+  yearRan: (start, end) => `Your Chinese year ran from ${start} to ${end}.`,
+  cusp: (year, animal, birthAnimal, birthYear) => `You were born before Chinese New Year, so your animal belongs to ${year}: the ${animal.name}, not the ${birthAnimal.name} of ${birthYear}.`,
+  inner: (innerAnimal, same) => `<strong>Your inner animal is the ${innerAnimal.name}.</strong> It rules the hour you were born and shows the private self that only those closest to you know. ${same ? "It matches your year animal, which makes its qualities doubly strong in you." : ""}`,
+  otherYears: (animal, years) => `Years of the ${animal.name}: ${years}. Each year begins at Chinese New Year, in late January or February.`,
+  allies: "Best allies",
+  alliesText: "Your triangle of kindred spirits. You share the same rhythm and make wonderful friends, partners and teammates.",
+  friend: "Secret friend",
+  friendText: "A quiet, deep bond. This animal balances you perfectly and will stand by you when it counts.",
+  clash: "Opposite",
+  clashText: "Directly across the wheel. Sparks fly and patience is needed, but you can learn the most from each other.",
+  and: " & ",
+  wheelLabel: (animal, allies, friend, clash) => `The twelve animals in a ring. Your ${animal.name} is linked to its allies ${allies[0].name} and ${allies[1].name}, its secret friend the ${friend.name}, and its opposite the ${clash.name}.`,
+  errorDate: "Please enter your date of birth.",
+  dateLocale: "en-GB"
+};
+
+const text = document.documentElement.lang === "ro" && window.chineseZodiacRo ? window.chineseZodiacRo : words;
+
+// On the Romanian page, the Romanian words replace the English ones in each animal and element
+if (text !== words) {
+  animals.forEach((animal, index) => Object.assign(animal, text.animals[index]));
+  elements.forEach((element, index) => Object.assign(element, text.elements[index]));
+}
+
 // Year 4 of the common era began a cycle with the Wood Rat, so counting from there gives the animal and element
 const animalOf = (year) => ((year - 4) % 12 + 12) % 12;
 const stemOf = (year) => ((year - 4) % 10 + 10) % 10;
@@ -70,7 +99,7 @@ const cnError = document.getElementById("cnError");
 const cnResult = document.getElementById("cnResult");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const longDate = (utcMs) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(utcMs));
+const longDate = (utcMs) => new Intl.DateTimeFormat(text.dateLocale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(utcMs));
 
 function showAnimal() {
   const [birthYear] = cnDate.value.split("-").map(Number);
@@ -83,16 +112,16 @@ function showAnimal() {
 
   cnResult.style.setProperty("--element", element.colour);
   document.getElementById("cnChar").textContent = animal.char;
-  document.getElementById("cnTitle").textContent = `${element.name} ${animal.name}`;
-  document.getElementById("cnMeta").textContent = `${polarity} · ${element.name} · Year of the ${animal.name} ${chineseYear.year}`;
+  document.getElementById("cnTitle").textContent = text.title(element, animal);
+  document.getElementById("cnMeta").textContent = text.meta(polarity, element, animal, chineseYear.year);
   document.getElementById("cnYear").textContent = chineseYear.start
-    ? `Your Chinese year ran from ${longDate(chineseYear.start)} to ${longDate(chineseYear.end)}.`
+    ? text.yearRan(longDate(chineseYear.start), longDate(chineseYear.end))
     : "";
 
   const cusp = document.getElementById("cnCusp");
   cusp.hidden = chineseYear.year === birthYear;
   if (!cusp.hidden) {
-    cusp.textContent = `You were born before Chinese New Year, so your animal belongs to ${chineseYear.year}: the ${animal.name}, not the ${animals[animalOf(birthYear)].name} of ${birthYear}.`;
+    cusp.textContent = text.cusp(chineseYear.year, animal, animals[animalOf(birthYear)], birthYear);
   }
 
   document.getElementById("cnAnimalText").textContent = animal.text;
@@ -104,7 +133,7 @@ function showAnimal() {
   if (cnTime.value) {
     const hour = Number(cnTime.value.split(":")[0]);
     const innerAnimal = animals[Math.floor(((hour + 1) % 24) / 2)];
-    inner.innerHTML = `<strong>Your inner animal is the ${innerAnimal.name}.</strong> It rules the hour you were born and shows the private self that only those closest to you know. ${innerAnimal === animal ? "It matches your year animal, which makes its qualities doubly strong in you." : ""}`;
+    inner.innerHTML = text.inner(innerAnimal, innerAnimal === animal);
   }
 
   drawWheel(index);
@@ -114,25 +143,25 @@ function showAnimal() {
   for (let year = 1900 + ((index - animalOf(1900) + 12) % 12); year <= 2100; year += 12) {
     if (Math.abs(year - chineseYear.year) <= 48) years.push(year);
   }
-  document.getElementById("cnOtherYears").textContent = `Years of the ${animal.name}: ${years.join(", ")}. Each year begins at Chinese New Year, in late January or February.`;
+  document.getElementById("cnOtherYears").textContent = text.otherYears(animal, years.join(", "));
 
   cnResult.hidden = false;
   cnResult.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 }
 
 function showMatches(index) {
-  const card = (title, members, text, kind) => `
+  const card = (title, members, about, kind) => `
     <article class="cn-match is-${kind}">
       <p class="placement-kind">${title}</p>
       <p class="cn-match-chars">${members.map((i) => `<span title="${animals[i].name}">${animals[i].char}</span>`).join("")}</p>
-      <h4>${members.map((i) => animals[i].name).join(" & ")}</h4>
-      <p>${text}</p>
+      <h4>${members.map((i) => animals[i].name).join(text.and)}</h4>
+      <p>${about}</p>
     </article>`;
 
   document.getElementById("cnMatches").innerHTML =
-    card("Best allies", alliesOf(index), "Your triangle of kindred spirits. You share the same rhythm and make wonderful friends, partners and teammates.", "ally")
-    + card("Secret friend", [secretFriendOf(index)], "A quiet, deep bond. This animal balances you perfectly and will stand by you when it counts.", "friend")
-    + card("Opposite", [clashOf(index)], "Directly across the wheel. Sparks fly and patience is needed, but you can learn the most from each other.", "clash");
+    card(text.allies, alliesOf(index), text.alliesText, "ally")
+    + card(text.friend, [secretFriendOf(index)], text.friendText, "friend")
+    + card(text.clash, [clashOf(index)], text.clashText, "clash");
 }
 
 // The twelve animals in a ring, with the Rat at the top, linked to your allies, secret friend and opposite
@@ -161,14 +190,14 @@ function drawWheel(index) {
   }).join("");
 
   wheel.innerHTML = `<circle class="cn-ring" cx="200" cy="200" r="160"/>${links}${ring}`;
-  wheel.setAttribute("aria-label", `The twelve animals in a ring. Your ${animals[index].name} is linked to its allies ${allies.map((i) => animals[i].name).join(" and ")}, its secret friend the ${animals[secretFriendOf(index)].name}, and its opposite the ${animals[clashOf(index)].name}.`);
+  wheel.setAttribute("aria-label", text.wheelLabel(animals[index], allies.map((i) => animals[i]), animals[secretFriendOf(index)], animals[clashOf(index)]));
 }
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   cnError.textContent = "";
   if (!cnDate.value) {
-    cnError.textContent = "Please enter your date of birth.";
+    cnError.textContent = text.errorDate;
     return;
   }
   showAnimal();
