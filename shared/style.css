@@ -768,7 +768,8 @@ h3 {
 }
 
 /* A gold drop cap on the opening paragraph */
-.article-body > p:first-of-type::first-letter {
+.article-body:not(:has(> .article-opening)) > p:first-of-type::first-letter,
+.article-opening > p:first-of-type::first-letter {
   float: left;
   margin: 6px 8px 0 0;
   font-family: "Cinzel Decorative", serif;
@@ -1385,7 +1386,7 @@ h3 {
   padding: 10px 22px;
 }
 
-/* The notes from the cauldron, the fairies, the banshees, the elves, the gnomes, the Iele, the Sânziene, the Ursitoare, the wolves of St. Andrew, the hare in the Moon and the owl of the observatory (lore-note.js): the cookie banner's twin, with a gold drawing at its side.
+/* The notes from the cauldron, the fairies, the banshees, the elves, the gnomes, the Iele, the Sânziene, the Ursitoare, the wolves of St. Andrew, the hare in the Moon, the owl of the observatory and the cuckoo at the edge of the forest (lore-note.js): the cookie banner's twin, with a gold drawing at its side.
    On very short screens it scrolls, so its button can always be reached. */
 .lore-banner {
   display: flex;
@@ -1861,7 +1862,8 @@ h3 {
    Jupiter, its backward loop, scales, a purse, a mask and a quill (articles/jupiter-retrograde-2026),
    moon phases, a sprouting notebook, a burning wish and a broom (articles/moon-phase-manifesting),
    the New Moon, the glyphs of Gemini, Virgo and Sagittarius, and crops planted by the Moon (articles/last-new-moon-2026),
-   the Full Moon, the glyphs of Cancer, Libra, Scorpio, Capricorn and Pisces, a notebook of intentions and root crops (articles/last-full-moon-2026).
+   the Full Moon, the glyphs of Cancer, Libra, Scorpio, Capricorn and Pisces, a notebook of intentions and root crops (articles/last-full-moon-2026),
+   owls, cuckoos, doors, cracked mirrors, broken crosses, graves, dreams, animals, salt and covered mirrors (articles/romanian-death-omens).
    Each superstition borrows the .element-entry box of the zodiac elements, with its own object drawn behind the words. */
 .rf-article {
   position: relative;
@@ -1990,5 +1992,25 @@ h3 {
 @media (min-width: 1080px) {
   .lw-rail {
     display: block;
+  }
+}
+
+/* A tall photograph standing beside the opening words instead of above them (articles/romanian-death-omens).
+   The opening is its own block, so the first section divider waits below the photograph. */
+.article-opening {
+  display: flow-root;
+}
+
+.article-figure-side {
+  float: right;
+  width: 40%;
+  margin: 6px 0 18px 26px;
+}
+
+@media (max-width: 600px) {
+  .article-figure-side {
+    float: none;
+    width: 78%;
+    margin: 24px auto;
   }
 }

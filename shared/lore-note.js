@@ -115,6 +115,15 @@ const loreNotes = {
       text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe despre Lună navigând cu secera noastră de la o Lună nouă la alta, privind peste margine la o lună întreagă de dorințe scrise, urmărite, sărbătorite și lăsate să plece. Nicio fază a Lunii nu poate munci în locul tău și nici nu poate lua locul unui somn bun, așa că ai grijă la lumânări și la flacără, păstrează aceste ritualuri pentru reflecție și încântare, iar grijile legate de sănătate, minte, lege și bani du-le la un specialist calificat.",
     },
   },
+  cuckoo: {
+    picture: "cuckoo.svg",
+    title: "A word from the cuckoo at the edge of the forest",
+    text: "This guide is intended for cosmic inspiration and entertainment, rather than a professional or scholarly review. We have gathered its lore from the edge of the forest, calling from the left and from the right of every traveller on the village road, and listening to grandmothers count the knocks at the door and cover the mirrors after a burial. No call of mine can truly number anyone’s days, so keep these omens for reflection and delight, and if your body sends you a worrying sign, carry it, along with matters of mind, law and coins, to a qualified professional.",
+    ro: {
+      title: "Un cuvânt de la cucul de la marginea pădurii",
+      text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe de la marginea pădurii, cântând din stânga și din dreapta fiecărui drumeț de pe ulița satului și ascultând bunicile cum numără bătăile în ușă și acoperă oglinzile după o înmormântare. Niciun cântec de-al meu nu poate număra cu adevărat zilele cuiva, așa că păstrează aceste semne pentru reflecție și încântare, iar dacă trupul îți trimite un semn care te îngrijorează, du-l, împreună cu grijile legate de minte, lege și bani, la un specialist calificat.",
+    },
+  },
   owl: {
     picture: "owl.svg",
     title: "A word from the owl of the observatory",
