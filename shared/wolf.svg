@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="200" height="200">
+  <title>A golden wolf howling at the crescent moon on St. Andrew's Eve, beside a clay pot turned upside down on a fence stake</title>
+  <style>
+    .ring { transform-box: view-box; transform-origin: 60px 60px; animation: turn 90s linear infinite; }
+    .howl { animation: glow 2.8s ease-in-out infinite; }
+    .second { animation-delay: -0.9s; }
+    .third { animation-delay: -1.8s; }
+    .snow { animation: snow 7s linear infinite; }
+    .twinkle { animation: twinkle 3.6s ease-in-out infinite; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @keyframes glow { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+    @keyframes snow { 0% { transform: translateY(-4px); opacity: 0; } 20%, 80% { opacity: 0.9; } 100% { transform: translateY(22px); opacity: 0; } }
+    @keyframes twinkle { 50% { opacity: 0.25; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120">
+      <stop offset="0" stop-color="#f3dfa6"/>
+      <stop offset="0.55" stop-color="#d6b36a"/>
+      <stop offset="1" stop-color="#a47e36"/>
+    </linearGradient>
+    <path id="spark" d="M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z"/>
+    <path id="flake" d="M0 -2.4V2.4M-2.1 -1.2L2.1 1.2M-2.1 1.2L2.1 -1.2"/>
+  </defs>
+
+  <g fill="none" stroke="url(#gold)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <circle class="ring" cx="60" cy="60" r="55" stroke-dasharray="1 4"/>
+
+    <!-- The crescent moon -->
+    <path d="M102 24A10 10 0 0 0 102 44A12.5 12.5 0 0 1 102 24Z" fill="url(#gold)"/>
+
+    <!-- The snowy hill -->
+    <path d="M8 98Q60 88 112 98"/>
+    <path d="M18 104Q60 96 102 104" stroke-dasharray="1 3"/>
+
+    <!-- The wolf, sitting with its muzzle raised to the moon: its bushy tail along the snow,
+         its ears laid back, and a ruff of fur at its throat -->
+    <g fill="#12051c">
+      <path d="M36 93Q20 98 10 90Q14 85 20 88Q28 90 34 86Z"/>
+      <path d="M38 96Q28 86 30 74Q32 58 44 48Q48 40 50 31L49 13L57 22Q63 19 68 18L83 12L81 17L73 21L80 22Q71 30 65 40L67 45L63 49L67 53L63 57L67 61Q71 78 71 96H63L62 78Q58 76 56 84L58 96Z"/>
+    </g>
+    <path d="M60 24.5l3 -1" stroke-width="1.6"/>
+    <path d="M33 80Q40 70 50 76Q54 84 52 92M46 50Q52 54 56 62" stroke-dasharray="1 2.4"/>
+
+    <!-- Its howl, rising in rings -->
+    <path class="howl" d="M86 9Q89 12 87 16"/>
+    <path class="howl second" d="M89 5Q94 11 90 18"/>
+    <path class="howl third" d="M92 1Q99 10 93 20"/>
+
+    <!-- A clay pot turned upside down on a fence stake -->
+    <path d="M100 100V74"/>
+    <path d="M93 74Q89 66 93 59Q95 56 98 56H102Q105 56 107 59Q111 66 107 74Z" fill="#12051c"/>
+    <path d="M92 74H108M92 65Q100 67 108 65" stroke-width="1"/>
+  </g>
+
+  <!-- Snow, and the stars of St. Andrew's Eve -->
+  <g fill="none" stroke="#f3eeff" stroke-width="0.8" stroke-linecap="round">
+    <g transform="translate(24 30)"><use class="snow" href="#flake"/></g>
+    <g transform="translate(74 42)"><use class="snow" style="animation-delay:-2.4s" href="#flake"/></g>
+    <g transform="translate(40 18)"><use class="snow" style="animation-delay:-4.8s" href="#flake"/></g>
+    <g transform="translate(90 50)"><use class="snow" style="animation-delay:-1.2s" href="#flake"/></g>
+  </g>
+  <g fill="url(#gold)">
+    <use class="twinkle" href="#spark" transform="translate(30 14) scale(0.32)"/>
+    <use class="twinkle" style="animation-delay:-1.2s" href="#spark" transform="translate(66 8) scale(0.36)"/>
+    <use class="twinkle" style="animation-delay:-2.4s" href="#spark" transform="translate(14 60) scale(0.28)"/>
+    <use class="twinkle" style="animation-delay:-0.6s" href="#spark" transform="translate(106 86) scale(0.28)"/>
+  </g>
+</svg>

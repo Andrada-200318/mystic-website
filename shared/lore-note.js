@@ -97,6 +97,15 @@ const loreNotes = {
       text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe în a treia noapte de după multe nașteri, torcând firul sorții lângă leagănele de la sat și ascultând bunicile cum își șoptesc descântecele deasupra paharelor cu apă neîncepută. Nici măcar noi nu putem țese un leac într-un cățel de usturoi, așa că, dacă o stare de rău nu trece, păstrează aceste descântece pentru reflecție și încântare, iar grijile legate de sănătate, minte, lege și bani du-le la un specialist calificat.",
     },
   },
+  wolves: {
+    picture: "wolf.svg",
+    title: "A word from the wolves of St. Andrew",
+    text: "This guide is intended for cosmic inspiration and entertainment, rather than a professional or scholarly review. We have gathered its lore on St. Andrew's Eve, prowling at the edge of the village while the brooms stood still and the pots slept upside down, and listening at the windows as girls nibbled their salty bread and dreamed. No twig in a jar can promise you a rich year, so keep these beliefs for reflection and delight, and carry matters of body, mind, law and coins to a qualified professional.",
+    ro: {
+      title: "Un cuvânt de la lupii Sfântului Andrei",
+      text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe în noaptea de Sfântul Andrei, dând târcoale la marginea satului cât timp măturile stăteau neatinse și oalele dormeau cu gura în jos, și ascultând la ferestre cum fetele își mâncau turta sărată și visau. Nicio crenguță pusă într-un borcan nu-ți poate făgădui un an bogat, așa că păstrează aceste credințe pentru reflecție și încântare, iar grijile legate de sănătate, minte, lege și bani du-le la un specialist calificat.",
+    },
+  },
 };
 
 // Pages under /ro/ have <html lang="ro">: their notes speak Romanian where a translation exists

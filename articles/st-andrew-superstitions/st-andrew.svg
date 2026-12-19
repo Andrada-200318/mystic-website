@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
+<title>St. Andrew's Eve: a salty flatbread, a dream of water, blooming twigs, green wheat and pots turned upside down</title>
+<style>
+.ring{transform-box:view-box;transform-origin:300px 140px;animation:turn 120s linear infinite}
+.aura{animation:breathe 7s ease-in-out infinite}
+.glass{animation:float 5s ease-in-out infinite}
+.wisp{animation:wisp 2.4s linear infinite}
+.bloom{transform-box:fill-box;transform-origin:center;animation:bloom 5s ease-in-out infinite}
+.wheat{transform-box:view-box;transform-origin:474px 282px;animation:sway 6s ease-in-out infinite}
+.wheat2{animation-delay:-3s}
+.snow{animation:snow 9s linear infinite}
+.tw{animation:tw 3.6s ease-in-out infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{opacity:.6}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes wisp{from{stroke-dashoffset:16}to{stroke-dashoffset:0}}
+@keyframes bloom{0%,100%{transform:scale(.8)}50%{transform:scale(1.1)}}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes snow{0%{transform:translateY(-10px);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translateY(60px);opacity:0}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<radialGradient id="aura"><stop offset="0" stop-color="#7f60d9" stop-opacity="0.5"/><stop offset="0.55" stop-color="#4f78e0" stop-opacity="0.16"/><stop offset="1" stop-color="#4f78e0" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="320"><stop offset="0" stop-color="#f3dfa6"/><stop offset="0.55" stop-color="#d6b36a"/><stop offset="1" stop-color="#a47e36"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4dcf6" stop-opacity="0.85"/><stop offset="1" stop-color="#3a64c8" stop-opacity="0.7"/></linearGradient>
+<radialGradient id="bread" cx="0.45" cy="0.35" r="0.7"><stop offset="0" stop-color="#f6e2b0"/><stop offset="0.6" stop-color="#dcae66"/><stop offset="1" stop-color="#a8733a"/></radialGradient>
+<linearGradient id="crust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98143"/><stop offset="1" stop-color="#6e4422"/></linearGradient>
+<linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c79a62"/><stop offset="1" stop-color="#6e4a28"/></linearGradient>
+<radialGradient id="petal" cx="0.4" cy="0.4" r="0.7"><stop offset="0" stop-color="#fff6f8"/><stop offset="1" stop-color="#eaa8c4"/></radialGradient>
+<linearGradient id="green" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="282"><stop offset="0" stop-color="#d4f0a0"/><stop offset="1" stop-color="#5f9e4a"/></linearGradient>
+<linearGradient id="clay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0915e"/><stop offset="1" stop-color="#8a4126"/></linearGradient>
+<path id="spark" d="M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z"/>
+<path id="flake" d="M0 -6V6M-5.2 -3L5.2 3M-5.2 3L5.2 -3"/>
+<!-- A five-petalled blossom drawn around 0,0 -->
+<g id="blossom">
+<g fill="url(#petal)" stroke="url(#gold)" stroke-width="0.6">
+<circle cx="0" cy="-4.6" r="3.4"/><circle cx="4.4" cy="-1.4" r="3.4"/><circle cx="2.7" cy="3.7" r="3.4"/><circle cx="-2.7" cy="3.7" r="3.4"/><circle cx="-4.4" cy="-1.4" r="3.4"/>
+</g>
+<circle r="1.8" fill="#d6b36a"/>
+</g>
+<!-- A small leaf, pointing up and to the right from 0,0 -->
+<path id="leaf" d="M0 0Q2 -9 10 -12Q9 -3 0 0Z"/>
+<!-- A clay pot turned upside down, its mouth resting on 0,0 -->
+<g id="pot">
+<path d="M-12 0Q-18 -12 -14 -22Q-10 -30 -5 -31H5Q10 -30 14 -22Q18 -12 12 0Z" fill="url(#clay)" stroke="url(#gold)" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M-14 0H14M-15 -15Q0 -11 15 -15" fill="none" stroke="url(#gold)" stroke-width="1" stroke-linecap="round"/>
+<path d="M-13 -19Q0 -15 13 -19" fill="none" stroke="#f3dfa6" stroke-width="0.8" stroke-dasharray="1 2.5" stroke-linecap="round"/>
+</g>
+</defs>
+
+<circle class="aura" cx="300" cy="140" r="160" fill="url(#aura)"/>
+<circle class="ring" cx="300" cy="140" r="128" fill="none" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0.1 7"/>
+<circle cx="300" cy="140" r="110" fill="none" stroke="url(#gold)" stroke-width="0.8" stroke-opacity="0.45" stroke-dasharray="2 6"/>
+
+<!-- The crescent moon -->
+<path d="M522 26A22 22 0 0 0 522 70A27 27 0 0 1 522 26Z" fill="url(#gold)"/>
+
+<!-- Snow beginning to fall -->
+<g fill="none" stroke="#f3eeff" stroke-width="1.1" stroke-linecap="round">
+<g transform="translate(196 40)"><use class="snow" href="#flake"/></g>
+<g transform="translate(420 70) scale(0.8)"><use class="snow" style="animation-delay:-2s" href="#flake"/></g>
+<g transform="translate(30 50) scale(0.9)"><use class="snow" style="animation-delay:-4s" href="#flake"/></g>
+<g transform="translate(568 120) scale(0.7)"><use class="snow" style="animation-delay:-6s" href="#flake"/></g>
+<g transform="translate(370 20) scale(0.6)"><use class="snow" style="animation-delay:-7.5s" href="#flake"/></g>
+<g transform="translate(160 120) scale(0.6)"><use class="snow" style="animation-delay:-3.2s" href="#flake"/></g>
+</g>
+
+<!-- The dream: thin wisps rising from the salty bread to a glass of water held out in sleep -->
+<g fill="none" stroke="#cdb2ec" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 6" stroke-opacity="0.85">
+<path class="wisp" d="M300 214C272 196 328 180 300 150"/>
+<path class="wisp" style="animation-delay:-0.8s" d="M262 214C240 190 270 170 276 148"/>
+<path class="wisp" style="animation-delay:-1.6s" d="M338 214C360 190 330 170 324 148"/>
+</g>
+<g class="glass">
+<path d="M279.4 86Q300 82 320.6 86L316 138H284Z" fill="url(#water)"/>
+<path d="M278 64L284 138H316L322 64" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="300" cy="64" rx="22" ry="3.5" fill="none" stroke="url(#gold)" stroke-width="1.4"/>
+<path d="M285 74L289 130" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.55" stroke-linecap="round"/>
+<path d="M281 86Q300 82 319 86" fill="none" stroke="#f3eeff" stroke-width="1" stroke-opacity="0.8"/>
+</g>
+
+<!-- Turta lui Andrei: the small, very salty flatbread, scored on top and glittering with salt -->
+<path d="M222 232V241Q300 270 378 241V232" fill="url(#crust)" stroke="url(#gold)" stroke-width="1.6" stroke-linejoin="round"/>
+<ellipse cx="300" cy="232" rx="78" ry="20" fill="url(#bread)" stroke="url(#gold)" stroke-width="1.8"/>
+<path d="M256 232L300 220L344 232L300 244Z M278 226L300 238L322 226" fill="none" stroke="#8a5a2a" stroke-width="1.2" stroke-opacity="0.75" stroke-linejoin="round"/>
+<g fill="#fff">
+<path class="tw" d="M248 228l2-2 2 2-2 2z"/>
+<path class="tw" style="animation-delay:-1s" d="M352 236l2-2 2 2-2 2z"/>
+<path class="tw" style="animation-delay:-2s" d="M300 228l1.6-1.6 1.6 1.6-1.6 1.6z"/>
+<path class="tw" style="animation-delay:-0.5s" d="M330 224l1.6-1.6 1.6 1.6-1.6 1.6z"/>
+<path class="tw" style="animation-delay:-2.7s" d="M270 240l1.6-1.6 1.6 1.6-1.6 1.6z"/>
+</g>
+
+<!-- Half a walnut shell, the old measure for the flour, water and salt -->
+<path d="M180 252Q180 272 198 272Q216 272 216 252Z" fill="url(#shell)" stroke="url(#gold)" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M186 258Q190 262 186 266M198 256Q202 262 198 268M210 258Q206 262 210 266" fill="none" stroke="#3f2614" stroke-width="1" stroke-linecap="round"/>
+<ellipse cx="198" cy="252" rx="18" ry="4.5" fill="#f3eeff" stroke="url(#gold)" stroke-width="1.2"/>
+<g fill="#fff"><circle cx="192" cy="250" r="1"/><circle cx="200" cy="249" r="1.1"/><circle cx="206" cy="252" r="0.9"/></g>
+
+<!-- Twigs of apple, cherry and pear in a jar of water, breaking into blossom -->
+<path d="M50 224H118" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M46 249Q84 243 122 249L124 290Q124 304 108 304H60Q44 304 44 290Z" fill="url(#water)" fill-opacity="0.45"/>
+<path d="M52 224L44 290Q44 304 60 304H108Q124 304 124 290L116 224" fill="none" stroke="url(#gold)" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M60 236L54 286" fill="none" stroke="#fff" stroke-width="1.4" stroke-opacity="0.4" stroke-linecap="round"/>
+<g fill="none" stroke="#b98a55" stroke-width="2" stroke-linecap="round">
+<path d="M80 296C78 250 70 200 56 150C50 128 44 112 36 98"/>
+<path d="M86 296C88 240 96 190 112 140C118 120 128 104 138 92"/>
+<path d="M83 296C83 240 84 170 82 110C81 90 84 74 88 62"/>
+<path d="M66 190Q54 180 44 184M100 182Q114 170 124 172M82 142Q70 130 66 116M83 124Q96 110 106 108" stroke-width="1.5"/>
+</g>
+<g fill="#7fb86a" stroke="url(#gold)" stroke-width="0.6">
+<use href="#leaf" transform="translate(58 160) rotate(-60)"/>
+<use href="#leaf" transform="translate(104 162)"/>
+<use href="#leaf" transform="translate(83 92) rotate(-20) scale(0.9)"/>
+<use href="#leaf" transform="translate(120 112) rotate(10) scale(0.8)"/>
+</g>
+<g transform="translate(36 98)"><use class="bloom" href="#blossom"/></g>
+<g transform="translate(138 92)"><use class="bloom" style="animation-delay:-1s" href="#blossom"/></g>
+<g transform="translate(88 62)"><use class="bloom" style="animation-delay:-2s" href="#blossom"/></g>
+<g transform="translate(44 184) scale(0.85)"><use class="bloom" style="animation-delay:-3s" href="#blossom"/></g>
+<g transform="translate(124 172) scale(0.85)"><use class="bloom" style="animation-delay:-4s" href="#blossom"/></g>
+<g transform="translate(66 116) scale(0.8)"><use class="bloom" style="animation-delay:-1.6s" href="#blossom"/></g>
+<g transform="translate(106 108) scale(0.8)"><use class="bloom" style="animation-delay:-3.4s" href="#blossom"/></g>
+
+<!-- A dish of wheat sprouting tall and green -->
+<g fill="none" stroke="url(#green)" stroke-width="2.2" stroke-linecap="round">
+<g class="wheat">
+<path d="M432 282Q428 250 420 226M452 282Q452 240 446 206M472 282Q474 236 470 194M492 282Q494 236 498 186M512 282Q516 242 526 206"/>
+<path d="M447 282Q446 260 440 240M487 282Q488 254 480 226" stroke-width="1.6"/>
+</g>
+<g class="wheat wheat2">
+<path d="M442 282Q440 246 432 214M462 282Q464 236 460 200M482 282Q480 230 486 190M502 282Q506 232 512 196M522 282Q528 252 538 230"/>
+<path d="M467 282Q470 256 466 234M507 282Q506 256 500 232" stroke-width="1.6"/>
+</g>
+</g>
+<path d="M416 282Q420 304 474 306Q528 304 532 282" fill="url(#clay)" stroke="url(#gold)" stroke-width="1.6" stroke-linejoin="round"/>
+<ellipse cx="474" cy="282" rx="58" ry="9" fill="#2a160e" stroke="url(#gold)" stroke-width="1.6"/>
+<path d="M432 282h3M448 284h3M466 280h3M484 284h3M500 281h3M516 283h3" fill="none" stroke="#f3dfa6" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.8"/>
+
+<!-- Clay pots turned upside down on the fence stakes, so no wandering spirit can hide inside -->
+<path d="M540 246H594M540 270H594" fill="none" stroke="url(#gold)" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.7"/>
+<path d="M552 304V214M580 304V214" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+<use href="#pot" transform="translate(552 218)"/>
+<use href="#pot" transform="translate(580 226) scale(0.85)"/>
+
+<g fill="#fff">
+<use class="tw" href="#spark" transform="translate(196 92) scale(0.7)"/>
+<use class="tw" style="animation-delay:-1.3s" href="#spark" transform="translate(400 196) scale(0.55)"/>
+<use class="tw" style="animation-delay:-2.6s" href="#spark" transform="translate(462 40) scale(0.45)"/>
+</g>
+<g fill="url(#gold)">
+<use class="tw" style="animation-delay:-0.5s" href="#spark" transform="translate(404 120) scale(0.8)"/>
+<use class="tw" style="animation-delay:-2.3s" href="#spark" transform="translate(160 214) scale(0.6)"/>
+<use class="tw" style="animation-delay:-1.7s" href="#spark" transform="translate(378 286) scale(0.5)"/>
+<use class="tw" style="animation-delay:-3.1s" href="#spark" transform="translate(566 176) scale(0.55)"/>
+<use class="tw" style="animation-delay:-0.9s" href="#spark" transform="translate(240 24) scale(0.45)"/>
+<use class="tw" style="animation-delay:-2s" href="#spark" transform="translate(16 160) scale(0.45)"/>
+</g>
+</svg>
