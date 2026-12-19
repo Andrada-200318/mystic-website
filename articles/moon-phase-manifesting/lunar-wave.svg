@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
+<title>The eight phases of the Moon riding a golden wave over a moonlit sea, from New Moon to Full Moon and back</title>
+<style>
+.aura{animation:breathe 6s ease-in-out infinite}
+.path{animation:flow 3s linear infinite}
+.sea{animation:roll 7s linear infinite}
+.sea2{animation-duration:10s;animation-direction:reverse}
+.shine{animation:shine 3.2s ease-in-out infinite}
+.tw{animation:tw 3.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+@keyframes flow{from{stroke-dashoffset:14}to{stroke-dashoffset:0}}
+@keyframes roll{to{transform:translateX(-60px)}}
+@keyframes shine{0%,100%{opacity:.9}50%{opacity:.3}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<radialGradient id="aura"><stop offset="0" stop-color="#f3dfa6" stop-opacity="0.5"/><stop offset="0.35" stop-color="#7f60d9" stop-opacity="0.3"/><stop offset="1" stop-color="#7f60d9" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#f3dfa6" stop-opacity="0"/><stop offset="0.7" stop-color="#f3dfa6" stop-opacity="0"/><stop offset="0.8" stop-color="#f3dfa6" stop-opacity="0.35"/><stop offset="1" stop-color="#d6b36a" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="320"><stop offset="0" stop-color="#f3dfa6"/><stop offset="0.55" stop-color="#d6b36a"/><stop offset="1" stop-color="#a47e36"/></linearGradient>
+<radialGradient id="lit" cx="0.42" cy="0.38" r="0.7"><stop offset="0" stop-color="#fffaf0"/><stop offset="0.6" stop-color="#f3dfa6"/><stop offset="1" stop-color="#c9a55c"/></radialGradient>
+<radialGradient id="dark" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#2d1047"/><stop offset="0.6" stop-color="#160620"/><stop offset="1" stop-color="#0a0312"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1150" stop-opacity="0"/><stop offset="1" stop-color="#1a0a33" stop-opacity="0.9"/></linearGradient>
+<path id="spark" d="M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z"/>
+</defs>
+
+<!-- The glow around the Full Moon at the crest of the wave -->
+<circle class="aura" cx="300" cy="100" r="120" fill="url(#aura)"/>
+
+<!-- Faint stars -->
+<g fill="#f3eeff">
+<circle cx="24" cy="30" r="1.1"/><circle class="tw" cx="70" cy="64" r="1.4"/><circle cx="130" cy="22" r="0.9"/><circle cx="182" cy="56" r="1"/>
+<circle class="tw" style="animation-delay:-1.4s" cx="404" cy="40" r="1.3"/><circle cx="462" cy="18" r="0.9"/><circle cx="520" cy="62" r="1.2"/><circle class="tw" style="animation-delay:-2.4s" cx="574" cy="28" r="1.4"/>
+<circle cx="30" cy="132" r="0.9"/><circle cx="570" cy="128" r="1"/><circle cx="96" cy="230" r="0.8"/><circle cx="508" cy="226" r="0.8"/>
+</g>
+
+<!-- The wave the Moon rides through the month -->
+<path class="path" d="M50 210Q300 -10 550 210" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 6"/>
+<path d="M22 236Q300 -46 578 236" fill="none" stroke="url(#gold)" stroke-width="0.8" stroke-opacity="0.4" stroke-dasharray="2 8"/>
+
+<!-- New Moon: hidden in shadow, ready for the seed -->
+<circle cx="50" cy="210" r="26" fill="url(#halo)"/>
+<circle cx="50" cy="210" r="18" fill="url(#dark)" stroke="url(#gold)" stroke-width="1.2" stroke-dasharray="1 3"/>
+
+<!-- The waxing Moon: crescent, first quarter and gibbous -->
+<g stroke="url(#gold)" stroke-width="1.2">
+<circle cx="112.5" cy="162" r="22" fill="url(#dark)"/>
+<path d="M112.5 140A22 22 0 0 1 112.5 184A12 22 0 0 0 112.5 140Z" fill="url(#lit)" stroke="none"/>
+<circle cx="175" cy="127.5" r="25" fill="url(#dark)"/>
+<path d="M175 102.5A25 25 0 0 1 175 152.5Z" fill="url(#lit)" stroke="none"/>
+<circle cx="237.5" cy="107" r="28" fill="url(#dark)"/>
+<path d="M237.5 79A28 28 0 0 1 237.5 135A14 28 0 0 1 237.5 79Z" fill="url(#lit)" stroke="none"/>
+</g>
+
+<!-- The Full Moon at the crest, ringed with gold -->
+<circle cx="300" cy="100" r="50" fill="url(#halo)"/>
+<circle cx="300" cy="100" r="44" fill="none" stroke="url(#gold)" stroke-width="1" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+<circle cx="300" cy="100" r="36" fill="url(#lit)" stroke="url(#gold)" stroke-width="1.6"/>
+<g fill="#c9a55c" opacity="0.35">
+<ellipse cx="288" cy="88" rx="9" ry="6"/><ellipse cx="312" cy="110" rx="11" ry="7"/><ellipse cx="312" cy="86" rx="4" ry="3"/><ellipse cx="286" cy="114" rx="4" ry="3"/>
+</g>
+
+<!-- The waning Moon: gibbous, last quarter and crescent -->
+<g stroke="url(#gold)" stroke-width="1.2">
+<circle cx="362.5" cy="107" r="28" fill="url(#dark)"/>
+<path d="M362.5 79A28 28 0 0 0 362.5 135A14 28 0 0 0 362.5 79Z" fill="url(#lit)" stroke="none"/>
+<circle cx="425" cy="127.5" r="25" fill="url(#dark)"/>
+<path d="M425 102.5A25 25 0 0 0 425 152.5Z" fill="url(#lit)" stroke="none"/>
+<circle cx="487.5" cy="162" r="22" fill="url(#dark)"/>
+<path d="M487.5 140A22 22 0 0 0 487.5 184A12 22 0 0 1 487.5 140Z" fill="url(#lit)" stroke="none"/>
+</g>
+
+<!-- And the New Moon again, resting before the next cycle -->
+<circle cx="550" cy="210" r="26" fill="url(#halo)"/>
+<circle cx="550" cy="210" r="18" fill="url(#dark)" stroke="url(#gold)" stroke-width="1.2" stroke-dasharray="1 3"/>
+
+<!-- The sea below, its waves rolling, the Full Moon's light shimmering on the water -->
+<rect x="0" y="244" width="600" height="76" fill="url(#water)"/>
+<g fill="none" stroke-linecap="round">
+<path class="sea" d="M-60 252q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="url(#gold)" stroke-width="1.4"/>
+<path class="sea sea2" d="M-60 274q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="url(#gold)" stroke-width="1.1" stroke-opacity="0.7"/>
+<path class="sea" style="animation-duration:13s" d="M-60 298q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="url(#gold)" stroke-width="0.9" stroke-opacity="0.45"/>
+</g>
+<g stroke="#fffaf0" stroke-linecap="round" stroke-width="2">
+<path class="shine" d="M270 262H330"/>
+<path class="shine" style="animation-delay:-0.8s" d="M280 284H320"/>
+<path class="shine" style="animation-delay:-1.6s" d="M288 306H312"/>
+<path class="shine" style="animation-delay:-2.4s" d="M260 262H264M336 262H340M292 296H306" stroke-width="1.4"/>
+</g>
+
+<g fill="url(#gold)">
+<use class="tw" href="#spark" transform="translate(196 196) scale(0.7)"/>
+<use class="tw" style="animation-delay:-1.2s" href="#spark" transform="translate(404 200) scale(0.6)"/>
+<use class="tw" style="animation-delay:-2.3s" href="#spark" transform="translate(56 110) scale(0.6)"/>
+<use class="tw" style="animation-delay:-0.6s" href="#spark" transform="translate(548 98) scale(0.7)"/>
+<use class="tw" style="animation-delay:-3s" href="#spark" transform="translate(300 30) scale(0.5)"/>
+</g>
+<g fill="#fff">
+<use class="tw" style="animation-delay:-1.8s" href="#spark" transform="translate(150 80) scale(0.45)"/>
+<use class="tw" style="animation-delay:-2.8s" href="#spark" transform="translate(460 92) scale(0.45)"/>
+</g>
+</svg>

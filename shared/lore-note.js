@@ -106,6 +106,24 @@ const loreNotes = {
       text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe în noaptea de Sfântul Andrei, dând târcoale la marginea satului cât timp măturile stăteau neatinse și oalele dormeau cu gura în jos, și ascultând la ferestre cum fetele își mâncau turta sărată și visau. Nicio crenguță pusă într-un borcan nu-ți poate făgădui un an bogat, așa că păstrează aceste credințe pentru reflecție și încântare, iar grijile legate de sănătate, minte, lege și bani du-le la un specialist calificat.",
     },
   },
+  hare: {
+    picture: "moon-hare.svg",
+    title: "A word from the hare in the Moon",
+    text: "This guide is intended for cosmic inspiration and entertainment, rather than a professional or scholarly review. We have gathered its moon lore sailing our crescent from one New Moon to the next, peeking over the edge at a whole month of wishes being written, chased, celebrated and let go. No phase of the Moon can do the work for you or take the place of a good night's sleep, so mind your candles and flames, keep these rituals for reflection and delight, and carry matters of body, mind, law and coins to a qualified professional.",
+    ro: {
+      title: "Un cuvânt de la iepurele din Lună",
+      text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe despre Lună navigând cu secera noastră de la o Lună nouă la alta, privind peste margine la o lună întreagă de dorințe scrise, urmărite, sărbătorite și lăsate să plece. Nicio fază a Lunii nu poate munci în locul tău și nici nu poate lua locul unui somn bun, așa că ai grijă la lumânări și la flacără, păstrează aceste ritualuri pentru reflecție și încântare, iar grijile legate de sănătate, minte, lege și bani du-le la un specialist calificat.",
+    },
+  },
+  owl: {
+    picture: "owl.svg",
+    title: "A word from the owl of the observatory",
+    text: "This guide is intended for cosmic inspiration and entertainment, rather than a professional or scholarly review. We have gathered its sky lore on long nights in the old observatory tower, counting the stars of every sign, from the Western zodiac to the twelve animals of the East, and watching the Moon come and go from new to full. No star can choose your path for you, so keep these readings for reflection and delight, and carry matters of body, mind, law and coins to a qualified professional.",
+    ro: {
+      title: "Un cuvânt de la bufnița din observator",
+      text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe despre cer în nopțile lungi din turnul vechiului observator, numărând stelele fiecărei zodii, de la zodiacul occidental până la cele douăsprezece animale ale Orientului, și privind Luna cum vine și pleacă, de la nouă la plină. Nicio stea nu-ți poate alege drumul în locul tău, așa că păstrează aceste citiri pentru reflecție și încântare, iar grijile legate de sănătate, minte, lege și bani du-le la un specialist calificat.",
+    },
+  },
 };
 
 // Pages under /ro/ have <html lang="ro">: their notes speak Romanian where a translation exists

@@ -1385,7 +1385,7 @@ h3 {
   padding: 10px 22px;
 }
 
-/* The notes from the cauldron, the fairies, the banshees, the elves, the gnomes, the Iele, the Sânziene, the Ursitoare and the wolves of St. Andrew (lore-note.js): the cookie banner's twin, with a gold drawing at its side.
+/* The notes from the cauldron, the fairies, the banshees, the elves, the gnomes, the Iele, the Sânziene, the Ursitoare, the wolves of St. Andrew, the hare in the Moon and the owl of the observatory (lore-note.js): the cookie banner's twin, with a gold drawing at its side.
    On very short screens it scrolls, so its button can always be reached. */
 .lore-banner {
   display: flex;
@@ -1858,7 +1858,9 @@ h3 {
    rosemary, basil, cinnamon, spoons, pots and candles (articles/kitchen-herbs-spells),
    eyes, garlic, coals, cradles and amulets (articles/evil-eye-deochi),
    salty bread, blooming twigs, wheat, upturned pots and brooms (articles/st-andrew-superstitions),
-   Jupiter, its backward loop, scales, a purse, a mask and a quill (articles/jupiter-retrograde-2026).
+   Jupiter, its backward loop, scales, a purse, a mask and a quill (articles/jupiter-retrograde-2026),
+   moon phases, a sprouting notebook, a burning wish and a broom (articles/moon-phase-manifesting),
+   the New Moon, the glyphs of Gemini, Virgo and Sagittarius, and crops planted by the Moon (articles/last-new-moon-2026).
    Each superstition borrows the .element-entry box of the zodiac elements, with its own object drawn behind the words. */
 .rf-article {
   position: relative;
@@ -1960,4 +1962,32 @@ h3 {
 
 .element-entry .rf-verse-translation {
   color: var(--lilac);
+}
+
+/* The columns of moon phases down both sides of the article (articles/moon-phase-manifesting).
+   They sit in the empty space beside the article, so they only appear on screens wide enough to have it. */
+.lw-rail {
+  display: none;
+  position: absolute;
+  top: 40px;
+  width: 84px;
+  height: calc(100% - 80px);
+  opacity: 0.7;
+  filter: drop-shadow(0 0 6px rgba(214, 179, 106, 0.35));
+  pointer-events: none;
+}
+
+.lw-rail-left {
+  right: calc(100% + 22px);
+}
+
+.lw-rail-right {
+  left: calc(100% + 22px);
+  transform: scaleX(-1);
+}
+
+@media (min-width: 1080px) {
+  .lw-rail {
+    display: block;
+  }
 }
