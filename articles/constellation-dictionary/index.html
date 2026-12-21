@@ -7,6 +7,9 @@
     <link rel="icon" type="image/png" href="../../favicon.png">
     <meta name="description" content="All 88 constellations of the night sky, from Andromeda to Vulpecula, each drawn in gold from the real positions of its stars. Search the sky or touch a constellation to read its story.">
     <meta name="author" content="Andrada Alexiuc">
+    <link rel="alternate" hreflang="en" href="https://andrada-200318.github.io/mystic-website/articles/constellation-dictionary/">
+    <link rel="alternate" hreflang="ro" href="https://andrada-200318.github.io/mystic-website/ro/articles/constellation-dictionary/">
+    <link rel="alternate" hreflang="x-default" href="https://andrada-200318.github.io/mystic-website/articles/constellation-dictionary/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -15,7 +18,7 @@
     <script src="../../shared/consent.js" defer></script>
     <script src="../../shared/lore-note.js" data-note="owl" defer></script>
     <script src="../../shared/menu.js" defer></script>
-    <script src="constellation-dictionary.js" defer></script>
+    <script src="constellation-dictionary.js?v=2026-12-21" defer></script>
 
     <script data-goatcounter="https://mystic-space-website.goatcounter.com/count"
            async src="//gc.zgo.at/count.js"></script>
@@ -57,6 +60,10 @@
         <h2>Constellation Dictionary</h2>
         <p class="article-subtitle">Eighty-eight pictures drawn across the night sky, from a chained princess to a little fox. Search the stars, or touch a constellation to read its story.</p>
         <p class="article-byline">By Andrada Alexiuc</p>
+        <nav class="lang-switch" aria-label="Article language">
+          <span class="lang-current" aria-current="page">English</span>
+          <a href="../../ro/articles/constellation-dictionary/" hreflang="ro" lang="ro">Română</a>
+        </nav>
         <p class="ornament article-divider">✦</p>
 
         <div class="article-body">
@@ -67,6 +74,7 @@
                Its drawing is made from the real positions of its stars (star positions and lines from d3-celestial by Olaf Frohn, BSD licence),
                seen as from below, with east on the left. The brighter the star, the larger its dot.
                To add a constellation's story, replace the <p class="cd-soon"> in its <div class="cd-about"> with <p>...</p> paragraphs.
+               The Romanian page (ro/articles/constellation-dictionary) carries the same drawings, so a change to one belongs in both.
                constellation-dictionary.js opens one card at a time and filters the cards as you type in the search bar. -->
           <div class="cd-search" role="search">
             <label class="cd-search-label" for="cdSearch">Search the sky</label>
@@ -94,7 +102,7 @@
                 <span class="cd-meaning">The Air Pump</span>
               </button>
               <div class="cd-about" id="ant-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>One of the faint southern constellations that the French astronomer Nicolas-Louis de Lacaille drew in the 1750s, Antlia honours the air pump, the newest wonder of the scientists of his day. Its dim stars make a quiet corner of the sky, just below the long coils of Hydra.</p>
               </div>
             </li>
             <li class="cd-card" id="aps">
@@ -104,7 +112,7 @@
                 <span class="cd-meaning">The Bird of Paradise</span>
               </button>
               <div class="cd-about" id="aps-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Apus is a bird of paradise flying close to the south celestial pole, drawn by Dutch navigators at the end of the 16th century. Its name means “without feet”: the bird skins brought back to Europe had their feet removed, which gave birth to the legend that these birds never touched the ground.</p>
               </div>
             </li>
             <li class="cd-card" id="aqr">
@@ -114,7 +122,7 @@
                 <span class="cd-meaning">The Water Bearer</span>
               </button>
               <div class="cd-about" id="aqr-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Water Bearer pours an endless stream from his jar, and the ancient Greeks saw him as Ganymede, the beautiful youth carried up to Olympus to serve the gods. An air sign of the zodiac, Aquarius is linked to ideals, friendship and visions of the future, and it is one of the largest constellations, covering 2.4% of the night sky.</p>
               </div>
             </li>
             <li class="cd-card" id="aql">
@@ -124,7 +132,7 @@
                 <span class="cd-meaning">The Eagle</span>
               </button>
               <div class="cd-about" id="aql-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Eagle carried Zeus’s thunderbolts and, in one telling, swept Ganymede up to the heavens. Its brightest star, Altair, is one corner of the Summer Triangle, and in East Asian legend it is the cowherd kept apart from his beloved weaver girl, Vega, by the river of the Milky Way.</p>
               </div>
             </li>
             <li class="cd-card" id="ara">
@@ -134,7 +142,7 @@
                 <span class="cd-meaning">The Altar</span>
               </button>
               <div class="cd-about" id="ara-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Altar is where the Greek gods swore their alliance before their great battle with the Titans, and its smoke was said to rise into the sky as the Milky Way. It lies low in the southern sky, just below the curling tail of the Scorpion.</p>
               </div>
             </li>
             <li class="cd-card" id="ari">
@@ -144,7 +152,7 @@
                 <span class="cd-meaning">The Ram</span>
               </button>
               <div class="cd-about" id="ari-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Ram is the golden-fleeced ram that carried Phrixus to safety, and whose fleece Jason and the Argonauts later sailed across the world to find. As the first sign of the zodiac and a fire sign, Aries stands for beginnings, courage and the spark of new life.</p>
               </div>
             </li>
             <li class="cd-card" id="aur">
@@ -154,7 +162,7 @@
                 <span class="cd-meaning">The Charioteer</span>
               </button>
               <div class="cd-about" id="aur-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Charioteer is often seen as Erichthonius, a king of Athens said to have invented the four-horse chariot. He carries a she-goat in his arms, marked by Capella, one of the brightest stars of the winter sky, with her little kids beside her.</p>
               </div>
             </li>
             <li class="cd-card" id="boo">
@@ -164,7 +172,7 @@
                 <span class="cd-meaning">The Herdsman</span>
               </button>
               <div class="cd-about" id="boo-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Herdsman follows the Great Bear around the pole, as if driving it across the sky. Its brightest star, Arcturus, whose name means “guardian of the bear”, is the brightest star in the northern half of the sky.</p>
               </div>
             </li>
             <li class="cd-card" id="cae">
@@ -174,7 +182,7 @@
                 <span class="cd-meaning">The Chisel</span>
               </button>
               <div class="cd-about" id="cae-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>One of Lacaille’s southern constellations, Caelum is the engraver’s chisel, a tribute to the artists and craftsmen of his time. It is small and faint, tucked between the Dove and the River Eridanus.</p>
               </div>
             </li>
             <li class="cd-card" id="cam">
@@ -184,7 +192,7 @@
                 <span class="cd-meaning">The Giraffe</span>
               </button>
               <div class="cd-about" id="cam-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Giraffe was drawn by the Dutch astronomer Petrus Plancius in the early 17th century to fill a wide, dim stretch of northern sky between the Great Bear and Perseus. Its Latin name comes from the old Greek idea of the giraffe as a camel wearing a leopard’s spots.</p>
               </div>
             </li>
             <li class="cd-card" id="cnc">
@@ -194,7 +202,7 @@
                 <span class="cd-meaning">The Crab</span>
               </button>
               <div class="cd-about" id="cnc-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Crab was sent by Hera to distract Heracles while he fought the Hydra, and was crushed under his foot before she placed it among the stars. A water sign of the zodiac, Cancer speaks of home, protection and the tides of feeling, and at its heart glows the Beehive star cluster.</p>
               </div>
             </li>
             <li class="cd-card" id="cvn">
@@ -204,7 +212,7 @@
                 <span class="cd-meaning">The Hunting Dogs</span>
               </button>
               <div class="cd-about" id="cvn-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Hunting Dogs run on a leash held by Boötes the Herdsman, chasing the Great Bear around the pole. Johannes Hevelius drew them in the 17th century, and their brightest star is called Cor Caroli, “the heart of Charles”, in honour of King Charles I of England.</p>
               </div>
             </li>
             <li class="cd-card" id="cma">
@@ -214,7 +222,7 @@
                 <span class="cd-meaning">The Great Dog</span>
               </button>
               <div class="cd-about" id="cma-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Great Dog follows at the heels of Orion the Hunter. In its jaw shines Sirius, the brightest star in the night sky, whose rising once warned the ancient Egyptians that the Nile was about to flood.</p>
               </div>
             </li>
             <li class="cd-card" id="cmi">
@@ -224,7 +232,7 @@
                 <span class="cd-meaning">The Little Dog</span>
               </button>
               <div class="cd-about" id="cmi-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Little Dog is Orion’s second hunting companion. It is small, with only two bright stars, but one of them is Procyon, whose name means “before the dog” because it rises just ahead of Sirius.</p>
               </div>
             </li>
             <li class="cd-card" id="cap">
@@ -234,7 +242,7 @@
                 <span class="cd-meaning">The Sea Goat</span>
               </button>
               <div class="cd-about" id="cap-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Sea Goat, half goat and half fish, is often linked to Pan, who leapt into the Nile to escape the monster Typhon and turned his lower half into a fish. An earth sign of the zodiac, Capricorn stands for ambition, patience and the long climb to the mountaintop.</p>
               </div>
             </li>
             <li class="cd-card" id="car">
@@ -244,7 +252,7 @@
                 <span class="cd-meaning">The Keel</span>
               </button>
               <div class="cd-about" id="car-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Keel was once part of Argo Navis, the great ship of Jason and the Argonauts, before astronomers divided it into three. It holds Canopus, the second brightest star in the night sky, which sailors and navigators have steered by for centuries.</p>
               </div>
             </li>
             <li class="cd-card" id="cas">
@@ -254,7 +262,7 @@
                 <span class="cd-meaning">The Seated Queen</span>
               </button>
               <div class="cd-about" id="cas-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Seated Queen was Andromeda’s mother, who boasted that she and her daughter were more beautiful than the sea nymphs. As punishment she was set on her throne in the sky, circling the pole so that she spends half the night upside down, and her five brightest stars form an easy W.</p>
               </div>
             </li>
             <li class="cd-card" id="cen">
@@ -264,7 +272,7 @@
                 <span class="cd-meaning">The Centaur</span>
               </button>
               <div class="cd-about" id="cen-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Centaur is usually seen as Chiron, the wise and gentle teacher of heroes such as Achilles and Jason. One of the largest constellations, covering 2.6% of the night sky, it holds Alpha Centauri, the closest star system to our Sun.</p>
               </div>
             </li>
             <li class="cd-card" id="cep">
@@ -274,7 +282,7 @@
                 <span class="cd-meaning">The King</span>
               </button>
               <div class="cd-about" id="cep-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Cepheus was the king of Ethiopia, husband of Cassiopeia and father of Andromeda. His stars form a shape like a child’s drawing of a house, circling close to the North Star.</p>
               </div>
             </li>
             <li class="cd-card" id="cet">
@@ -284,7 +292,7 @@
                 <span class="cd-meaning">The Sea Monster</span>
               </button>
               <div class="cd-about" id="cet-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Sea Monster was sent by Poseidon to punish Cassiopeia’s pride, and would have devoured Andromeda had Perseus not turned it to stone with Medusa’s head. One of the largest constellations, covering 3% of the night sky, it holds Mira, “the wonderful”, a star that brightens and fades over about eleven months.</p>
               </div>
             </li>
             <li class="cd-card" id="cha">
@@ -294,7 +302,7 @@
                 <span class="cd-meaning">The Chameleon</span>
               </button>
               <div class="cd-about" id="cha-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Chameleon is one of the small southern constellations named by Dutch navigators in the 1590s, after the creatures they met on their voyages. It hides close to the south celestial pole, so it never sets for those who live far enough south.</p>
               </div>
             </li>
             <li class="cd-card" id="cir">
@@ -304,7 +312,7 @@
                 <span class="cd-meaning">The Compass</span>
               </button>
               <div class="cd-about" id="cir-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Circinus is a draftsman’s compass, added by Lacaille in the 1750s to honour the tools of science and art. It lies right beside Alpha Centauri, a small, sharp figure in the southern Milky Way.</p>
               </div>
             </li>
             <li class="cd-card" id="col">
@@ -314,7 +322,7 @@
                 <span class="cd-meaning">The Dove</span>
               </button>
               <div class="cd-about" id="col-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Dove is often seen as the bird Noah sent from the ark to find dry land, which returned with an olive branch. In Greek myth, it is the dove that flew ahead of the Argo to guide the ship safely through the Clashing Rocks.</p>
               </div>
             </li>
             <li class="cd-card" id="com">
@@ -324,7 +332,7 @@
                 <span class="cd-meaning">Berenice’s Hair</span>
               </button>
               <div class="cd-about" id="com-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Berenice’s Hair is named after a real queen: Berenice II of Egypt, who cut off her beautiful hair and offered it to the gods so that her husband would return safely from war. When the locks vanished from the temple, the court astronomer declared that the gods had placed them among the stars.</p>
               </div>
             </li>
             <li class="cd-card" id="cra">
@@ -334,7 +342,7 @@
                 <span class="cd-meaning">The Southern Crown</span>
               </button>
               <div class="cd-about" id="cra-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Southern Crown is a delicate arc of stars at the feet of Sagittarius. In some tellings it is a wreath dropped by the Archer, and in others the crown Dionysus placed in the sky for his mother.</p>
               </div>
             </li>
             <li class="cd-card" id="crb">
@@ -344,7 +352,7 @@
                 <span class="cd-meaning">The Northern Crown</span>
               </button>
               <div class="cd-about" id="crb-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Northern Crown is the jewelled crown that Dionysus gave to Ariadne on their wedding day, after Theseus left her on the island of Naxos. He threw it into the sky, where its gems became a small, perfect half-circle of stars, brightest of all Gemma, “the jewel”.</p>
               </div>
             </li>
             <li class="cd-card" id="crv">
@@ -354,7 +362,7 @@
                 <span class="cd-meaning">The Crow</span>
               </button>
               <div class="cd-about" id="crv-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Crow was Apollo’s bird, sent to fetch water in a cup but distracted by a ripening fig tree. To excuse its delay it brought back a water snake and lied, so Apollo set all three in the sky, with the crow forever unable to reach the cup.</p>
               </div>
             </li>
             <li class="cd-card" id="crt">
@@ -364,7 +372,7 @@
                 <span class="cd-meaning">The Cup</span>
               </button>
               <div class="cd-about" id="crt-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Cup is the vessel Apollo’s crow was sent to fill with water, now standing on the back of Hydra just out of the crow’s reach. Its stars are faint, best imagined as a goblet tipped at the edge of the spring sky.</p>
               </div>
             </li>
             <li class="cd-card" id="cru">
@@ -374,7 +382,7 @@
                 <span class="cd-meaning">The Southern Cross</span>
               </button>
               <div class="cd-about" id="cru-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Southern Cross is the smallest of the 88 constellations, yet one of the most famous. For centuries its long arm has pointed southern sailors towards the south celestial pole, and it shines on the flags of Australia, New Zealand, Brazil, Papua New Guinea and Samoa.</p>
               </div>
             </li>
             <li class="cd-card" id="cyg">
@@ -384,7 +392,7 @@
                 <span class="cd-meaning">The Swan</span>
               </button>
               <div class="cd-about" id="cyg-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Swan flies along the Milky Way with its wings spread wide, and is often seen as Zeus in disguise, or as Orpheus placed beside his lyre. Its tail is marked by Deneb, one corner of the Summer Triangle, and its brightest stars form the Northern Cross.</p>
               </div>
             </li>
             <li class="cd-card" id="del">
@@ -394,7 +402,7 @@
                 <span class="cd-meaning">The Dolphin</span>
               </button>
               <div class="cd-about" id="del-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Dolphin was sent by Poseidon to find the sea nymph Amphitrite, who had fled from him, and persuaded her to become his queen. In another tale it carried the poet Arion to safety after sailors threw him overboard, and today it still seems to leap out of the Milky Way.</p>
               </div>
             </li>
             <li class="cd-card" id="dor">
@@ -404,7 +412,7 @@
                 <span class="cd-meaning">The Swordfish</span>
               </button>
               <div class="cd-about" id="dor-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Dorado is the dolphinfish, named by Dutch navigators in the 1590s after the golden fish that followed their ships. It holds most of the Large Magellanic Cloud, a small galaxy that travels alongside our own Milky Way.</p>
               </div>
             </li>
             <li class="cd-card" id="dra">
@@ -414,7 +422,7 @@
                 <span class="cd-meaning">The Dragon</span>
               </button>
               <div class="cd-about" id="dra-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Dragon winds its long body between the Great and Little Bears, and is said to be Ladon, who guarded the golden apples of the Hesperides until Heracles slew him. One of the largest constellations, covering 2.6% of the night sky, it holds Thuban, the pole star of the ancient Egyptians in the age of the pyramids.</p>
               </div>
             </li>
             <li class="cd-card" id="equ">
@@ -424,7 +432,7 @@
                 <span class="cd-meaning">The Little Horse</span>
               </button>
               <div class="cd-about" id="equ-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Little Horse is the second smallest of the 88 constellations, just a horse’s head peeking out beside Pegasus. It is sometimes said to be Celeris, the brother of Pegasus, given by Hermes to Castor.</p>
               </div>
             </li>
             <li class="cd-card" id="eri">
@@ -434,7 +442,7 @@
                 <span class="cd-meaning">The River</span>
               </button>
               <div class="cd-about" id="eri-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The River winds from Orion’s foot far into the southern sky, and is said to be the river where Phaethon fell after losing control of his father’s sun chariot. One of the largest constellations, covering 2.8% of the night sky, it ends at Achernar, whose name means “the end of the river”.</p>
               </div>
             </li>
             <li class="cd-card" id="for">
@@ -444,7 +452,7 @@
                 <span class="cd-meaning">The Furnace</span>
               </button>
               <div class="cd-about" id="for-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Fornax is the chemist’s furnace, added by Lacaille in the 1750s as a tribute to the chemists of his age. Its faint stars hide the Fornax Cluster, a great gathering of distant galaxies.</p>
               </div>
             </li>
             <li class="cd-card" id="gem">
@@ -454,7 +462,7 @@
                 <span class="cd-meaning">The Twins</span>
               </button>
               <div class="cd-about" id="gem-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Twins are Castor and Pollux, brothers so devoted that when mortal Castor died, immortal Pollux asked to share his immortality with him. Zeus placed them side by side among the stars, and as an air sign of the zodiac, Gemini speaks of curiosity, conversation and the two sides of every soul.</p>
               </div>
             </li>
             <li class="cd-card" id="gru">
@@ -464,7 +472,7 @@
                 <span class="cd-meaning">The Crane</span>
               </button>
               <div class="cd-about" id="gru-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Crane stretches its long neck across the southern sky, a bird drawn by Dutch navigators in the 1590s. Its brightest star, Alnair, takes its name from the Arabic for “the bright one”.</p>
               </div>
             </li>
             <li class="cd-card" id="her">
@@ -474,7 +482,7 @@
                 <span class="cd-meaning">The Hero</span>
               </button>
               <div class="cd-about" id="her-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Hercules, the greatest of the Greek heroes, kneels in the sky with one foot on the head of Draco, the dragon he slew to win the golden apples of the Hesperides. One of the largest constellations, covering 3% of the night sky, it hides the Great Globular Cluster, a ball of hundreds of thousands of ancient stars.</p>
               </div>
             </li>
             <li class="cd-card" id="hor">
@@ -484,7 +492,7 @@
                 <span class="cd-meaning">The Pendulum Clock</span>
               </button>
               <div class="cd-about" id="hor-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Horologium is the pendulum clock, added by Lacaille in the 1750s to honour one of the great inventions of his age. It hangs in a dim stretch of the southern sky, quietly counting the hours of the night.</p>
               </div>
             </li>
             <li class="cd-card" id="hya">
@@ -494,7 +502,7 @@
                 <span class="cd-meaning">The Water Snake</span>
               </button>
               <div class="cd-about" id="hya-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Water Snake is the largest of all 88 constellations, covering 3.2% of the night sky and stretching more than a quarter of the way around it. It is often seen as the many-headed Hydra that Heracles fought, and its lonely brightest star, Alphard, means “the solitary one”.</p>
               </div>
             </li>
             <li class="cd-card" id="hyi">
@@ -504,7 +512,7 @@
                 <span class="cd-meaning">The Little Water Snake</span>
               </button>
               <div class="cd-about" id="hyi-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Little Water Snake is the southern cousin of Hydra, drawn by Dutch navigators in the 1590s. It winds between the Large and Small Magellanic Clouds, close to the south celestial pole.</p>
               </div>
             </li>
             <li class="cd-card" id="ind">
@@ -514,7 +522,7 @@
                 <span class="cd-meaning">The Indian</span>
               </button>
               <div class="cd-about" id="ind-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Indus is a figure drawn by Dutch navigators in the 1590s to represent the peoples they met on their voyages to the East Indies and the Americas. Its stars are faint, lying in the southern sky between the Crane and the Peacock.</p>
               </div>
             </li>
             <li class="cd-card" id="lac">
@@ -524,7 +532,7 @@
                 <span class="cd-meaning">The Lizard</span>
               </button>
               <div class="cd-about" id="lac-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Lizard was drawn by Johannes Hevelius in 1687, a small zigzag of stars squeezed between Cygnus and Andromeda. Faint but lively, it is a reminder that even the quietest corners of the sky hold a story.</p>
               </div>
             </li>
             <li class="cd-card" id="leo">
@@ -534,7 +542,7 @@
                 <span class="cd-meaning">The Lion</span>
               </button>
               <div class="cd-about" id="leo-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Lion is the Nemean lion, whose golden hide no weapon could pierce, slain by Heracles in the first of his labours. A fire sign of the zodiac, Leo stands for courage, pride and a generous heart, and its brightest star, Regulus, means “the little king”.</p>
               </div>
             </li>
             <li class="cd-card" id="lmi">
@@ -544,7 +552,7 @@
                 <span class="cd-meaning">The Little Lion</span>
               </button>
               <div class="cd-about" id="lmi-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Little Lion was created by Johannes Hevelius in 1687, a small cub resting between the Great Bear and Leo. It is so faint that it has no star marked with the Greek letter alpha at all.</p>
               </div>
             </li>
             <li class="cd-card" id="lep">
@@ -554,7 +562,7 @@
                 <span class="cd-meaning">The Hare</span>
               </button>
               <div class="cd-about" id="lep-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Hare crouches at Orion’s feet, hiding from the hunter and his two dogs. It is one of the 48 ancient constellations listed by the astronomer Ptolemy almost two thousand years ago.</p>
               </div>
             </li>
             <li class="cd-card" id="lib">
@@ -564,7 +572,7 @@
                 <span class="cd-meaning">The Scales</span>
               </button>
               <div class="cd-about" id="lib-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Scales are the only sign of the zodiac that is an object rather than a living being, often seen as the scales of justice held by Astraea, the goddess who stands beside them as Virgo. An air sign of the zodiac, Libra speaks of balance, harmony and fairness, and its stars once formed the claws of the Scorpion.</p>
               </div>
             </li>
             <li class="cd-card" id="lup">
@@ -574,7 +582,7 @@
                 <span class="cd-meaning">The Wolf</span>
               </button>
               <div class="cd-about" id="lup-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Wolf hangs from the spear of the Centaur. In ancient Greek sky lore it was simply a wild beast, and only the Romans named it the Wolf; it lies in a rich stretch of the southern Milky Way.</p>
               </div>
             </li>
             <li class="cd-card" id="lyn">
@@ -584,7 +592,7 @@
                 <span class="cd-meaning">The Lynx</span>
               </button>
               <div class="cd-about" id="lyn-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Lynx was drawn by Johannes Hevelius in 1687 in a faint stretch of the northern sky. He joked that you would need the eyes of a lynx to see it.</p>
               </div>
             </li>
             <li class="cd-card" id="lyr">
@@ -594,7 +602,7 @@
                 <span class="cd-meaning">The Lyre</span>
               </button>
               <div class="cd-about" id="lyr-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Lyre is the celestial harp made by Hermes and given to Orpheus by Apollo, whose music could charm stones, trees and rivers. After Orpheus died, Zeus placed his lyre among the stars, where it holds Vega, one of the brightest stars of the summer sky.</p>
               </div>
             </li>
             <li class="cd-card" id="men">
@@ -604,7 +612,7 @@
                 <span class="cd-meaning">The Table Mountain</span>
               </button>
               <div class="cd-about" id="men-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Table Mountain is the only constellation named after a place on Earth: Table Mountain above Cape Town, where Lacaille mapped the southern sky. Like the real mountain wrapped in cloud, it holds part of the Large Magellanic Cloud.</p>
               </div>
             </li>
             <li class="cd-card" id="mic">
@@ -614,7 +622,7 @@
                 <span class="cd-meaning">The Microscope</span>
               </button>
               <div class="cd-about" id="mic-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Microscope was added by Lacaille in the 1750s, celebrating the instrument that opened up the hidden world of the very small. Its stars are faint, lying just below Capricornus.</p>
               </div>
             </li>
             <li class="cd-card" id="mon">
@@ -624,7 +632,7 @@
                 <span class="cd-meaning">The Unicorn</span>
               </button>
               <div class="cd-about" id="mon-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Unicorn gallops along the Milky Way between Orion and the Little Dog, a creature of legend drawn by Petrus Plancius in the early 1600s. Its stars are faint, but it holds the Rosette Nebula, a cloud of glowing gas shaped like a rose.</p>
               </div>
             </li>
             <li class="cd-card" id="mus">
@@ -634,7 +642,7 @@
                 <span class="cd-meaning">The Fly</span>
               </button>
               <div class="cd-about" id="mus-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Fly buzzes just below the Southern Cross, one of the constellations created by Dutch navigators in the 1590s. It was once called Apis, the Bee.</p>
               </div>
             </li>
             <li class="cd-card" id="nor">
@@ -644,7 +652,7 @@
                 <span class="cd-meaning">The Carpenter’s Square</span>
               </button>
               <div class="cd-about" id="nor-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Norma is the carpenter’s square, added by Lacaille in the 1750s among his instruments of art and science. Its faint stars lie in the southern Milky Way, between the Wolf and the Altar.</p>
               </div>
             </li>
             <li class="cd-card" id="oct">
@@ -654,7 +662,7 @@
                 <span class="cd-meaning">The Octant</span>
               </button>
               <div class="cd-about" id="oct-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Octans is the octant, a navigator’s instrument added by Lacaille in the 1750s. It holds the south celestial pole, marked only by the faint star Sigma Octantis, a far dimmer guide than the North Star.</p>
               </div>
             </li>
             <li class="cd-card" id="oph">
@@ -664,7 +672,7 @@
                 <span class="cd-meaning">The Serpent Bearer</span>
               </button>
               <div class="cd-about" id="oph-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Serpent Bearer is Asclepius, a healer so skilled he could bring the dead back to life, until Zeus struck him down and placed him among the stars. Holding the great serpent Serpens, he stands across the Sun’s path, which has earned him the name of the 13th zodiac sign.</p>
               </div>
             </li>
             <li class="cd-card" id="ori">
@@ -674,7 +682,7 @@
                 <span class="cd-meaning">The Hunter</span>
               </button>
               <div class="cd-about" id="ori-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Orion the Hunter boasted that he could kill every animal on Earth, so Gaia sent a scorpion to sting him, and the gods placed the two on opposite sides of the sky, so that Orion sets as the Scorpion rises. His belt of three stars, with red Betelgeuse at his shoulder and blue-white Rigel at his foot, makes him the easiest constellation to find on winter nights.</p>
               </div>
             </li>
             <li class="cd-card" id="pav">
@@ -684,7 +692,7 @@
                 <span class="cd-meaning">The Peacock</span>
               </button>
               <div class="cd-about" id="pav-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Peacock recalls Hera’s sacred bird, whose tail she decorated with the hundred eyes of her watchman Argus. It was drawn by Dutch navigators in the 1590s, and its brightest star is simply called Peacock.</p>
               </div>
             </li>
             <li class="cd-card" id="peg">
@@ -694,7 +702,7 @@
                 <span class="cd-meaning">The Winged Horse</span>
               </button>
               <div class="cd-about" id="peg-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Pegasus, the winged horse, sprang from the neck of Medusa when Perseus beheaded her, and later carried the hero Bellerophon into battle. One of the largest constellations, covering 2.7% of the night sky, it is easy to find by the Great Square of four stars that marks its body.</p>
               </div>
             </li>
             <li class="cd-card" id="per">
@@ -704,7 +712,7 @@
                 <span class="cd-meaning">The Slayer of Medusa</span>
               </button>
               <div class="cd-about" id="per-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Perseus is the hero who beheaded Medusa and, on his way home, rescued Andromeda from the sea monster. He holds the Gorgon’s head, marked by Algol, the “demon star”, whose light dims every few days as if the monster were winking, and each August the Perseid meteors seem to fall from his stars.</p>
               </div>
             </li>
             <li class="cd-card" id="phe">
@@ -714,7 +722,7 @@
                 <span class="cd-meaning">The Firebird</span>
               </button>
               <div class="cd-about" id="phe-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Phoenix is the immortal firebird that bursts into flames at the end of its life and rises again from its own ashes. It was drawn by Dutch navigators in the 1590s, and its brightest star, Ankaa, takes its name from a legendary bird of Arabic lore.</p>
               </div>
             </li>
             <li class="cd-card" id="pic">
@@ -724,7 +732,7 @@
                 <span class="cd-meaning">The Painter’s Easel</span>
               </button>
               <div class="cd-about" id="pic-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Pictor is the painter’s easel, added by Lacaille in the 1750s to honour the artist’s craft. Among its faint stars is Beta Pictoris, a young star circled by a disc of dust where new planets are being born.</p>
               </div>
             </li>
             <li class="cd-card" id="psc">
@@ -734,7 +742,7 @@
                 <span class="cd-meaning">The Fishes</span>
               </button>
               <div class="cd-about" id="psc-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Fishes are Aphrodite and her son Eros, who turned themselves into fish and tied their tails together with a cord so they would not lose each other while escaping the monster Typhon. A water sign of the zodiac, Pisces speaks of dreams, compassion and the bonds that hold us together.</p>
               </div>
             </li>
             <li class="cd-card" id="psa">
@@ -744,7 +752,7 @@
                 <span class="cd-meaning">The Southern Fish</span>
               </button>
               <div class="cd-about" id="psa-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Southern Fish drinks the stream of water pouring from Aquarius’s jar, and was said to be the parent of the two fishes of Pisces. Its brightest star, Fomalhaut, means “the mouth of the fish” and shines alone in the autumn sky.</p>
               </div>
             </li>
             <li class="cd-card" id="pup">
@@ -754,7 +762,7 @@
                 <span class="cd-meaning">The Stern</span>
               </button>
               <div class="cd-about" id="pup-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Stern was once the back of Argo Navis, the ship of Jason and the Argonauts. Rich in star clusters, it lies along the Milky Way, just behind the Great Dog.</p>
               </div>
             </li>
             <li class="cd-card" id="pyx">
@@ -764,7 +772,7 @@
                 <span class="cd-meaning">The Mariner’s Compass</span>
               </button>
               <div class="cd-about" id="pyx-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Pyxis is the mariner’s compass, added by Lacaille in the 1750s and placed beside the old ship Argo as if to help it find its way. Its stars are faint and few, like a needle glinting in the dark.</p>
               </div>
             </li>
             <li class="cd-card" id="ret">
@@ -774,7 +782,7 @@
                 <span class="cd-meaning">The Net</span>
               </button>
               <div class="cd-about" id="ret-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Reticulum is the fine crosshair of threads that Lacaille set inside his telescope to measure the positions of the stars. It is a small diamond of stars near the Large Magellanic Cloud.</p>
               </div>
             </li>
             <li class="cd-card" id="sge">
@@ -784,7 +792,7 @@
                 <span class="cd-meaning">The Arrow</span>
               </button>
               <div class="cd-about" id="sge-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Arrow is the third smallest constellation, a slim shaft of stars flying across the Milky Way. In one tale it is the arrow Heracles shot to kill the eagle tormenting Prometheus; in others, it belongs to Apollo or to Eros.</p>
               </div>
             </li>
             <li class="cd-card" id="sgr">
@@ -794,7 +802,7 @@
                 <span class="cd-meaning">The Archer</span>
               </button>
               <div class="cd-about" id="sgr-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Archer, a centaur with his bow drawn, aims his arrow at the heart of the Scorpion. A fire sign of the zodiac, Sagittarius stands for freedom, wisdom and the search for meaning, and in his direction lies the centre of our galaxy.</p>
               </div>
             </li>
             <li class="cd-card" id="sco">
@@ -804,7 +812,7 @@
                 <span class="cd-meaning">The Scorpion</span>
               </button>
               <div class="cd-about" id="sco-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Scorpion was sent to sting the proud hunter Orion, and the two were placed on opposite sides of the sky so they would never meet again. A water sign of the zodiac, Scorpio speaks of passion, mystery and transformation, and its heart is the red star Antares, “the rival of Mars”.</p>
               </div>
             </li>
             <li class="cd-card" id="scl">
@@ -814,7 +822,7 @@
                 <span class="cd-meaning">The Sculptor</span>
               </button>
               <div class="cd-about" id="scl-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Sculptor was added by Lacaille in the 1750s as the sculptor’s studio. Its stars are faint, but through them we look out towards the south pole of our galaxy and the Sculptor Galaxy, a bright spiral visible in small telescopes.</p>
               </div>
             </li>
             <li class="cd-card" id="sct">
@@ -824,7 +832,7 @@
                 <span class="cd-meaning">The Shield</span>
               </button>
               <div class="cd-about" id="sct-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Shield was drawn by Johannes Hevelius in 1684 in honour of the Polish king John III Sobieski, after his victory at the Battle of Vienna. Small as it is, it sits on one of the brightest patches of the Milky Way.</p>
               </div>
             </li>
             <li class="cd-card" id="ser">
@@ -834,7 +842,7 @@
                 <span class="cd-meaning">The Serpent</span>
               </button>
               <div class="cd-about" id="ser-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Serpent is the only constellation split in two, the Serpent’s Head and the Serpent’s Tail, held on either side by Ophiuchus, the healer. The snake, which sheds its skin and is reborn, has long been a symbol of healing and renewal.</p>
               </div>
             </li>
             <li class="cd-card" id="sex">
@@ -844,7 +852,7 @@
                 <span class="cd-meaning">The Sextant</span>
               </button>
               <div class="cd-about" id="sex-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>Sextans is the sextant, drawn by Johannes Hevelius in 1687 in memory of the instrument he used to measure the stars, lost when a fire destroyed his observatory. Its stars are faint, lying just below Leo.</p>
               </div>
             </li>
             <li class="cd-card" id="tau">
@@ -854,7 +862,7 @@
                 <span class="cd-meaning">The Bull</span>
               </button>
               <div class="cd-about" id="tau-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Bull is Zeus in disguise, who carried the princess Europa across the sea to Crete. An earth sign of the zodiac, Taurus speaks of patience, beauty and earthly pleasures, and on its shoulder ride the Pleiades, the Seven Sisters, while its red eye, Aldebaran, glows beside the Hyades.</p>
               </div>
             </li>
             <li class="cd-card" id="tel">
@@ -864,7 +872,7 @@
                 <span class="cd-meaning">The Telescope</span>
               </button>
               <div class="cd-about" id="tel-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Telescope was added by Lacaille in the 1750s to honour the instrument that changed the way we see the sky. Fittingly, its stars are so faint that you need a clear, dark night to find them.</p>
               </div>
             </li>
             <li class="cd-card" id="tri">
@@ -874,7 +882,7 @@
                 <span class="cd-meaning">The Triangle</span>
               </button>
               <div class="cd-about" id="tri-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Triangle is a small, neat figure of three stars between Andromeda and Aries, sometimes said to be the island of Sicily or the delta of the Nile. It holds the Triangulum Galaxy, one of the most distant things you can see with the naked eye.</p>
               </div>
             </li>
             <li class="cd-card" id="tra">
@@ -884,7 +892,7 @@
                 <span class="cd-meaning">The Southern Triangle</span>
               </button>
               <div class="cd-about" id="tra-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Southern Triangle is a bright, tidy triangle close to Alpha Centauri, drawn by Dutch navigators in the 1590s. It is far easier to spot than its faint northern twin.</p>
               </div>
             </li>
             <li class="cd-card" id="tuc">
@@ -894,7 +902,7 @@
                 <span class="cd-meaning">The Toucan</span>
               </button>
               <div class="cd-about" id="tuc-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Toucan, with its great bill, was drawn by Dutch navigators in the 1590s. It holds the Small Magellanic Cloud, a little galaxy neighbouring our own, and 47 Tucanae, one of the brightest globular clusters in the sky.</p>
               </div>
             </li>
             <li class="cd-card" id="uma">
@@ -904,7 +912,7 @@
                 <span class="cd-meaning">The Great Bear</span>
               </button>
               <div class="cd-about" id="uma-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Great Bear is Callisto, a nymph loved by Zeus and turned into a bear by jealous Hera, then lifted into the sky by Zeus. One of the largest constellations, covering 3.1% of the night sky, it holds the Big Dipper, whose two end stars point the way to the North Star.</p>
               </div>
             </li>
             <li class="cd-card" id="umi">
@@ -914,7 +922,7 @@
                 <span class="cd-meaning">The Little Bear</span>
               </button>
               <div class="cd-about" id="umi-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Little Bear is Arcas, Callisto’s son, placed in the sky beside his mother. The tip of its tail is Polaris, the North Star, which has guided travellers for centuries because the whole sky seems to turn around it.</p>
               </div>
             </li>
             <li class="cd-card" id="vel">
@@ -924,7 +932,7 @@
                 <span class="cd-meaning">The Sails</span>
               </button>
               <div class="cd-about" id="vel-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Sails were once part of Argo Navis, the great ship of Jason and the Argonauts. They billow in the southern Milky Way, and with the Keel they share the False Cross, a shape often mistaken for the Southern Cross.</p>
               </div>
             </li>
             <li class="cd-card" id="vir">
@@ -934,7 +942,7 @@
                 <span class="cd-meaning">The Maiden</span>
               </button>
               <div class="cd-about" id="vir-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Maiden is usually seen as Astraea, goddess of justice and the last of the immortals to leave the Earth, holding a sheaf of wheat. An earth sign of the zodiac and one of the largest constellations, covering 3.1% of the night sky, it shines with Spica, “the ear of wheat”.</p>
               </div>
             </li>
             <li class="cd-card" id="vol">
@@ -944,7 +952,7 @@
                 <span class="cd-meaning">The Flying Fish</span>
               </button>
               <div class="cd-about" id="vol-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Flying Fish leaps out of the southern seas, drawn by Dutch navigators who watched these fish glide above the waves on their voyages. It lies beside the Keel of the ship Argo, as if leaping alongside it.</p>
               </div>
             </li>
             <li class="cd-card" id="vul">
@@ -954,7 +962,7 @@
                 <span class="cd-meaning">The Little Fox</span>
               </button>
               <div class="cd-about" id="vul-about" hidden>
-                <p class="cd-soon">Its story is still being written in the stars. Come back soon.</p>
+                <p>The Little Fox was drawn by Johannes Hevelius in 1687, originally carrying a goose in its jaws. It lies inside the Summer Triangle and holds the Dumbbell Nebula, the glowing remains of a dying star.</p>
               </div>
             </li>
           </ul>

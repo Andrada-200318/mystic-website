@@ -11,7 +11,18 @@ const cdEmpty = document.getElementById("cdEmpty");
 const cdCards = [...cdGrid.querySelectorAll(".cd-card")];
 const cdCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Lower case without accents, so "bootes" finds Boötes
+// The Romanian page (ro/articles/constellation-dictionary) uses this same script, so the count speaks its language
+const cdRomanian = document.documentElement.lang.startsWith("ro");
+
+function countLabel(n) {
+  if (!cdRomanian) return n === 1 ? "1 constellation" : `${n} constellations`;
+  if (n === 1) return "1 constelație";
+  // Romanian puts "de" before the noun from 20 on (20 de constelații), but not for 1 to 19 after a hundred (101 constelații)
+  const rest = n % 100;
+  return rest >= 20 || (rest === 0 && n > 0) ? `${n} de constelații` : `${n} constelații`;
+}
+
+// Lower case without accents, so "bootes" finds Boötes and "lebada" finds Lebăda
 const plain = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
 const cdIndex = cdCards.map((card) => ({
@@ -58,7 +69,7 @@ cdSearch.addEventListener("input", () => {
     if (!match && card.classList.contains("is-open")) closeCard(card);
     if (match) shown++;
   });
-  cdCount.textContent = shown === 1 ? "1 constellation" : `${shown} constellations`;
+  cdCount.textContent = countLabel(shown);
   cdEmpty.hidden = shown > 0;
 });
 
