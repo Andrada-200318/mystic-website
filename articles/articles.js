@@ -18,6 +18,8 @@ const herbs = {
   mugwort:    { kind: "leaves",  stem: "#76866f", leaf: "#c4cfbf", leafW: 2.4, leafL: 7.5, petal: "#e3d9a0", heart: "#a47e36" },
   chamomile:  { kind: "flowers", stem: "#7b9566", leaf: "#93ad7d", leafW: 1.6, leafL: 5,   petal: "#f5f0e1", heart: "#e9c25a" },
   rose:       { kind: "flowers", stem: "#6b8559", leaf: "#7f9a6c", leafW: 3,   leafL: 5,   petal: "#e597ad", heart: "#a8455f" },
+  thyme:      { kind: "leaves",  stem: "#6e7f5c", leaf: "#8fa57e", leafW: 1.8, leafL: 3.2, petal: "#d9a9d8", heart: "#f3dfa6", step: 0.08 },
+  borage:     { kind: "flowers", stem: "#6f8a62", leaf: "#88a47a", leafW: 3.2, leafL: 6,   petal: "#7f9fe6", heart: "#2c2f6b" },
   calendula:  { kind: "flowers", stem: "#728d5e", leaf: "#8fa877", leafW: 2.6, leafL: 6,   petal: "#f0a64a", heart: "#b9581c" },
   basil:      { kind: "leaves",  stem: "#6a8a52", leaf: "#86b46a", leafW: 4,   leafL: 6.5, petal: "#ece2f2", heart: "#a982c4", step: 0.2 },
 };
