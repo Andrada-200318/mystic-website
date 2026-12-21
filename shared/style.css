@@ -2666,6 +2666,49 @@ h3 {
   }
 }
 
+/* Labels with small arrows pointing at the stars a description names. They stay hidden in the small grid
+   and fade in once a card is open and its lines have drawn. Their places are worked out with the drawing. */
+.cd-tags {
+  display: none;
+}
+
+.cd-card.is-open .cd-tags {
+  display: inline;
+  animation: cd-tags-in 0.9s ease-out 1.1s both;
+}
+
+.cd-ring {
+  fill: none;
+  stroke: var(--lilac);
+  stroke-width: 0.35;
+  stroke-opacity: 0.8;
+}
+
+.cd-arrow {
+  fill: none;
+  stroke: var(--lilac);
+  stroke-width: 0.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cd-cluster {
+  fill: var(--gold-light);
+}
+
+.cd-tag text {
+  font-family: "Cinzel", serif;
+  font-size: 4.2px;
+  letter-spacing: 0.04em;
+  fill: var(--lilac);
+}
+
+@keyframes cd-tags-in {
+  from {
+    opacity: 0;
+  }
+}
+
 .cd-about {
   padding: 22px 26px 22px 4px;
 }
@@ -2733,7 +2776,8 @@ h3 {
 
 @media (prefers-reduced-motion: reduce) {
   .cd-card.is-open .cd-lines,
-  .cd-card.is-open .cd-stars {
+  .cd-card.is-open .cd-stars,
+  .cd-card.is-open .cd-tags {
     animation: none;
   }
 }
