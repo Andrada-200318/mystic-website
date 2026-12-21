@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Metoda lui Freud de interpretare a viselor | Mystic Space</title>
+    <link rel="icon" type="image/png" href="../../../favicon.png">
+    <meta name="description" content="Fără dicționar de vise și fără înțelesuri fixe: cum citea Sigmund Freud fiecare vis ca pe o dorință deghizată, cele patru măști pe care le poartă mintea adormită și un jurnal în care să-ți citești propriile vise.">
+    <meta name="author" content="Andrada Alexiuc">
+    <link rel="alternate" hreflang="en" href="https://andrada-200318.github.io/mystic-website/articles/freud-dream-interpretation/">
+    <link rel="alternate" hreflang="ro" href="https://andrada-200318.github.io/mystic-website/ro/articles/freud-dream-interpretation/">
+    <link rel="alternate" hreflang="x-default" href="https://andrada-200318.github.io/mystic-website/articles/freud-dream-interpretation/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../shared/style.css">
+
+    <script src="../../../shared/consent.js" defer></script>
+    <script src="../../../shared/lore-note.js" data-note="moth" defer></script>
+    <script src="../../../shared/menu.js" defer></script>
+    <script src="../../../articles/freud-dream-interpretation/golden-wire.js" defer></script>
+
+    <script data-goatcounter="https://mystic-space-website.goatcounter.com/count"
+           async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body>
+    <!-- The dream drawings in gold lines: a closed eye between the sections, an open eye and a masquerade mask for the two faces
+         of a dream, and a feeling on the move, three worries melting into one, a crown and a book of tales for the four masks.
+         Each <symbol> is drawn in a 120 x 120 square and is reused behind the entries and in the faint pattern behind the whole article.
+         The rf- names are shared with the folklore articles, so the same styles in style.css apply.
+         The English page (articles/freud-dream-interpretation) carries the same drawings, so a change to one belongs in both. -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="gold-sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120">
+          <stop offset="0" stop-color="#f3dfa6"/>
+          <stop offset="0.55" stop-color="#d6b36a"/>
+          <stop offset="1" stop-color="#a47e36"/>
+        </linearGradient>
+        <linearGradient id="rf-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
+          <stop offset="0" stop-color="#d6b36a" stop-opacity="0"/>
+          <stop offset="0.3" stop-color="#d6b36a"/>
+          <stop offset="0.5" stop-color="#f3dfa6"/>
+          <stop offset="0.7" stop-color="#d6b36a"/>
+          <stop offset="1" stop-color="#d6b36a" stop-opacity="0"/>
+        </linearGradient>
+        <!-- The golden wire drawn round "manifest content" and "latent content" -->
+        <linearGradient id="dw-wire-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f3dfa6"/>
+          <stop offset="0.5" stop-color="#d6b36a"/>
+          <stop offset="1" stop-color="#f3dfa6"/>
+        </linearGradient>
+        <radialGradient id="dw-glow">
+          <stop offset="0" stop-color="#f3dfa6" stop-opacity="0.6"/>
+          <stop offset="1" stop-color="#f3dfa6" stop-opacity="0"/>
+        </radialGradient>
+
+        <path id="rf-spark" d="M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z"/>
+
+        <!-- A sleeping eye under a crescent moon, between two fading lines, drawn above each section heading -->
+        <symbol id="dw-divider" viewBox="0 0 320 28">
+          <g stroke="url(#rf-line)" stroke-width="1" fill="none">
+            <path d="M8 19H134M186 19H312"/>
+            <path d="M44 23H134M186 23H276" stroke-opacity="0.45"/>
+          </g>
+          <path d="M138 19l4-4 4 4-4 4z M174 19l4-4 4 4-4 4z" fill="url(#gold-sheen)"/>
+          <circle cx="160" cy="7" r="8" fill="url(#dw-glow)"/>
+          <path d="M161 1A4.5 4.5 0 0 0 161 10A5.5 5.5 0 0 1 161 1Z" fill="url(#gold-sheen)"/>
+          <g stroke="url(#gold-sheen)" stroke-width="1" stroke-linecap="round" fill="none">
+            <path d="M148 14Q160 24 172 14"/>
+            <path d="M152 18l-2 4M160 20v4.5M168 18l2 4"/>
+          </g>
+        </symbol>
+
+        <!-- An open eye, wide awake: the dream as you remember it -->
+        <symbol id="dw-eye" viewBox="0 0 120 120">
+          <path d="M14 62Q60 24 106 62Q60 100 14 62Z"/>
+          <circle cx="60" cy="62" r="15"/>
+          <circle cx="60" cy="62" r="6" fill="url(#gold-sheen)" stroke="none"/>
+          <path d="M30 46l-6-8M45 38l-3-9M60 35v-10M75 38l3-9M90 46l6-8"/>
+          <use href="#rf-spark" transform="translate(98 20) scale(0.45)" fill="url(#gold-sheen)" stroke="none"/>
+          <use href="#rf-spark" transform="translate(22 96) scale(0.35)" fill="url(#gold-sheen)" stroke="none"/>
+        </symbol>
+
+        <!-- A masquerade mask on its ribbons: what the dream hides -->
+        <symbol id="dw-mask" viewBox="0 0 120 120">
+          <path d="M18 52Q40 40 60 52Q80 40 102 52Q100 74 80 76Q68 76 60 66Q52 76 40 76Q20 74 18 52Z"/>
+          <ellipse cx="40" cy="59" rx="9" ry="5"/>
+          <ellipse cx="80" cy="59" rx="9" ry="5"/>
+          <path d="M18 52Q6 64 12 84M18 52Q12 70 22 88M102 52Q114 64 108 84M102 52Q108 70 98 88"/>
+          <path d="M60 40V30M54 33Q60 22 66 33"/>
+          <use href="#rf-spark" transform="translate(60 98) scale(0.5)" fill="url(#gold-sheen)" stroke="none"/>
+          <use href="#rf-spark" transform="translate(96 22) scale(0.35)" fill="url(#gold-sheen)" stroke="none"/>
+        </symbol>
+
+        <!-- The Shift: a strong feeling leaps along a dotted path and lands on something small and harmless -->
+        <symbol id="dw-shift" viewBox="0 0 120 120">
+          <path d="M34 54C30 44 16 46 18 56C20 64 28 70 34 78C40 70 48 64 50 56C52 46 38 44 34 54Z"/>
+          <path d="M42 40Q66 14 90 42" stroke-dasharray="2 4"/>
+          <path d="M84 40L90 42L91 35"/>
+          <circle cx="88" cy="74" r="16"/>
+          <path d="M88 71C86 66 79 67 80 72C81 76 85 78 88 82C91 78 95 76 96 72C97 67 90 66 88 71Z" fill="url(#gold-sheen)" stroke="none"/>
+          <use href="#rf-spark" transform="translate(22 22) scale(0.4)" fill="url(#gold-sheen)" stroke="none"/>
+        </symbol>
+
+        <!-- The Blend: three faces of worry melting into a single figure -->
+        <symbol id="dw-blend" viewBox="0 0 120 120">
+          <circle cx="28" cy="32" r="10"/>
+          <circle cx="60" cy="22" r="10"/>
+          <circle cx="92" cy="32" r="10"/>
+          <path d="M33 42Q46 62 54 72M60 32V70M87 42Q74 62 66 72" stroke-dasharray="1 3.5"/>
+          <circle cx="60" cy="88" r="17"/>
+          <g fill="url(#gold-sheen)" stroke="none">
+            <circle cx="54" cy="85" r="2.4"/><circle cx="66" cy="85" r="2.4"/><circle cx="60" cy="94" r="2.4"/>
+          </g>
+        </symbol>
+
+        <!-- The Picture: a crown, the dream's drawing of power -->
+        <symbol id="dw-crown" viewBox="0 0 120 120">
+          <path d="M30 84L24 44L44 62L60 34L76 62L96 44L90 84Z"/>
+          <path d="M30 84H90M31 76H89"/>
+          <g fill="url(#gold-sheen)" stroke="none">
+            <circle cx="24" cy="42" r="3.4"/><circle cx="60" cy="32" r="3.4"/><circle cx="96" cy="42" r="3.4"/>
+            <circle cx="45" cy="80" r="2"/><circle cx="60" cy="80" r="2"/><circle cx="75" cy="80" r="2"/>
+          </g>
+          <path d="M36 98Q60 92 84 98" stroke-dasharray="1 3.5"/>
+          <use href="#rf-spark" transform="translate(98 18) scale(0.4)" fill="url(#gold-sheen)" stroke="none"/>
+          <use href="#rf-spark" transform="translate(18 18) scale(0.3)" fill="url(#gold-sheen)" stroke="none"/>
+        </symbol>
+
+        <!-- The Story: an open book with a tale rising out of it towards the moon -->
+        <symbol id="dw-book" viewBox="0 0 120 120">
+          <path d="M60 94Q44 86 20 90V54Q44 50 60 58Q76 50 100 54V90Q76 86 60 94Z"/>
+          <path d="M60 58V94"/>
+          <path d="M28 64Q42 62 52 66M28 72Q42 70 52 74M28 80Q42 78 52 82M68 66Q78 62 92 64M68 74Q78 70 92 72M68 82Q78 78 92 80" stroke-opacity="0.6"/>
+          <path d="M60 50Q48 38 58 28Q68 18 62 8" stroke-dasharray="1 4"/>
+          <path d="M86 14A7 7 0 0 0 86 28A8.5 8.5 0 0 1 86 14Z" fill="url(#gold-sheen)" stroke="none"/>
+          <use href="#rf-spark" transform="translate(32 24) scale(0.4)" fill="url(#gold-sheen)" stroke="none"/>
+        </symbol>
+
+        <!-- The faint pattern of eyes, masks, crowns and books behind the whole article -->
+        <pattern id="dw-pattern" patternUnits="userSpaceOnUse" width="300" height="300">
+          <g fill="none" stroke="url(#gold-sheen)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <use href="#dw-eye" x="8" y="8" width="76" height="76"/>
+            <use href="#dw-mask" x="176" y="14" width="72" height="72"/>
+            <use href="#dw-book" x="94" y="104" width="70" height="70"/>
+            <use href="#dw-crown" x="214" y="132" width="74" height="74"/>
+            <use href="#dw-blend" x="14" y="190" width="66" height="66"/>
+            <use href="#dw-shift" x="160" y="216" width="68" height="68"/>
+            <use href="#rf-spark" transform="translate(130 46) scale(0.6)" fill="url(#gold-sheen)" stroke="none"/>
+            <use href="#rf-spark" transform="translate(48 150) scale(0.5)" fill="url(#gold-sheen)" stroke="none"/>
+            <use href="#rf-spark" transform="translate(270 270) scale(0.5)" fill="url(#gold-sheen)" stroke="none"/>
+          </g>
+        </pattern>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <h1>Mystic Space</h1>
+      <nav>
+        <a href="../../../">Acasă</a>
+        <details class="nav-menu">
+          <summary>Jocuri mistice</summary>
+          <div class="nav-menu-list">
+            <a href="../../../ro/tarot/">Tarotul zilei</a>
+            <a href="../../../ro/wish/">Globul dorințelor</a>
+            <a href="../../../ro/moon/">Altarul Lunii</a>
+            <a href="../../../ro/stars/">Țesătorul de stele</a>
+            <a href="../../../ro/tea/">Frunze de ceai</a>
+            <a href="../../../ro/tide/">Bazinul mareei</a>
+          </div>
+        </details>
+        <details class="nav-menu">
+          <summary>Zodiac</summary>
+          <div class="nav-menu-list">
+            <a href="../../../ro/zodiac/">Soare, Lună și Ascendent</a>
+            <a href="../../../ro/zodiac/#compatibility">Compatibilitate în dragoste</a>
+            <a href="../../../ro/chinese-zodiac/">Zodiacul chinezesc</a>
+          </div>
+        </details>
+        <a href="../../../articles/" class="active">Articole</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="article-back"><a href="../../../articles/">← Înapoi în Grădina Suspendată</a></p>
+
+      <article class="prose article rf-article">
+        <svg class="rf-backdrop" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#dw-pattern)"/></svg>
+
+        <p class="ornament">☾ ✦ ☽</p>
+        <p class="article-collection">Tâlcul viselor</p>
+        <h2>Metoda lui Freud de interpretare a viselor</h2>
+        <p class="article-subtitle">Fiecare vis păstrează un secret. Sigmund Freud credea că acesta este o dorință deghizată și că doar cel care visează îi poate smulge masca.</p>
+        <p class="article-byline">De Andrada Alexiuc · <time datetime="2026-11-26">26 noiembrie 2026</time></p>
+        <nav class="lang-switch" aria-label="Limba articolului">
+          <a href="../../../articles/freud-dream-interpretation/" hreflang="en" lang="en">English</a>
+          <span class="lang-current" aria-current="page">Română</span>
+        </nav>
+        <p class="ornament article-divider">✦</p>
+
+        <div class="article-body">
+          <p>De secole, oamenii caută în cărțile de vise tâlcul viziunilor lor de noapte, unde un șarpe înseamnă trădare, iar apa înseamnă lacrimi. Sigmund Freud, omul care a pornit primul în căutarea încăperilor ascunse ale minții, credea că niciun dicționar nu-ți poate spune ce înseamnă visul tău, pentru că aceeași imagine îi poate șopti altceva fiecărui om care doarme. Un câine poate fi un prieten într-un vis și o amenințare în altul. Ca să citești visul, trebuie mai întâi să-l citești pe cel care l-a visat.</p>
+          <p>În inima metodei sale se află o idee fermecătoare: <strong>fiecare vis este o dorință pe care ți-ai ascuns-o chiar ție și care se strecoară afară, deghizată, în timp ce dormi.</strong></p>
+
+          <svg class="article-section-divider" aria-hidden="true" focusable="false"><use href="#dw-divider"/></svg>
+          <h3>Cele două chipuri ale fiecărui vis</h3>
+
+          <section class="element-entry rf-entry">
+            <svg class="rf-sigil" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle cx="60" cy="60" r="56"/>
+              <circle class="sigil-ring" cx="60" cy="60" r="50" stroke-dasharray="2 5"/>
+              <use href="#dw-eye" x="12" y="12" width="96" height="96"/>
+            </svg>
+            <h4>Ce îți amintești</h4>
+            <p>Primul chip este visul așa cum ți-l amintești la trezire: locurile, oamenii și povestea ciudată pe care ai putea-o spune la cafeaua de dimineață. Freud l-a numit <span class="dw-circled">conținut manifest<svg class="dw-wire" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M150 8C110 0 40 2 14 18C-4 30 12 52 64 56C120 60 190 54 196 34C200 18 170 6 120 6C96 6 80 8 70 11"/></svg></span>.</p>
+          </section>
+
+          <section class="element-entry rf-entry">
+            <svg class="rf-sigil" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle cx="60" cy="60" r="56"/>
+              <circle class="sigil-ring" cx="60" cy="60" r="50" stroke-dasharray="2 5"/>
+              <use href="#dw-mask" x="12" y="12" width="96" height="96"/>
+            </svg>
+            <h4>Ce ascunde</h4>
+            <p>Al doilea chip stă dedesubt și păstrează adevăratul înțeles al visului. Freud l-a numit <span class="dw-circled">conținut latent<svg class="dw-wire" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M48 9C88 1 162 3 186 18C204 30 188 52 136 56C80 60 10 54 4 34C0 18 30 6 80 6C104 6 120 8 130 11"/></svg></span>. Aici locuiesc dorințele, tânjirile și conflictele lăuntrice prea gingașe sau prea tulburătoare ca să le privești în lumina zilei. Ele nu vorbesc niciodată deschis. Așteaptă să vii tu să le cauți.</p>
+          </section>
+
+          <svg class="article-section-divider" aria-hidden="true" focusable="false"><use href="#dw-divider"/></svg>
+          <h3>Măștile minții</h3>
+          <p>Freud credea că mintea adormită are patru feluri de a ascunde o dorință.</p>
+
+          <section class="element-entry rf-entry">
+            <svg class="rf-sigil" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle cx="60" cy="60" r="56"/>
+              <circle class="sigil-ring" cx="60" cy="60" r="50" stroke-dasharray="2 5"/>
+              <use href="#dw-shift" x="12" y="12" width="96" height="96"/>
+            </svg>
+            <h4>Mutarea</h4>
+            <p>Mintea mută un sentiment puternic de la ceea ce îl stârnește cu adevărat spre ceva care pare inofensiv. Dacă te cerți aprig cu cel mai bun prieten, ai putea visa că te lupți cu un câine. Furia este a ta. Și-a găsit doar un loc mai sigur unde să se așeze.</p>
+          </section>
+
+          <section class="element-entry rf-entry">
+            <svg class="rf-sigil" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle cx="60" cy="60" r="56"/>
+              <circle class="sigil-ring" cx="60" cy="60" r="50" stroke-dasharray="2 5"/>
+              <use href="#dw-blend" x="12" y="12" width="96" height="96"/>
+            </svg>
+            <h4>Contopirea</h4>
+            <p>Mai mulți oameni sau mai multe griji se topesc într-o singură siluetă. Un bărbat care îți apare în vis ar putea purta în el tensiunea dintre tine și tatăl tău, dorul de iubire și presiunea venită de la șef, toate într-un singur chip.</p>
+          </section>
+
+          <section class="element-entry rf-entry">
+            <svg class="rf-sigil" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle cx="60" cy="60" r="56"/>
+              <circle class="sigil-ring" cx="60" cy="60" r="50" stroke-dasharray="2 5"/>
+              <use href="#dw-crown" x="12" y="12" width="96" height="96"/>
+            </svg>
+            <h4>Imaginea</h4>
+            <p>Sentimentele și ideile care nu au formă primesc una. Dacă tânjești în taină după mai multă putere la serviciu, ai putea visa că porți o coroană. Nu îți dorești să fii de viță regală. Coroana este doar felul în care visul desenează <em>autoritatea</em>.</p>
+          </section>
+
+          <section class="element-entry rf-entry">
+            <svg class="rf-sigil" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle cx="60" cy="60" r="56"/>
+              <circle class="sigil-ring" cx="60" cy="60" r="50" stroke-dasharray="2 5"/>
+              <use href="#dw-book" x="12" y="12" width="96" height="96"/>
+            </svg>
+            <h4>Povestea</h4>
+            <p>La final, mintea țese bucățile risipite într-o poveste, și de aceea până și cel mai ciudat vis poate părea că are un fir al lui.</p>
+          </section>
+
+          <!-- How to read your own dreams, written in a dream journal with a quill resting beside it.
+               The page is ruled every 32px, and every line, heading and gap inside it is a multiple of that, so the words sit on the lines. -->
+          <section class="dw-journal">
+            <svg class="dw-quill" viewBox="0 0 100 320" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="url(#gold-sheen)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="dw-quill-vane" d="M50 14C76 40 84 104 74 166C68 196 58 216 52 230L50 230C44 214 36 194 32 166C24 108 28 46 50 14Z"/>
+                <g stroke-width="1" stroke-opacity="0.6">
+                  <path d="M51 40L60 30M51 56L68 44M52 72L74 60M52 88L77 76M52 104L78 92M52 120L77 108M52 136L76 124M52 152L74 140M52 168L71 158M52 184L66 176M51 200L60 194"/>
+                  <path d="M49 40L42 30M49 56L35 44M48 72L31 60M48 88L29 76M48 104L28 92M48 120L28 108M48 136L29 124M48 152L31 142M48 168L34 158M48 184L38 176M49 200L43 194"/>
+                </g>
+                <path d="M79 96L70 101M29 128L37 132"/>
+                <path d="M50 12Q53 140 50 240"/>
+                <path class="dw-quill-vane" d="M47 232Q48 268 50 302Q52 268 53 232Z"/>
+                <path d="M50 282V298"/>
+              </g>
+              <circle cx="50" cy="311" r="2.6" fill="url(#gold-sheen)"/>
+              <g fill="url(#gold-sheen)">
+                <use href="#rf-spark" transform="translate(84 18) scale(0.4)"/>
+                <use href="#rf-spark" transform="translate(14 86) scale(0.3)"/>
+                <use href="#rf-spark" transform="translate(88 214) scale(0.32)"/>
+              </g>
+            </svg>
+
+            <div class="dw-page">
+              <h3>Cum să-ți citești propriile vise</h3>
+
+              <h4>Lasă-ți gândurile să rătăcească</h4>
+              <p>Găsește un moment de liniște, poate cu o lumânare aprinsă sau cu o cană de ceai în mâini. Ia pe rând fiecare parte a visului și spune sau scrie tot ce-ți trece prin minte. Nu judeca și nu ascunde nimic, oricât de caraghios ți s-ar părea. Undeva, în acest șuvoi de gânduri, dorința ascunsă poate ieși la suprafață.</p>
+
+              <h4>Observă cine te tulbură</h4>
+              <p>Gândește-te la oamenii care îți modelează zilele: cine te neliniștește, cine îți lipsește, pe cine admiri și cine are putere asupra ta. Scrie într-un jurnal ce simți pentru ei. Adesea, tocmai aceste sentimente se întorc noaptea, deghizate.</p>
+
+              <h4>Caută simbolurile vechi</h4>
+              <p>Deși Freud disprețuia dicționarele de vise, a recunoscut că unele imagini par să-i viziteze aproape pe toți. Fidel reputației sale, a găsit dorința ascunsă aproape peste tot:</p>
+              <ul>
+                <li><strong>Săbii, stâlpi și turnuri:</strong> un simbol al dorinței masculine</li>
+                <li><strong>Călăria sau dansul:</strong> pasiune și intimitate</li>
+                <li><strong>Zborul:</strong> dor și dorință</li>
+                <li><strong>Căderea dinților:</strong> teama de îmbătrânire</li>
+              </ul>
+
+              <h4>Întreabă-te ce ții sub lacăt</h4>
+              <p>Înainte să închizi jurnalul, pune-ți în liniște o singură întrebare: <em>Ce nu-mi dau voie să simt?</em> Răspunsul este adesea cheia care descuie lacătul visului.</p>
+            </div>
+          </section>
+
+          <svg class="article-section-divider" aria-hidden="true" focusable="false"><use href="#dw-divider"/></svg>
+          <h3>Un cuvânt de prevedere</h3>
+          <p>Ideile lui Freud au deschis o ușă spre lumea lăuntrică, dar nu toată lumea este de acord cu ce se află dincolo de ea. Criticii săi atrag atenția că aproape orice vis poate fi citit ca o dorință ascunsă, dacă îl privești suficient de insistent. Ei mai observă că simbolurile lui vorbesc mai ales din punctul de vedere al unui bărbat și că așteptările celui care interpretează pot colora ceea ce găsește. Freud însuși își scria adesea cazurile din memorie.</p>
+          <p>Așa că nu te agăța prea strâns de metoda lui. Folosește-o ca pe un felinar, nu ca pe o hartă.</p>
+
+          <svg class="article-section-divider" aria-hidden="true" focusable="false"><use href="#dw-divider"/></svg>
+          <h3>Surse</h3>
+          <ul>
+            <li>Freud Museum London: <a href="https://www.freud.org.uk/schools/resources/the-interpretation-of-dreams/freuds-method-for-interpreting-dreams/">“Freud’s Method of Interpreting Dreams”</a> (în engleză)</li>
+            <li>Simply Psychology: <a href="https://www.simplypsychology.org/sigmund-freud-dream-theory.html">“Sigmund Freud Dream Theory”</a> (în engleză)</li>
+          </ul>
+        </div>
+
+        <p class="ornament article-end">☾ ✦ ☽</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p class="ornament">☾ ✦ ☽</p>
+      <nav class="footer-links">
+        <a href="../../../articles/">Articole</a>
+        <a href="../../../privacy/">Confidențialitate</a>
+        <button class="footer-button" type="button" data-cookie-settings>Setări cookie-uri</button>
+      </nav>
+      <p class="footer-note">Citirile noastre sunt pentru reflecție și divertisment. Nu înlocuiesc sfaturile medicale, juridice sau financiare.</p>
+      <p class="footer-copy">© 2026 Mystic Space</p>
+    </footer>
+  </body>
+</html>

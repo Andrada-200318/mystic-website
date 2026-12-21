@@ -133,6 +133,15 @@ const loreNotes = {
       text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe despre cer în nopțile lungi din turnul vechiului observator, numărând stelele fiecărei zodii, de la zodiacul occidental până la cele douăsprezece animale ale Orientului, și privind Luna cum vine și pleacă, de la nouă la plină. Nicio stea nu-ți poate alege drumul în locul tău, așa că păstrează aceste citiri pentru reflecție și încântare, iar grijile legate de sănătate, minte, lege și bani du-le la un specialist calificat.",
     },
   },
+  moth: {
+    picture: "moth.svg",
+    title: "A word from the moths of the night",
+    text: "This guide is intended for cosmic inspiration and entertainment, rather than a professional or scholarly review. We have gathered its dream lore fluttering at bedroom windows long after the candles went out, listening to sleepers murmur their secret wishes into the pillow. No reading of a dream can take the place of a therapist’s care, so keep these notes for reflection and delight, and if your dreams or your days weigh heavy on you, carry them, along with matters of body, law and coins, to a qualified professional.",
+    ro: {
+      title: "Un cuvânt de la fluturii de noapte",
+      text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe despre vise fâlfâind la ferestrele dormitoarelor mult după ce s-au stins lumânările, ascultând cum cei care dorm își șoptesc dorințele ascunse în pernă. Nicio tâlcuire a unui vis nu poate lua locul grijii unui terapeut, așa că păstrează aceste însemnări pentru reflecție și încântare, iar dacă visele sau zilele tale îți apasă sufletul, du-le, împreună cu grijile legate de sănătate, lege și bani, la un specialist calificat.",
+    },
+  },
 };
 
 // Pages under /ro/ have <html lang="ro">: their notes speak Romanian where a translation exists
