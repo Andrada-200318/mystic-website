@@ -1864,7 +1864,8 @@ h3 {
    the New Moon, the glyphs of Gemini, Virgo and Sagittarius, and crops planted by the Moon (articles/last-new-moon-2026),
    the Full Moon, the glyphs of Cancer, Libra, Scorpio, Capricorn and Pisces, a notebook of intentions and root crops (articles/last-full-moon-2026),
    owls, cuckoos, doors, cracked mirrors, broken crosses, graves, dreams, animals, salt and covered mirrors (articles/romanian-death-omens),
-   eyes, masks, a feeling on the move, three worries in one, a crown and a book of tales (articles/freud-dream-interpretation).
+   eyes, masks, a feeling on the move, three worries in one, a crown and a book of tales (articles/freud-dream-interpretation),
+   crystal clusters and crystals in water, sun, moon, starlight, sound and smoke (articles/crystal-cleansing).
    Each superstition borrows the .element-entry box of the zodiac elements, with its own object drawn behind the words. */
 .rf-article {
   position: relative;
@@ -2209,5 +2210,258 @@ h3 {
 
   .dw-wire path {
     transition: none;
+  }
+}
+
+/* ---------- The crystal cleansing guide (articles/crystal-cleansing) ---------- */
+
+/* A cluster of crystals glowing under the opening words */
+.cc-hero {
+  display: block;
+  width: min(260px, 72%);
+  height: auto;
+  margin: 18px auto 4px;
+  fill: none;
+  stroke: url(#gold-sheen);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px rgba(214, 179, 106, 0.4));
+}
+
+.cc-hero .cc-hero-ring {
+  transform-origin: 120px 96px;
+  stroke-width: 1.2;
+  stroke-opacity: 0.6;
+}
+
+.cc-hero-glow {
+  stroke: none;
+  animation: cc-glow 5s ease-in-out infinite;
+}
+
+.cc-hero-sparks use {
+  animation: cc-twinkle 3.6s ease-in-out infinite;
+}
+
+.cc-hero-sparks use:nth-child(2) { animation-delay: -1.2s; }
+.cc-hero-sparks use:nth-child(3) { animation-delay: -2.4s; }
+.cc-hero-sparks use:nth-child(4) { animation-delay: -0.6s; }
+
+@keyframes cc-glow {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes cc-twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Little gem tags naming the stones that shy from the sun, and those that love it */
+.element-entry .cc-stones-label {
+  margin: 14px 0 6px;
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.article-body .cc-stones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.article-body .cc-stones li {
+  margin: 0;
+  padding: 1px 12px 1px 24px;
+  border: 1px solid rgba(214, 179, 106, 0.55);
+  border-radius: 999px;
+  background: rgba(214, 179, 106, 0.1);
+  font-size: 1.05rem;
+  color: var(--gold-light);
+}
+
+.article-body .cc-stones li::before {
+  content: "";
+  left: 10px;
+  top: 50%;
+  width: 7px;
+  height: 10px;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold) 55%, #a47e36);
+  clip-path: polygon(50% 0, 100% 30%, 100% 70%, 50% 100%, 0 70%, 0 30%);
+  transform: translateY(-50%);
+}
+
+/* The stones to keep out of the sun wear lilac tags instead of gold */
+.article-body .cc-stones-shy li {
+  border-color: rgba(205, 178, 236, 0.45);
+  background: rgba(107, 47, 160, 0.22);
+  color: var(--lilac);
+}
+
+.article-body .cc-stones-shy li::before {
+  background: linear-gradient(180deg, var(--mist), var(--lilac) 55%, var(--violet));
+}
+
+/* The three phases of the Moon's nine-day window */
+.article-body .cc-phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 18px 0 6px;
+  text-align: center;
+}
+
+.article-body .cc-phases li {
+  margin: 0;
+  padding: 0;
+}
+
+.article-body .cc-phases li::before {
+  content: none;
+}
+
+.cc-phases svg {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 6px;
+  filter: drop-shadow(0 0 6px rgba(214, 179, 106, 0.45));
+}
+
+.cc-phases strong {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.cc-phases span {
+  display: block;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--lilac);
+}
+
+@media (max-width: 600px) {
+  .article-body .cc-phases {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The steps of each cleanse, written on a dotted journal card held on by a strip of violet tape,
+   with a small gold gem pinned in its corner. Each card leans a little; .cc-notes-alt leans the other way. */
+.cc-notes {
+  position: relative;
+  margin: 34px 14px 40px;
+  padding: 34px 28px 24px;
+  border-radius: 4px;
+  color: #2b1840;
+  background:
+    radial-gradient(circle, rgba(61, 18, 96, 0.22) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    radial-gradient(ellipse at 25% 10%, #fbf3df, #f0e1bd 65%, #e3cd9e);
+  box-shadow: 3px 3px 0 -1px #eadab4, 0 14px 30px rgba(0, 0, 0, 0.5);
+  transform: rotate(-0.7deg);
+}
+
+.cc-notes-alt {
+  transform: rotate(0.6deg);
+}
+
+/* The strip of tape across the top */
+.cc-notes::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -13px;
+  width: 130px;
+  height: 26px;
+  background: repeating-linear-gradient(-45deg, rgba(107, 47, 160, 0.6) 0 6px, rgba(140, 82, 196, 0.6) 6px 12px);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%);
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+/* The gold gem pinned in the corner */
+.cc-notes::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  width: 14px;
+  height: 20px;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold) 55%, #a47e36);
+  clip-path: polygon(50% 0, 100% 30%, 100% 70%, 50% 100%, 0 70%, 0 30%);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+}
+
+.article-body .cc-notes h4 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(61, 18, 96, 0.3);
+  font-family: "Cinzel", serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: #4a1d73;
+}
+
+.cc-notes ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cc-step;
+}
+
+.article-body .cc-notes li {
+  counter-increment: cc-step;
+  padding-left: 40px;
+  line-height: 1.5;
+}
+
+.article-body .cc-notes li + li {
+  margin-top: 10px;
+}
+
+/* Each step's number in a small gold ring */
+.article-body .cc-notes li::before {
+  content: counter(cc-step);
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid #a47e36;
+  border-radius: 50%;
+  background: rgba(214, 179, 106, 0.22);
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  color: #5a2386;
+}
+
+@media (max-width: 600px) {
+  .cc-notes,
+  .cc-notes-alt {
+    margin: 34px 2px 36px;
+    padding: 32px 18px 20px;
+    transform: none;
+  }
+
+  .article-body .cc-notes li {
+    padding-left: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-hero-glow,
+  .cc-hero-sparks use {
+    animation: none;
   }
 }
