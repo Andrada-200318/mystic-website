@@ -2683,6 +2683,22 @@ h3 {
   color: var(--lilac);
 }
 
+/* The last line of each description: what the constellation means in astrology, set apart in lilac
+   below a thin gold rule so the story and the meaning read as two separate steps. */
+.cd-about .cd-omen {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(232, 199, 102, 0.25);
+  font-style: italic;
+  color: var(--lilac);
+}
+
+.cd-about .cd-omen::before {
+  content: "✦ ";
+  font-style: normal;
+  color: var(--gold);
+}
+
 @media (max-width: 600px) {
   .article-body .cd-grid {
     gap: 10px;
