@@ -2465,3 +2465,259 @@ h3 {
     animation: none;
   }
 }
+
+/* ---------- The constellation dictionary (articles/constellation-dictionary) ---------- */
+
+/* The search bar */
+.cd-search {
+  margin: 26px 0 18px;
+  text-align: center;
+}
+
+.cd-search-label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.cd-search-input {
+  width: min(420px, 100%);
+  padding: 10px 20px 10px 44px;
+  border: 1px solid rgba(214, 179, 106, 0.55);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--mist);
+  /* A small gold star at the start of the bar */
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'><path d='M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z' fill='%23d6b36a'/></svg>") no-repeat 18px 50% / 14px 14px,
+    rgba(10, 3, 16, 0.6);
+  box-shadow: inset 0 0 12px rgba(107, 47, 160, 0.35);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cd-search-input::placeholder {
+  font-style: italic;
+  color: rgba(205, 178, 236, 0.6);
+}
+
+.cd-search-input:focus {
+  outline: none;
+  border-color: var(--gold-light);
+  box-shadow: inset 0 0 12px rgba(107, 47, 160, 0.35), 0 0 14px rgba(214, 179, 106, 0.4);
+}
+
+.cd-count {
+  margin: 8px 0 0;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--lilac);
+}
+
+.cd-empty {
+  margin: 10px 0 24px;
+  text-align: center;
+  font-style: italic;
+  color: var(--lilac);
+}
+
+/* Three constellations to a row; an open one spans the whole row, and the others close up around it */
+.article-body .cd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 14px;
+  margin: 0 0 30px;
+  padding: 0;
+}
+
+.article-body .cd-card {
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(214, 179, 106, 0.32);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 35%, rgba(61, 18, 96, 0.6), rgba(10, 3, 16, 0.8) 75%);
+  overflow: hidden;
+  scroll-margin: 20px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.article-body .cd-card::before {
+  content: none;
+}
+
+.article-body .cd-card:hover,
+.article-body .cd-card.is-open {
+  border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(214, 179, 106, 0.25);
+}
+
+.cd-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 14px 10px 16px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.cd-face:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: -4px;
+  border-radius: 14px;
+}
+
+.cd-sky {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+  overflow: visible;
+}
+
+.cd-field circle {
+  fill: var(--mist);
+  opacity: 0.35;
+}
+
+.cd-lines {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 0.7;
+  stroke-opacity: 0.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cd-stars {
+  fill: var(--gold-light);
+  filter: drop-shadow(0 0 1.5px rgba(243, 223, 166, 0.9));
+}
+
+.cd-name {
+  font-family: "Cinzel", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  color: var(--gold-light);
+  overflow-wrap: anywhere;
+}
+
+.cd-meaning {
+  margin-top: 2px;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--lilac);
+}
+
+/* The open constellation: its drawing grows on the left, its story on the right, and its lines draw themselves in */
+.article-body .cd-card.is-open {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+}
+
+.cd-card.is-open .cd-face {
+  padding: 22px 16px;
+}
+
+.cd-card.is-open .cd-sky {
+  max-width: 280px;
+}
+
+.cd-card.is-open .cd-name {
+  font-size: 1.2rem;
+}
+
+.cd-card.is-open .cd-lines {
+  stroke-dasharray: 1;
+  animation: cd-draw 1.8s ease-out both;
+}
+
+.cd-card.is-open .cd-stars {
+  animation: cd-shine 1.2s ease-out both;
+}
+
+@keyframes cd-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cd-shine {
+  from {
+    opacity: 0.3;
+  }
+}
+
+.cd-about {
+  padding: 22px 26px 22px 4px;
+}
+
+.cd-about p {
+  margin: 0 0 12px;
+}
+
+.cd-about p:last-child {
+  margin-bottom: 0;
+}
+
+.cd-about .cd-soon {
+  font-style: italic;
+  color: var(--lilac);
+}
+
+@media (max-width: 600px) {
+  .article-body .cd-grid {
+    gap: 10px;
+  }
+
+  .cd-face {
+    padding: 10px 6px 12px;
+  }
+
+  .cd-name {
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+  }
+
+  .cd-meaning {
+    font-size: 0.9rem;
+  }
+
+  /* On phones the open constellation stacks: drawing above, story below */
+  .article-body .cd-card.is-open {
+    grid-template-columns: 1fr;
+  }
+
+  .cd-card.is-open .cd-sky {
+    max-width: 220px;
+  }
+
+  .cd-about {
+    padding: 0 18px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-card.is-open .cd-lines,
+  .cd-card.is-open .cd-stars {
+    animation: none;
+  }
+}
