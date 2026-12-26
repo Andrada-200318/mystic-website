@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What is Tarot? | Mystic Space</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <meta name="description" content="What tarot is, what kind of questions you can bring to it, and how its 78 cards are divided between the Major Arcana, the Minor Arcana and the Court Cards.">
+    <meta name="author" content="Ștefan Murariu">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/style.css">
+
+    <script src="../../shared/consent.js" defer></script>
+    <script src="../../shared/menu.js" defer></script>
+
+    <script data-goatcounter="https://mystic-space-website.goatcounter.com/count"
+           async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body>
+    <!-- The gold tarot cards, the same drawings as in articles/tarot-card-meanings, used here for the picture of the deck -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="gold-sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120">
+          <stop offset="0" stop-color="#f3dfa6"/>
+          <stop offset="0.55" stop-color="#d6b36a"/>
+          <stop offset="1" stop-color="#a47e36"/>
+        </linearGradient>
+        <linearGradient id="tc-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
+          <stop offset="0" stop-color="#d6b36a" stop-opacity="0"/>
+          <stop offset="0.3" stop-color="#d6b36a"/>
+          <stop offset="0.5" stop-color="#f3dfa6"/>
+          <stop offset="0.7" stop-color="#d6b36a"/>
+          <stop offset="1" stop-color="#d6b36a" stop-opacity="0"/>
+        </linearGradient>
+
+        <!-- Two small cards fanned between two fading gold lines, drawn above each section heading -->
+        <symbol id="tc-divider" viewBox="0 0 320 28">
+          <g stroke="url(#tc-line)" stroke-width="1" fill="none">
+            <path d="M8 14H136M184 14H312"/>
+            <path d="M40 10.5H136M184 17.5H280" stroke-opacity="0.45"/>
+          </g>
+          <g stroke="url(#gold-sheen)" stroke-width="1.3" fill="#12051c" stroke-linejoin="round">
+            <rect x="146" y="3" width="14" height="22" rx="1.6" transform="rotate(-12 153 14)"/>
+            <rect x="160" y="3" width="14" height="22" rx="1.6" transform="rotate(12 167 14)"/>
+          </g>
+          <path d="M167 9.5Q167 14 171.5 14Q167 14 167 18.5Q167 14 162.5 14Q167 14 167 9.5Z" fill="url(#gold-sheen)" transform="rotate(12 167 14)"/>
+        </symbol>
+
+        <!-- The border of every card -->
+        <symbol id="tc-frame" viewBox="0 0 70 120">
+          <rect x="4" y="4" width="62" height="112" rx="3.5" stroke-opacity="0.6"/>
+          <rect x="7" y="7" width="56" height="106" rx="2" stroke-dasharray="0.6 2.2" stroke-opacity="0.75"/>
+          <path d="M25 24H45M25 96H45" stroke-opacity="0.4"/>
+        </symbol>
+
+        <!-- ===== The four suits ===== -->
+        <!-- Wands: a sprouting staff -->
+        <symbol id="tc-wand" viewBox="0 0 20 20">
+          <path d="M10 18.5V3.3M8.6 18.5H11.4"/>
+          <circle cx="10" cy="2.2" r="1.1"/>
+          <path d="M10 9.5C8 9.8 6.4 8.8 5.8 6.8C7.8 6.6 9.4 7.6 10 9.5Z"/>
+          <path d="M10 13.5C12 13.8 13.6 12.8 14.2 10.8C12.2 10.6 10.6 11.6 10 13.5Z"/>
+        </symbol>
+        <!-- Cups: a chalice -->
+        <symbol id="tc-cup" viewBox="0 0 20 20">
+          <path d="M4.5 3.5H15.5Q15.5 11 10 12Q4.5 11 4.5 3.5Z"/>
+          <path d="M4.8 5.5Q10 7.3 15.2 5.5" stroke-opacity="0.6"/>
+          <path d="M10 12V15.5M7.5 15.5H12.5M6.5 17.5H13.5"/>
+        </symbol>
+        <!-- Swords: an upright sword -->
+        <symbol id="tc-sword" viewBox="0 0 20 20">
+          <path d="M10 1.5L11.6 4V12.5H8.4V4Z"/>
+          <path d="M10 4.5V11.5" stroke-opacity="0.5"/>
+          <path d="M5.5 12.5H14.5M10 12.5V16.5"/>
+          <circle cx="10" cy="17.8" r="1.3"/>
+        </symbol>
+        <!-- Pentacles: a five-pointed star in a coin -->
+        <symbol id="tc-pentacle" viewBox="0 0 20 20">
+          <circle cx="10" cy="10" r="8.2"/>
+          <path d="M10 3.5L13.82 15.26L3.82 7.99L16.18 7.99L6.18 15.26Z"/>
+        </symbol>
+
+        <!-- The rays around an Ace -->
+        <symbol id="tc-rays" viewBox="0 0 50 50">
+          <circle cx="25" cy="25" r="16.5" stroke-dasharray="0.6 2.4"/>
+          <path d="M25 6V2M34.5 8.55L36.5 5.08M41.45 15.5L44.92 13.5M44 25H48M41.45 34.5L44.92 36.5M34.5 41.45L36.5 44.92M25 44V48M15.5 41.45L13.5 44.92M8.55 34.5L5.08 36.5M6 25H2M8.55 15.5L5.08 13.5M15.5 8.55L13.5 5.08"/>
+        </symbol>
+
+        <!-- The headpieces of the court cards -->
+        <!-- Page: a quill for the messenger -->
+        <symbol id="tc-page" viewBox="0 0 30 16">
+          <path d="M7 15C11 9 18 4 26 1.5C22.5 8 16 12.5 7 15Z"/>
+          <path d="M7 15L21 5.5" stroke-opacity="0.6"/>
+        </symbol>
+        <!-- Knight: a plumed helmet -->
+        <symbol id="tc-knight" viewBox="0 0 30 16">
+          <path d="M9 15.5V9.5A6 6 0 0 1 21 9.5V15.5Z"/>
+          <path d="M9 11.5H21M15 11.5V15.5" stroke-opacity="0.7"/>
+          <path d="M15 3.5C18.5 0.5 24.5 0.8 27 4.6C23 3.6 19 4.6 15 3.5Z"/>
+        </symbol>
+        <!-- Queen: a rounded crown -->
+        <symbol id="tc-queen" viewBox="0 0 30 16">
+          <path d="M6 15V8Q9 11 11 5.5Q13 10 15 3.5Q17 10 19 5.5Q21 11 24 8V15Z"/>
+          <path d="M6 12.5H24" stroke-opacity="0.7"/>
+          <circle cx="15" cy="2.3" r="1"/>
+        </symbol>
+        <!-- King: a pointed crown with a cross -->
+        <symbol id="tc-king" viewBox="0 0 30 16">
+          <path d="M5 15.5V7.5L10 11.5L15 5.5L20 11.5L25 7.5V15.5Z"/>
+          <path d="M5 12.5H25" stroke-opacity="0.7"/>
+          <path d="M15 5.5V0.8M13 2.6H17"/>
+        </symbol>
+
+        <!-- ===== The Major Arcana ===== -->
+        <!-- 0 The Fool: a bindle on a stick, a white rose and the edge of the cliff under a small sun -->
+        <symbol id="tc-fool" viewBox="0 0 50 50">
+          <circle cx="10" cy="9" r="4"/>
+          <path d="M10 2V3.2M10 14.8V16M3 9H4.2M15.8 9H17M5 4l0.9 0.9M14.1 13.1l0.9 0.9M15 4l-0.9 0.9M5.9 13.1L5 14" stroke-opacity="0.8"/>
+          <path d="M3 44H24L28 49"/>
+          <path d="M28 49Q20 47 16 49" stroke-dasharray="0.6 2" stroke-opacity="0.7"/>
+          <path d="M11 41L33 14"/>
+          <path d="M33 14C29 11.5 29.5 5 34.5 5C39.5 5 40 11.5 35.5 13.8Z"/>
+          <circle cx="13" cy="28" r="3.6"/>
+          <path d="M13 28c-1-1 0-2.2 1-1.6c1 0.6 0.8 2.2-0.6 2.3c-1.8 0.1-2.4-1.8-1.4-3"/>
+          <path d="M13 31.6V36M13 34l2.2-1.4"/>
+        </symbol>
+        <!-- I The Magician: the infinity sign above a raised wand, and his table -->
+        <symbol id="tc-magician" viewBox="0 0 50 50">
+          <path d="M25 9C21 4.5 15 4.5 15 9C15 13.5 21 13.5 25 9C29 4.5 35 4.5 35 9C35 13.5 29 13.5 25 9Z"/>
+          <path d="M25 18V38"/>
+          <circle cx="25" cy="16.4" r="1.6"/>
+          <circle cx="25" cy="39.6" r="1.6"/>
+          <path d="M19.5 21l-2-2M30.5 21l2-2M18.5 27H16M31.5 27H34" stroke-opacity="0.8"/>
+          <path d="M6 44H44M9 44V49M41 44V49"/>
+          <circle cx="13" cy="40.5" r="3"/>
+          <path d="M33 37.5H39Q39 41 36 41Q33 41 33 37.5Z"/>
+        </symbol>
+        <!-- XXI The World: the laurel wreath tied with ribbons, a star at its heart -->
+        <symbol id="tc-world" viewBox="0 0 50 50">
+          <ellipse cx="25" cy="25" rx="13" ry="19"/>
+          <ellipse cx="25" cy="25" rx="15.5" ry="21.5" stroke-dasharray="3 2"/>
+          <path d="M20 3.5L25 6L30 3.5M20 8.5L25 6L30 8.5M20 41.5L25 44L30 41.5M20 46.5L25 44L30 46.5"/>
+          <path d="M25 17Q25 25 33 25Q25 25 25 33Q25 25 17 25Q25 25 25 17Z" fill="url(#gold-sheen)" stroke="none"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <h1>Mystic Space</h1>
+      <nav>
+        <a href="../../">Home</a>
+        <details class="nav-menu">
+          <summary>Mystic Games</summary>
+          <div class="nav-menu-list">
+            <a href="../../tarot/">Daily Tarot</a>
+            <a href="../../wish/">Wish Globe</a>
+            <a href="../../moon/">Moon Altar</a>
+            <a href="../../stars/">Star Weaver</a>
+            <a href="../../tea/">Tea Leaves</a>
+            <a href="../../tide/">Tide Pool</a>
+          </div>
+        </details>
+        <details class="nav-menu">
+          <summary>Zodiac</summary>
+          <div class="nav-menu-list">
+            <a href="../../zodiac/">Sun, Moon &amp; Rising</a>
+            <a href="../../zodiac/#compatibility">Love Compatibility</a>
+            <a href="../../chinese-zodiac/">Chinese Zodiac</a>
+          </div>
+        </details>
+        <a href="../../articles/" class="active">Articles</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="article-back"><a href="../../articles/">← Back to the Hanging Garden</a></p>
+
+      <article class="prose article">
+        <p class="ornament">☾ ✦ ☽</p>
+        <p class="article-collection">Tarot Basics</p>
+        <h2>What is Tarot?</h2>
+        <p class="article-subtitle">What the cards can tell you, the questions you can bring them, and how the 78-card deck is built.</p>
+        <p class="article-byline">By Ștefan Murariu · <time datetime="2026-11-03">3 November 2026</time></p>
+        <p class="ornament article-divider">✦</p>
+
+        <div class="article-body">
+          <p>Tarot is a deck of 78 cards that can be interpreted in different ways, depending on people’s beliefs. Some consider it a tool for understanding the past, present and future, while others see it as a way to contact the spirit world, a psychological tool, a card game, a mythological story or even the work of the Devil.</p>
+
+          <figure class="article-figure">
+            <img src="tarot-candle-web.jpg" alt="Tarot cards from a Spanish deck spread across a dark wooden table beside a lit candle, among them the Lovers and the Wheel of Fortune" width="1600" height="1067">
+            <figcaption>Photo by Cecilia Miraldi</figcaption>
+          </figure>
+
+          <p>The Tarot cards have their own meanings, but depending on the reader’s vision, the cards drawn from the deck and the question, the interpretation can differ. They may provide a direct answer to your question or offer guidance, leaving you to decide what to do next.</p>
+          <p>Your question can be something specific (How can I land my dream job? Is moving abroad the right decision for me? Will I ever get over my ex?) or something more open-ended (What should I focus on right now? What does the universe want me to know? Why does everything feel so confusing?).</p>
+
+          <figure class="article-figure">
+            <img src="tarot-three-cards-web.jpg" alt="A hand with silver rings fanning out three tarot cards, the Four of Pentacles in front, over a patterned orange cloth" width="1600" height="1067" loading="lazy">
+            <figcaption>Photo by Dilara Irem Sancar</figcaption>
+          </figure>
+
+          <svg class="article-section-divider" aria-hidden="true" focusable="false"><use href="#tc-divider"/></svg>
+          <h3>The Structure of Tarot</h3>
+          <p>A standard 78-card tarot deck is divided into two main parts: the Major Arcana and the Minor Arcana, which also includes the Court Cards.</p>
+
+          <!-- The deck at a glance: 22 Major Arcana, then the 56 Minor Arcana split into the numbered cards and the Court Cards -->
+          <figure class="article-figure td-figure">
+            <div class="td-deck">
+              <div class="td-group">
+                <div class="td-fan" aria-hidden="true">
+                  <span class="tc-card tc-major"><svg class="tc-art" viewBox="0 0 70 120" focusable="false"><use href="#tc-frame"/><text class="tc-num" x="35" y="19">0</text><use class="tc-emblem" href="#tc-fool" x="10" y="36" width="50" height="50"/><path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/></svg></span>
+                  <span class="tc-card tc-major"><svg class="tc-art" viewBox="0 0 70 120" focusable="false"><use href="#tc-frame"/><text class="tc-num" x="35" y="19">I</text><use class="tc-emblem" href="#tc-magician" x="10" y="36" width="50" height="50"/><path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/></svg></span>
+                  <span class="tc-card tc-major"><svg class="tc-art" viewBox="0 0 70 120" focusable="false"><use href="#tc-frame"/><text class="tc-num" x="35" y="19">XXI</text><use class="tc-emblem" href="#tc-world" x="10" y="36" width="50" height="50"/><path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/></svg></span>
+                </div>
+                <p class="td-count">22</p>
+                <p class="td-label">Major Arcana</p>
+              </div>
+
+              <div class="td-minor">
+                <p class="td-bracket">Minor Arcana · 56</p>
+                <div class="td-pair">
+                  <div class="td-group">
+                    <div class="td-fan" aria-hidden="true">
+                      <span class="tc-card tc-wands"><svg class="tc-art" viewBox="0 0 70 120" focusable="false"><use href="#tc-frame"/><text class="tc-num tc-num-small" x="35" y="19">ACE</text><use class="tc-rays" href="#tc-rays" x="10" y="36" width="50" height="50"/><use class="tc-ace" href="#tc-wand" x="20" y="46" width="30" height="30"/><path class="tc-foot-line" d="M35 100L39 107H31Z"/></svg></span>
+                      <span class="tc-card tc-cups"><svg class="tc-art" viewBox="0 0 70 120" focusable="false"><use href="#tc-frame"/><text class="tc-num tc-num-small" x="35" y="19">ACE</text><use class="tc-rays" href="#tc-rays" x="10" y="36" width="50" height="50"/><use class="tc-ace" href="#tc-cup" x="20" y="46" width="30" height="30"/><path class="tc-foot-line" d="M31 100H39L35 107Z"/></svg></span>
+                      <span class="tc-card tc-swords"><svg class="tc-art" viewBox="0 0 70 120" focusable="false"><use href="#tc-frame"/><text class="tc-num tc-num-small" x="35" y="19">ACE</text><use class="tc-rays" href="#tc-rays" x="10" y="36" width="50" height="50"/><use class="tc-ace" href="#tc-sword" x="20" y="46" width="30" height="30"/><path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/></svg></span>
+                      <span class="tc-card tc-pentacles"><svg class="tc-art" viewBox="0 0 70 120" focusable="false"><use href="#tc-frame"/><text class="tc-num tc-num-small" x="35" y="19">ACE</text><use class="tc-rays" href="#tc-rays" x="10" y="36" width="50" height="50"/><use class="tc-ace" href="#tc-pentacle" x="20" y="46" width="30" height="30"/><path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/></svg></span>
+                    </div>
+                    <p class="td-count">40</p>
+                    <p class="td-label">Ace to Ten</p>
+                  </div>
+                  <div class="td-group">
+                    <div class="td-fan" aria-hidden="true">
+                      <span class="tc-card tc-wands"><svg class="tc-art" viewBox="0 0 70 120" focusable="false"><use href="#tc-frame"/><text class="tc-num tc-num-small" x="35" y="19">PAGE</text><use class="tc-crown" href="#tc-page" x="20" y="34" width="30" height="16"/><use class="tc-court" href="#tc-wand" x="22.5" y="55" width="25" height="25"/><path class="tc-foot-line" d="M35 100L39 107H31Z"/></svg></span>
+                      <span class="tc-card tc-cups"><svg class="tc-art" viewBox="0 0 70 120" focusable="false"><use href="#tc-frame"/><text class="tc-num tc-num-small" x="35" y="19">KNIGHT</text><use class="tc-crown" href="#tc-knight" x="20" y="34" width="30" height="16"/><use class="tc-court" href="#tc-cup" x="22.5" y="55" width="25" height="25"/><path class="tc-foot-line" d="M31 100H39L35 107Z"/></svg></span>
+                      <span class="tc-card tc-swords"><svg class="tc-art" viewBox="0 0 70 120" focusable="false"><use href="#tc-frame"/><text class="tc-num tc-num-small" x="35" y="19">QUEEN</text><use class="tc-crown" href="#tc-queen" x="20" y="34" width="30" height="16"/><use class="tc-court" href="#tc-sword" x="22.5" y="55" width="25" height="25"/><path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/></svg></span>
+                      <span class="tc-card tc-pentacles"><svg class="tc-art" viewBox="0 0 70 120" focusable="false"><use href="#tc-frame"/><text class="tc-num tc-num-small" x="35" y="19">KING</text><use class="tc-crown" href="#tc-king" x="20" y="34" width="30" height="16"/><use class="tc-court" href="#tc-pentacle" x="22.5" y="55" width="25" height="25"/><path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/></svg></span>
+                    </div>
+                    <p class="td-count">16</p>
+                    <p class="td-label">Court Cards</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption>The 78 cards of a standard deck: 22 Major Arcana and 56 Minor Arcana, with the Court Cards among them.</figcaption>
+          </figure>
+
+          <p>The Major Arcana consists of 22 cards that represent major life themes, important experiences and spiritual lessons.</p>
+          <p>The Minor Arcana consists of 56 cards divided into four suits: Pentacles, Swords, Cups and Wands. These cards focus on everyday situations, emotions and experiences.</p>
+          <p>The cards in the Minor Arcana are numbered from Ace (one) to Ten, much like a standard playing-card deck. We will explore each suit from Ace to Ten, looking at how its themes develop throughout the sequence and how they are expressed differently in each card.</p>
+          <p>The Court Cards are also part of the Minor Arcana, with each suit having its own set of Court Cards. These cards often represent people, different stages of maturity or experience, or even individuals who play a role in your life. In this guide, they will have their own section and will be explored last.</p>
+
+          <svg class="article-section-divider" aria-hidden="true" focusable="false"><use href="#tc-divider"/></svg>
+          <h3>Source</h3>
+          <ul>
+            <li>Little Red Tarot: <a href="https://littleredtarot.com/tarot-basics/">“What is tarot?”</a></li>
+          </ul>
+        </div>
+
+        <p class="ornament article-end">☾ ✦ ☽</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p class="ornament">☾ ✦ ☽</p>
+      <nav class="footer-links">
+        <a href="../../articles/">Articles</a>
+        <a href="../../privacy/">Privacy</a>
+        <button class="footer-button" type="button" data-cookie-settings>Cookie settings</button>
+      </nav>
+      <p class="footer-note">Our readings are for reflection and entertainment. They are not a substitute for medical, legal or financial advice.</p>
+      <p class="footer-copy">© 2026 Mystic Space</p>
+    </footer>
+  </body>
+</html>

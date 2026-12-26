@@ -3616,3 +3616,123 @@ h3 {
     transition: none;
   }
 }
+
+/* ---------- What is Tarot? (articles/what-is-tarot) ---------- */
+/* The deck at a glance: small fans of the gold cards from articles/tarot-card-meanings, each above its count.
+   The Minor Arcana sit under one gold bracket, split into the numbered cards and the Court Cards. */
+.td-deck {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: end;
+  gap: 10px;
+  padding: 10px 4px 0;
+}
+
+.td-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.td-group {
+  text-align: center;
+}
+
+.td-fan {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 0;
+}
+
+.td-fan .tc-card {
+  width: 62px;
+  cursor: default;
+  transform-origin: 50% 110%;
+  transition: transform 0.4s ease;
+}
+
+.td-fan .tc-card + .tc-card {
+  margin-left: -38px;
+}
+
+.td-fan .tc-card:nth-child(1):nth-last-child(3) { transform: rotate(-14deg); }
+.td-fan .tc-card:nth-child(3):nth-last-child(1) { transform: rotate(14deg); }
+.td-fan .tc-card:nth-child(1):nth-last-child(4) { transform: rotate(-18deg); }
+.td-fan .tc-card:nth-child(2):nth-last-child(3) { transform: rotate(-6deg); }
+.td-fan .tc-card:nth-child(3):nth-last-child(2) { transform: rotate(6deg); }
+.td-fan .tc-card:nth-child(4):nth-last-child(1) { transform: rotate(18deg); }
+
+/* The fan opens a little wider under the pointer */
+.td-group:hover .td-fan .tc-card:nth-child(1):nth-last-child(3) { transform: rotate(-22deg); }
+.td-group:hover .td-fan .tc-card:nth-child(3):nth-last-child(1) { transform: rotate(22deg); }
+.td-group:hover .td-fan .tc-card:nth-child(1):nth-last-child(4) { transform: rotate(-27deg); }
+.td-group:hover .td-fan .tc-card:nth-child(2):nth-last-child(3) { transform: rotate(-9deg); }
+.td-group:hover .td-fan .tc-card:nth-child(3):nth-last-child(2) { transform: rotate(9deg); }
+.td-group:hover .td-fan .tc-card:nth-child(4):nth-last-child(1) { transform: rotate(27deg); }
+
+.prose .td-count {
+  margin: 16px 0 0;
+  font-family: "Cinzel Decorative", serif;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--gold-light);
+  text-shadow: 0 0 12px rgba(214, 179, 106, 0.5);
+}
+
+.prose .td-label {
+  margin: 4px 0 0;
+  font-family: "Cinzel", serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.prose .td-bracket {
+  position: relative;
+  margin: 0 0 6px;
+  padding-bottom: 10px;
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: var(--gold-light);
+}
+
+/* The bracket: a gold line with its ends turned down over both groups of the Minor Arcana */
+.td-bracket::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 0;
+  height: 7px;
+  border: 1px solid var(--gold);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  opacity: 0.75;
+}
+
+@media (max-width: 600px) {
+  .td-deck {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .td-fan .tc-card {
+    width: 54px;
+  }
+
+  .td-fan .tc-card + .tc-card {
+    margin-left: -33px;
+  }
+
+  .prose .td-count {
+    font-size: 1.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-fan .tc-card {
+    transition: none;
+  }
+}
