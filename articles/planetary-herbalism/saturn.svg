@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<title>Saturn and its rings, with a tall flowering mullein</title>
+<style>
+.ring{transform-box:view-box;transform-origin:100px 100px;animation:turn 90s linear infinite}
+.aura{animation:breathe 7s ease-in-out infinite}
+.tw{animation:tw 3.6s ease-in-out infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{opacity:.68}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<radialGradient id="aura"><stop offset="0" stop-color="#8a7cf0" stop-opacity="0.62"/><stop offset="0.55" stop-color="#8a7cf0" stop-opacity="0.2"/><stop offset="1" stop-color="#8a7cf0" stop-opacity="0"/></radialGradient>
+<radialGradient id="shade" cx="0.32" cy="0.3" r="0.95"><stop offset="0" stop-color="#fff" stop-opacity="0.3"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="0.6" stop-color="#1a0729" stop-opacity="0"/><stop offset="1" stop-color="#1a0729" stop-opacity="0.6"/></radialGradient>
+<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="200"><stop offset="0" stop-color="#f3dfa6"/><stop offset="0.55" stop-color="#d6b36a"/><stop offset="1" stop-color="#a47e36"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8dcb4"/><stop offset="1" stop-color="#6f8f62"/></linearGradient>
+<clipPath id="disc"><circle r="38"/></clipPath>
+<clipPath id="front"><rect x="-90" y="0" width="180" height="40"/></clipPath>
+<g id="rings" fill="none">
+<ellipse rx="66" ry="16.5" stroke="#dcc38e" stroke-width="12" stroke-opacity="0.9"/>
+<ellipse rx="62" ry="15.5" stroke="#f3e2b4" stroke-width="2" stroke-opacity="0.6"/>
+<ellipse rx="78" ry="19.5" stroke="#b39463" stroke-width="6" stroke-opacity="0.9"/>
+</g>
+<path id="spark" d="M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z"/>
+</defs>
+<circle class="aura" cx="100" cy="100" r="99" fill="url(#aura)"/>
+<circle class="ring" cx="100" cy="100" r="92" fill="none" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0.1 7"/>
+<g transform="translate(100 100) rotate(-18)">
+<use href="#rings"/>
+<g clip-path="url(#disc)">
+<rect x="-40" y="-40" width="80" height="80" fill="#f2dca6"/>
+<path d="M-40 -26Q0 -24 40 -26V-20Q0 -18 -40 -20Z" fill="#dcbf86"/>
+<path d="M-40 -12Q0 -14 40 -12V-4Q0 -6 -40 -4Z" fill="#cfa86c"/>
+<path d="M-40 4Q0 6 40 4V8Q0 10 -40 8Z" fill="#e6cd96"/>
+<path d="M-40 16Q0 14 40 16V24Q0 22 -40 24Z" fill="#c09a62"/>
+<path d="M-40 30Q0 32 40 30V40H-40Z" fill="#ad8752"/>
+</g>
+<circle r="38" fill="url(#shade)"/>
+<circle r="38" fill="none" stroke="#fff3d6" stroke-width="1" stroke-opacity="0.45"/>
+<g clip-path="url(#front)"><use href="#rings"/></g>
+</g>
+<!-- A tall mullein: broad woolly leaves at its foot and a spike of small yellow flowers -->
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 194C42 168 44 140 50 108" fill="none" stroke="#12051c" stroke-width="5"/>
+<path d="M40 194C42 168 44 140 50 108" fill="none" stroke="#86a466" stroke-width="2.4"/>
+<path d="M44 158L50 106" fill="none" stroke="#12051c" stroke-width="10"/>
+<path d="M44 158L50 106" fill="none" stroke="#9fb47e" stroke-width="6"/>
+<g fill="url(#leaf)" stroke="#12051c" stroke-width="2" paint-order="stroke">
+<path d="M40 188C28 184 17 174 14 160C27 162 38 172 40 188Z"/>
+<path d="M42 186C54 180 66 176 76 166C72 182 58 191 42 186Z"/>
+<path d="M42 170C34 164 30 154 31 144C39 150 43 160 42 170Z"/>
+</g>
+<path d="M38 184Q26 174 18 163M45 184Q60 178 72 169" fill="none" stroke="#eef6e4" stroke-width="0.8" stroke-opacity="0.7"/>
+<g fill="#ffd84a" stroke="#12051c" stroke-width="1.2" paint-order="stroke">
+<circle cx="42" cy="154" r="3.2"/><circle cx="47.5" cy="149" r="3.2"/><circle cx="43" cy="143" r="3.2"/><circle cx="48.5" cy="138" r="3.1"/><circle cx="44.5" cy="132" r="3"/><circle cx="50" cy="127" r="2.9"/><circle cx="46.5" cy="121" r="2.7"/><circle cx="51" cy="116" r="2.5"/><circle cx="48.5" cy="111" r="2.2"/><circle cx="51" cy="106.5" r="1.8"/>
+</g>
+<g fill="#d98f12"><circle cx="42" cy="154" r="1"/><circle cx="47.5" cy="149" r="1"/><circle cx="43" cy="143" r="1"/><circle cx="48.5" cy="138" r="1"/><circle cx="44.5" cy="132" r="0.9"/><circle cx="50" cy="127" r="0.9"/><circle cx="46.5" cy="121" r="0.8"/><circle cx="51" cy="116" r="0.8"/></g>
+</g>
+<use class="tw" href="#spark" transform="translate(174 24)" fill="url(#gold)"/>
+<use class="tw" style="animation-delay:-1.3s" href="#spark" transform="translate(26 30) scale(0.6)" fill="url(#gold)"/>
+<use class="tw" style="animation-delay:-2.4s" href="#spark" transform="translate(176 172) scale(0.7)" fill="url(#gold)"/>
+</svg>

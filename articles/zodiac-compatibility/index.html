@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How Does Zodiac Compatibility Work? | Mystic Space</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <meta name="description" content="How astrologers read the match between two zodiac signs: the four elements, sun signs, and the angles between signs on the zodiac wheel, from the harmonious trine to the tense square.">
+    <meta name="author" content="Andrada Alexiuc">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/style.css?v=2026-12-21-compatibility">
+
+    <script src="../../shared/consent.js" defer></script>
+    <script src="../../shared/lore-note.js" data-note="owl" defer></script>
+    <script src="../../shared/menu.js" defer></script>
+    <script src="zodiac-wheel.js?v=2026-12-21" defer></script>
+
+    <script data-goatcounter="https://mystic-space-website.goatcounter.com/count"
+           async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body>
+    <!-- The gold colour and the little sparkle shared by every drawing on this page -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="gold-sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120">
+          <stop offset="0" stop-color="#f3dfa6"/>
+          <stop offset="0.55" stop-color="#d6b36a"/>
+          <stop offset="1" stop-color="#a47e36"/>
+        </linearGradient>
+        <symbol id="sparkle" viewBox="-10 -10 20 20">
+          <path d="M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <h1>Mystic Space</h1>
+      <nav>
+        <a href="../../">Home</a>
+        <details class="nav-menu">
+          <summary>Mystic Games</summary>
+          <div class="nav-menu-list">
+            <a href="../../tarot/">Daily Tarot</a>
+            <a href="../../wish/">Wish Globe</a>
+            <a href="../../moon/">Moon Altar</a>
+            <a href="../../stars/">Star Weaver</a>
+            <a href="../../tea/">Tea Leaves</a>
+            <a href="../../tide/">Tide Pool</a>
+          </div>
+        </details>
+        <details class="nav-menu">
+          <summary>Zodiac</summary>
+          <div class="nav-menu-list">
+            <a href="../../zodiac/">Sun, Moon &amp; Rising</a>
+            <a href="../../zodiac/#compatibility">Love Compatibility</a>
+            <a href="../../chinese-zodiac/">Chinese Zodiac</a>
+          </div>
+        </details>
+        <a href="../../articles/" class="active">Articles</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="article-back"><a href="../../articles/">← Back to the Hanging Garden</a></p>
+
+      <article class="prose article">
+        <p class="ornament">☾ ✦ ☽</p>
+        <p class="article-collection">Astrology</p>
+        <h2>How Does Zodiac Compatibility Work?</h2>
+        <p class="article-subtitle">Elements, sun signs and the angles between them: how astrology reads the match between two signs.</p>
+        <p class="article-byline">By Andrada Alexiuc</p>
+        <p class="ornament article-divider">✦</p>
+
+        <div class="article-body">
+          <p>Traditional compatibility looks at the four elements that the twelve zodiac signs are grouped into: fire, earth, air and water. What matters is how those elements meet. Fire and air signs are said to energise each other, the way a breeze makes a flame leap higher, while water and earth signs ground each other, like rain sinking into the soil.</p>
+          <p>Most of the compatibility readings you find online look only at sun signs, the sign the Sun was in on the day you were born. This is a simplified version of a real reading. For a fuller picture, astrologers also look at the place and time of birth, the positions of the planets, and the <a href="../../zodiac/">moon and rising signs</a>.</p>
+
+          <h3>Reading Compatibility by Sun Sign</h3>
+          <p>This is the method most horoscope sites use for their compatibility tests. They place all twelve signs around a wheel, and each sign takes up 30 degrees of the circle.</p>
+
+          <!-- The zodiac wheel, drawn by scratchpad script zc-wheel.ps1. Each sign is tinted by its element.
+               zodiac-wheel.js lets visitors pick two signs: it draws the line and the angle between them
+               and lights up the matching row of the table below. -->
+          <figure class="article-figure zc-figure">
+            <svg class="zc-wheel" viewBox="0 0 440 440" role="group" aria-label="The zodiac wheel: twelve signs, each taking up 30 degrees of the circle, from Aries to Pisces. Pick two signs to see the angle between them.">
+              <circle class="zc-rim" cx="220" cy="220" r="208"/>
+              <circle class="zc-rim" cx="220" cy="220" r="148"/>
+              <circle class="zc-orbit" cx="220" cy="220" r="122"/>
+              <path class="zc-ticks" d="M72.6 232.9L76.5 232.6M74.2 245.7L78.2 245M77 258.3L83.8 256.5M80.9 270.6L84.7 269.3M85.9 282.5L89.5 280.9M98.8 304.9L102 302.6M106.6 315.1L109.7 312.6M115.3 324.7L120.3 319.7M124.9 333.4L127.4 330.3M135.1 341.2L137.4 338M157.5 354.1L159.1 350.5M169.4 359.1L170.7 355.3M181.7 363L183.5 356.2M194.3 365.8L195 361.8M207.1 367.4L207.4 363.5M232.9 367.4L232.6 363.5M245.7 365.8L245 361.8M258.3 363L256.5 356.2M270.6 359.1L269.3 355.3M282.5 354.1L280.9 350.5M304.9 341.2L302.6 338M315.1 333.4L312.6 330.3M324.7 324.7L319.7 319.7M333.4 315.1L330.3 312.6M341.2 304.9L338 302.6M354.1 282.5L350.5 280.9M359.1 270.6L355.3 269.3M363 258.3L356.2 256.5M365.8 245.7L361.8 245M367.4 232.9L363.5 232.6M367.4 207.1L363.5 207.4M365.8 194.3L361.8 195M363 181.7L356.2 183.5M359.1 169.4L355.3 170.7M354.1 157.5L350.5 159.1M341.2 135.1L338 137.4M333.4 124.9L330.3 127.4M324.7 115.3L319.7 120.3M315.1 106.6L312.6 109.7M304.9 98.8L302.6 102M282.5 85.9L280.9 89.5M270.6 80.9L269.3 84.7M258.3 77L256.5 83.8M245.7 74.2L245 78.2M232.9 72.6L232.6 76.5M207.1 72.6L207.4 76.5M194.3 74.2L195 78.2M181.7 77L183.5 83.8M169.4 80.9L170.7 84.7M157.5 85.9L159.1 89.5M135.1 98.8L137.4 102M124.9 106.6L127.4 109.7M115.3 115.3L120.3 120.3M106.6 124.9L109.7 127.4M98.8 135.1L102 137.4M85.9 157.5L89.5 159.1M80.9 169.4L84.7 170.7M77 181.7L83.8 183.5M74.2 194.3L78.2 195M72.6 207.1L76.5 207.4"/>
+
+              <g class="zc-sign is-fire" data-sign="0" tabindex="0" role="button" aria-pressed="false" aria-label="Aries">
+                <path class="zc-sector" d="M12 220A208 208 0 0 0 39.9 324L91.8 294A148 148 0 0 1 72 220Z"/>
+                <text class="zc-glyph" x="46.1" y="258.6">&#x2648;&#xFE0E;</text>
+                <text class="zc-name" x="46.1" y="281.6">Aries</text>
+                <circle class="zc-dot" cx="90.6" cy="254.7" r="4"/>
+              </g>
+              <g class="zc-sign is-earth" data-sign="1" tabindex="0" role="button" aria-pressed="false" aria-label="Taurus">
+                <path class="zc-sector" d="M39.9 324A208 208 0 0 0 116 400.1L146 348.2A148 148 0 0 1 91.8 294Z"/>
+                <text class="zc-glyph" x="92.7" y="339.3">&#x2649;&#xFE0E;</text>
+                <text class="zc-name" x="92.7" y="362.3">Taurus</text>
+                <circle class="zc-dot" cx="125.2" cy="314.8" r="4"/>
+              </g>
+              <g class="zc-sign is-air" data-sign="2" tabindex="0" role="button" aria-pressed="false" aria-label="Gemini">
+                <path class="zc-sector" d="M116 400.1A208 208 0 0 0 220 428L220 368A148 148 0 0 1 146 348.2Z"/>
+                <text class="zc-glyph" x="173.4" y="385.9">&#x264A;&#xFE0E;</text>
+                <text class="zc-name" x="173.4" y="408.9">Gemini</text>
+                <circle class="zc-dot" cx="185.3" cy="349.4" r="4"/>
+              </g>
+              <g class="zc-sign is-water" data-sign="3" tabindex="0" role="button" aria-pressed="false" aria-label="Cancer">
+                <path class="zc-sector" d="M220 428A208 208 0 0 0 324 400.1L294 348.2A148 148 0 0 1 220 368Z"/>
+                <text class="zc-glyph" x="266.6" y="385.9">&#x264B;&#xFE0E;</text>
+                <text class="zc-name" x="266.6" y="408.9">Cancer</text>
+                <circle class="zc-dot" cx="254.7" cy="349.4" r="4"/>
+              </g>
+              <g class="zc-sign is-fire" data-sign="4" tabindex="0" role="button" aria-pressed="false" aria-label="Leo">
+                <path class="zc-sector" d="M324 400.1A208 208 0 0 0 400.1 324L348.2 294A148 148 0 0 1 294 348.2Z"/>
+                <text class="zc-glyph" x="347.3" y="339.3">&#x264C;&#xFE0E;</text>
+                <text class="zc-name" x="347.3" y="362.3">Leo</text>
+                <circle class="zc-dot" cx="314.8" cy="314.8" r="4"/>
+              </g>
+              <g class="zc-sign is-earth" data-sign="5" tabindex="0" role="button" aria-pressed="false" aria-label="Virgo">
+                <path class="zc-sector" d="M400.1 324A208 208 0 0 0 428 220L368 220A148 148 0 0 1 348.2 294Z"/>
+                <text class="zc-glyph" x="393.9" y="258.6">&#x264D;&#xFE0E;</text>
+                <text class="zc-name" x="393.9" y="281.6">Virgo</text>
+                <circle class="zc-dot" cx="349.4" cy="254.7" r="4"/>
+              </g>
+              <g class="zc-sign is-air" data-sign="6" tabindex="0" role="button" aria-pressed="false" aria-label="Libra">
+                <path class="zc-sector" d="M428 220A208 208 0 0 0 400.1 116L348.2 146A148 148 0 0 1 368 220Z"/>
+                <text class="zc-glyph" x="393.9" y="165.4">&#x264E;&#xFE0E;</text>
+                <text class="zc-name" x="393.9" y="188.4">Libra</text>
+                <circle class="zc-dot" cx="349.4" cy="185.3" r="4"/>
+              </g>
+              <g class="zc-sign is-water" data-sign="7" tabindex="0" role="button" aria-pressed="false" aria-label="Scorpio">
+                <path class="zc-sector" d="M400.1 116A208 208 0 0 0 324 39.9L294 91.8A148 148 0 0 1 348.2 146Z"/>
+                <text class="zc-glyph" x="347.3" y="84.7">&#x264F;&#xFE0E;</text>
+                <text class="zc-name" x="347.3" y="107.7">Scorpio</text>
+                <circle class="zc-dot" cx="314.8" cy="125.2" r="4"/>
+              </g>
+              <g class="zc-sign is-fire" data-sign="8" tabindex="0" role="button" aria-pressed="false" aria-label="Sagittarius">
+                <path class="zc-sector" d="M324 39.9A208 208 0 0 0 220 12L220 72A148 148 0 0 1 294 91.8Z"/>
+                <text class="zc-glyph" x="266.6" y="38.1">&#x2650;&#xFE0E;</text>
+                <text class="zc-name" x="266.6" y="61.1">Sagittarius</text>
+                <circle class="zc-dot" cx="254.7" cy="90.6" r="4"/>
+              </g>
+              <g class="zc-sign is-earth" data-sign="9" tabindex="0" role="button" aria-pressed="false" aria-label="Capricorn">
+                <path class="zc-sector" d="M220 12A208 208 0 0 0 116 39.9L146 91.8A148 148 0 0 1 220 72Z"/>
+                <text class="zc-glyph" x="173.4" y="38.1">&#x2651;&#xFE0E;</text>
+                <text class="zc-name" x="173.4" y="61.1">Capricorn</text>
+                <circle class="zc-dot" cx="185.3" cy="90.6" r="4"/>
+              </g>
+              <g class="zc-sign is-air" data-sign="10" tabindex="0" role="button" aria-pressed="false" aria-label="Aquarius">
+                <path class="zc-sector" d="M116 39.9A208 208 0 0 0 39.9 116L91.8 146A148 148 0 0 1 146 91.8Z"/>
+                <text class="zc-glyph" x="92.7" y="84.7">&#x2652;&#xFE0E;</text>
+                <text class="zc-name" x="92.7" y="107.7">Aquarius</text>
+                <circle class="zc-dot" cx="125.2" cy="125.2" r="4"/>
+              </g>
+              <g class="zc-sign is-water" data-sign="11" tabindex="0" role="button" aria-pressed="false" aria-label="Pisces">
+                <path class="zc-sector" d="M39.9 116A208 208 0 0 0 12 220L72 220A148 148 0 0 1 91.8 146Z"/>
+                <text class="zc-glyph" x="46.1" y="165.4">&#x2653;&#xFE0E;</text>
+                <text class="zc-name" x="46.1" y="188.4">Pisces</text>
+                <circle class="zc-dot" cx="90.6" cy="185.3" r="4"/>
+              </g>
+              <path class="zc-spokes" d="M72 220L12 220M91.8 294L39.9 324M146 348.2L116 400.1M220 368L220 428M294 348.2L324 400.1M348.2 294L400.1 324M368 220L428 220M348.2 146L400.1 116M294 91.8L324 39.9M220 72L220 12M146 91.8L116 39.9M91.8 146L39.9 116"/>
+              <g class="zc-link">
+                <path class="zc-arc" d=""/>
+                <path class="zc-chord" d=""/>
+                <text class="zc-degree" x="220" y="220"></text>
+              </g>
+              <use href="#sparkle" x="14" y="14" width="14" height="14" fill="url(#gold-sheen)"/>
+              <use href="#sparkle" x="408" y="404" width="12" height="12" fill="url(#gold-sheen)"/>
+              <use href="#sparkle" x="412" y="22" width="8" height="8" fill="url(#gold-sheen)"/>
+            </svg>
+            <figcaption>
+              <span class="zc-legend"><span class="zc-key is-fire">Fire</span><span class="zc-key is-earth">Earth</span><span class="zc-key is-air">Air</span><span class="zc-key is-water">Water</span></span>
+              <span class="zc-readout" id="zcReadout" aria-live="polite">Tap two signs on the wheel to see the angle between them.</span>
+            </figcaption>
+          </figure>
+
+          <p>Next, count how many places lie between the two signs. That distance gives the angle between them, which astrologers call an aspect, and each aspect carries its own traditional meaning.</p>
+
+          <div class="zc-table-wrap">
+            <table class="zc-table">
+              <caption>The aspects between two sun signs</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Signs apart</th>
+                  <th scope="col">Angle</th>
+                  <th scope="col">Aspect</th>
+                  <th scope="col">Traditional meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-apart="0">
+                  <td class="zc-apart">0</td>
+                  <td class="zc-angle">0°</td>
+                  <th scope="row" class="zc-aspect"><svg class="zc-mini" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="13"/><circle class="zc-mini-halo" cx="5" cy="18" r="4.5"/><circle class="zc-mini-dot" cx="5" cy="18" r="2.4"/><circle class="zc-mini-dot" cx="5" cy="18" r="2.4"/></svg><span><span class="zc-aspect-name">Conjunction</span><span class="zc-aspect-note">the same sign</span></span></th>
+                  <td class="zc-meaning">Instant understanding, but you can bring out each other’s flaws.</td>
+                </tr>
+                <tr data-apart="1">
+                  <td class="zc-apart">1</td>
+                  <td class="zc-angle">30°</td>
+                  <th scope="row" class="zc-aspect"><svg class="zc-mini" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="13"/><path d="M5 18L6.7 24.5"/><circle class="zc-mini-dot" cx="5" cy="18" r="2.4"/><circle class="zc-mini-dot" cx="6.7" cy="24.5" r="2.4"/></svg><span><span class="zc-aspect-name">Semi-sextile</span><span class="zc-aspect-note">neighbours</span></span></th>
+                  <td class="zc-meaning">Very different temperaments, side by side.</td>
+                </tr>
+                <tr data-apart="2">
+                  <td class="zc-apart">2</td>
+                  <td class="zc-angle">60°</td>
+                  <th scope="row" class="zc-aspect"><svg class="zc-mini" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="13"/><path d="M5 18L11.5 29.3"/><circle class="zc-mini-dot" cx="5" cy="18" r="2.4"/><circle class="zc-mini-dot" cx="11.5" cy="29.3" r="2.4"/></svg><span><span class="zc-aspect-name">Sextile</span></span></th>
+                  <td class="zc-meaning">Friendly and supportive.</td>
+                </tr>
+                <tr data-apart="3">
+                  <td class="zc-apart">3</td>
+                  <td class="zc-angle">90°</td>
+                  <th scope="row" class="zc-aspect"><svg class="zc-mini" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="13"/><path d="M5 18L18 31"/><circle class="zc-mini-dot" cx="5" cy="18" r="2.4"/><circle class="zc-mini-dot" cx="18" cy="31" r="2.4"/></svg><span><span class="zc-aspect-name">Square</span></span></th>
+                  <td class="zc-meaning">Tension and clashing characters.</td>
+                </tr>
+                <tr data-apart="4">
+                  <td class="zc-apart">4</td>
+                  <td class="zc-angle">120°</td>
+                  <th scope="row" class="zc-aspect"><svg class="zc-mini" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="13"/><path d="M5 18L24.5 29.3"/><circle class="zc-mini-dot" cx="5" cy="18" r="2.4"/><circle class="zc-mini-dot" cx="24.5" cy="29.3" r="2.4"/></svg><span><span class="zc-aspect-name">Trine</span><span class="zc-aspect-note">the same element</span></span></th>
+                  <td class="zc-meaning">The most harmonious match.</td>
+                </tr>
+                <tr data-apart="5">
+                  <td class="zc-apart">5</td>
+                  <td class="zc-angle">150°</td>
+                  <th scope="row" class="zc-aspect"><svg class="zc-mini" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="13"/><path d="M5 18L29.3 24.5"/><circle class="zc-mini-dot" cx="5" cy="18" r="2.4"/><circle class="zc-mini-dot" cx="29.3" cy="24.5" r="2.4"/></svg><span><span class="zc-aspect-name">Quincunx</span></span></th>
+                  <td class="zc-meaning">You might never quite get each other, and an awkward tension hangs between you.</td>
+                </tr>
+                <tr data-apart="6">
+                  <td class="zc-apart">6</td>
+                  <td class="zc-angle">180°</td>
+                  <th scope="row" class="zc-aspect"><svg class="zc-mini" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="13"/><path d="M5 18L31 18"/><circle class="zc-mini-dot" cx="5" cy="18" r="2.4"/><circle class="zc-mini-dot" cx="31" cy="18" r="2.4"/></svg><span><span class="zc-aspect-name">Opposition</span></span></th>
+                  <td class="zc-meaning">Opposites attract, with strong chemistry.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Sources</h3>
+          <ul>
+            <li>Smart Apps Pro: <a href="https://smartappspro.com/apps/love-calculator/articles/zodiac-compatibility-explained/">“How Zodiac Compatibility Works (As a Fun Framework, Not a Science)”</a></li>
+            <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Astrological_aspect">“Astrological aspect”</a></li>
+            <li>Llewellyn: <a href="https://www.llewellyn.com/encyclopedia/article/135">“Astrological Aspects”</a></li>
+          </ul>
+        </div>
+
+        <p class="ornament article-end">☾ ✦ ☽</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p class="ornament">☾ ✦ ☽</p>
+      <nav class="footer-links">
+        <a href="../../articles/">Articles</a>
+        <a href="../../privacy/">Privacy</a>
+        <button class="footer-button" type="button" data-cookie-settings>Cookie settings</button>
+      </nav>
+      <p class="footer-note">Our readings are for reflection and entertainment. They are not a substitute for medical, legal or financial advice.</p>
+      <p class="footer-copy">© 2026 Mystic Space</p>
+    </footer>
+  </body>
+</html>

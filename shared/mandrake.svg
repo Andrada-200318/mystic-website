@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="200" height="200">
+  <title>A little mandrake, its root shaped like a sleepy figure, with a crown of broad leaves and a tiny ringed planet in its hand</title>
+  <style>
+    .ring { transform-box: view-box; transform-origin: 60px 60px; animation: turn 90s linear infinite; }
+    .crown { transform-box: view-box; transform-origin: 60px 40px; animation: sway 6s ease-in-out infinite; }
+    .planet { transform-box: view-box; transform-origin: 82px 47px; animation: lift 5s ease-in-out infinite; }
+    .twinkle { animation: twinkle 3.6s ease-in-out infinite; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @keyframes sway { 50% { transform: rotate(3deg); } }
+    @keyframes lift { 50% { transform: translateY(-2px) rotate(-4deg); } }
+    @keyframes twinkle { 50% { opacity: 0.25; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120">
+      <stop offset="0" stop-color="#f3dfa6"/>
+      <stop offset="0.55" stop-color="#d6b36a"/>
+      <stop offset="1" stop-color="#a47e36"/>
+    </linearGradient>
+    <path id="spark" d="M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z"/>
+    <!-- One broad mandrake leaf, pointing up from its stalk at 0,0 -->
+    <path id="leaf" d="M0 0C-7 -5 -8 -15 0 -23C8 -15 7 -5 0 0Z M0 -2V-19"/>
+  </defs>
+
+  <g fill="none" stroke="url(#gold)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <circle class="ring" cx="60" cy="60" r="55" stroke-dasharray="1 4"/>
+
+    <!-- The crown of leaves, swaying a little -->
+    <g class="crown">
+      <use href="#leaf" transform="translate(60 40) rotate(-62) scale(0.8)"/>
+      <use href="#leaf" transform="translate(60 40) rotate(62) scale(0.8)"/>
+      <use href="#leaf" transform="translate(60 40) rotate(-30)"/>
+      <use href="#leaf" transform="translate(60 40) rotate(30)"/>
+      <use href="#leaf" transform="translate(60 40) scale(1.1)"/>
+    </g>
+
+    <!-- Its root legs and the fine hairs at their tips -->
+    <path d="M55 82C53 91 48 97 42 103"/>
+    <path d="M65 82C67 91 72 97 78 103"/>
+    <path d="M46 99l-5 0.5M44 101l-2 4M74 99l5 0.5M76 101l2 4"/>
+
+    <!-- One arm hanging at its side, the other lifting a tiny ringed planet -->
+    <path d="M46 62C39 65 35 71 33 79"/>
+    <path d="M33 79l-3 3M33 79l0 4M33 79l3 2"/>
+    <path d="M74 62C79 59 81 55 82 51"/>
+    <g class="planet">
+      <circle cx="82" cy="45" r="4.5" fill="#12051c"/>
+      <ellipse cx="82" cy="45" rx="8" ry="2.2" transform="rotate(-18 82 45)"/>
+      <path d="M78 46.5A4.5 4.5 0 0 0 86 46" stroke-opacity="0.5"/>
+    </g>
+
+    <!-- The root body, plump like a parsnip, with a sleepy smiling face -->
+    <path d="M60 40C47 40 42 52 44 64C46 75 52 82 60 84C68 82 74 75 76 64C78 52 73 40 60 40Z" fill="#12051c"/>
+    <path d="M51 57q3 2.5 6 0M63 57q3 2.5 6 0"/>
+    <path d="M56 65q4 3 8 0"/>
+    <path d="M48 71q4 1.5 7 0M66 74q4 1 7 -1M52 78q3 1 6 0" stroke-opacity="0.55"/>
+
+    <!-- A crescent moon and stars around it -->
+    <path d="M26 22A9 9 0 1 0 34 36A11 11 0 0 1 26 22Z"/>
+  </g>
+
+  <g fill="url(#gold)">
+    <use class="twinkle" href="#spark" transform="translate(96 24) scale(0.5)"/>
+    <use class="twinkle" style="animation-delay: -1.2s" href="#spark" transform="translate(22 94) scale(0.4)"/>
+    <use class="twinkle" style="animation-delay: -2.4s" href="#spark" transform="translate(98 90) scale(0.35)"/>
+  </g>
+</svg>

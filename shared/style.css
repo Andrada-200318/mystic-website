@@ -2781,3 +2781,595 @@ h3 {
     animation: none;
   }
 }
+
+/* ---------- The zodiac compatibility article (articles/zodiac-compatibility) ---------- */
+/* The wheel: twelve signs tinted by element. Picking two signs draws a gold line and the angle between them.
+   The table below lists the seven aspects, each with a small circle showing the distance it measures. */
+.zc-figure {
+  --fire: #ec7059;
+  --earth: #d8aa5a;
+  --air: #9fd3e6;
+  --water: #6aa8ec;
+}
+
+.zc-wheel {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.zc-rim {
+  fill: none;
+  stroke: rgba(214, 179, 106, 0.6);
+  stroke-width: 1.2;
+}
+
+.zc-orbit {
+  fill: none;
+  stroke: rgba(214, 179, 106, 0.35);
+  stroke-width: 1;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+}
+
+.zc-ticks,
+.zc-spokes {
+  stroke: rgba(214, 179, 106, 0.45);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.zc-sign {
+  --tone: var(--gold);
+  cursor: pointer;
+  outline: none;
+}
+
+.zc-sign.is-fire { --tone: var(--fire); }
+.zc-sign.is-earth { --tone: var(--earth); }
+.zc-sign.is-air { --tone: var(--air); }
+.zc-sign.is-water { --tone: var(--water); }
+
+.zc-sector {
+  fill: var(--tone);
+  fill-opacity: 0.1;
+  transition: fill-opacity 0.3s ease;
+}
+
+.zc-sign:hover .zc-sector,
+.zc-sign:focus-visible .zc-sector {
+  fill-opacity: 0.22;
+}
+
+.zc-sign:focus-visible .zc-sector {
+  stroke: var(--gold-light);
+  stroke-width: 1.5;
+}
+
+.zc-sign.is-picked .zc-sector {
+  fill-opacity: 0.38;
+}
+
+.zc-glyph {
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", serif;
+  font-size: 24px;
+  fill: var(--tone);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.zc-name {
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  fill: var(--mist);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.zc-sign.is-picked .zc-glyph,
+.zc-sign.is-picked .zc-name {
+  fill: var(--gold-light);
+}
+
+.zc-dot {
+  fill: var(--tone);
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+
+.zc-sign.is-picked .zc-dot {
+  fill: var(--gold-light);
+  opacity: 1;
+  filter: drop-shadow(0 0 4px rgba(243, 223, 166, 0.9));
+}
+
+.zc-link {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.zc-link.is-shown {
+  opacity: 1;
+}
+
+.zc-arc {
+  fill: none;
+  stroke: var(--lilac);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.zc-chord {
+  fill: none;
+  stroke: var(--gold-light);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(243, 223, 166, 0.7));
+}
+
+.zc-link.is-shown .zc-arc,
+.zc-link.is-shown .zc-chord {
+  stroke-dasharray: 1000;
+  animation: zc-draw 1s ease-out both;
+}
+
+.zc-degree {
+  font-family: "Cinzel", serif;
+  font-size: 20px;
+  fill: var(--gold-light);
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: #12051c;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.zc-link.is-shown .zc-degree {
+  animation: zc-fade 0.8s ease-out 0.3s both;
+}
+
+@keyframes zc-draw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes zc-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.zc-figure figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.zc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  color: var(--mist);
+}
+
+.zc-key::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 0;
+}
+
+.zc-key.is-fire::before { background: var(--fire); }
+.zc-key.is-earth::before { background: var(--earth); }
+.zc-key.is-air::before { background: var(--air); }
+.zc-key.is-water::before { background: var(--water); }
+
+.zc-readout {
+  min-height: 2.8em;
+  max-width: 34em;
+}
+
+/* The aspect table, in a gold frame like the figures */
+.zc-table-wrap {
+  margin: 26px 0 34px;
+  border: 1px solid rgba(214, 179, 106, 0.6);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(10, 3, 16, 0.55);
+  box-shadow: 0 0 22px rgba(107, 47, 160, 0.35);
+}
+
+.zc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.zc-table caption {
+  padding: 14px 12px 10px;
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.zc-table thead th {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(214, 179, 106, 0.6);
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--lilac);
+}
+
+.zc-table tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+.zc-table tbody tr + tr {
+  border-top: 1px solid rgba(214, 179, 106, 0.2);
+}
+
+.zc-table tbody tr.is-lit {
+  background: rgba(214, 179, 106, 0.14);
+}
+
+.zc-table td,
+.zc-table tbody th {
+  padding: 10px 12px;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.zc-apart,
+.zc-angle {
+  font-family: "Cinzel", serif;
+  white-space: nowrap;
+  color: var(--gold-light);
+}
+
+.zc-apart {
+  text-align: center !important;
+}
+
+.zc-aspect {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+}
+
+.zc-aspect-name {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+}
+
+.zc-aspect-note {
+  display: block;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--lilac);
+}
+
+.zc-mini {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: rgba(214, 179, 106, 0.8);
+  stroke-width: 1;
+}
+
+.zc-mini path {
+  stroke: var(--gold-light);
+  stroke-width: 1.4;
+}
+
+.zc-mini-dot {
+  fill: var(--gold-light);
+  stroke: none;
+}
+
+.zc-mini-halo {
+  stroke: var(--gold-light);
+  stroke-width: 1;
+}
+
+.zc-table tr.is-lit .zc-mini path,
+.zc-table tr.is-lit .zc-mini-halo {
+  filter: drop-shadow(0 0 3px rgba(243, 223, 166, 0.9));
+}
+
+/* On phones each row of the table becomes a small card: the aspect on top, the numbers and meaning below */
+@media (max-width: 600px) {
+  .zc-name {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  .zc-glyph {
+    font-size: 27px;
+  }
+
+  .zc-table thead {
+    display: none;
+  }
+
+  .zc-table tbody tr {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    grid-template-areas:
+      "aspect aspect aspect"
+      "apart angle meaning";
+    align-items: baseline;
+    gap: 2px 12px;
+    padding: 12px 14px;
+  }
+
+  .zc-table td,
+  .zc-table tbody th {
+    padding: 0;
+  }
+
+  .zc-aspect { grid-area: aspect; margin-bottom: 4px; }
+  .zc-apart { grid-area: apart; }
+  .zc-angle { grid-area: angle; }
+  .zc-meaning { grid-area: meaning; }
+
+  .zc-apart::after {
+    content: " apart";
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    color: var(--lilac);
+  }
+
+  :lang(ro) .zc-apart::after {
+    content: " distanță";
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zc-link.is-shown .zc-arc,
+  .zc-link.is-shown .zc-chord,
+  .zc-link.is-shown .zc-degree {
+    animation: none;
+  }
+}
+
+/* ---------- The planetary herbalism article (articles/planetary-herbalism) ---------- */
+/* The orrery: the seven classic planets around the Earth in the old order. Each planet jumps down to its herbs. */
+.ph-orrery {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ph-orbit {
+  fill: none;
+  stroke: rgba(214, 179, 106, 0.4);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 7;
+  transform-box: view-box;
+  transform-origin: 380px 380px;
+  animation: sigil-turn 180s linear infinite;
+}
+
+.ph-orbit:nth-child(even) {
+  animation-direction: reverse;
+}
+
+.ph-earth {
+  fill: none;
+  stroke: url(#gold-sheen);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(214, 179, 106, 0.45));
+}
+
+.ph-planet {
+  cursor: pointer;
+}
+
+.ph-planet:focus {
+  outline: none;
+}
+
+.ph-planet image {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.ph-planet:hover image,
+.ph-planet:focus-visible image {
+  transform: scale(1.12);
+}
+
+/* A dashed gold ring around today's planet, and around the planet in focus when moving with the keyboard */
+.ph-mark {
+  fill: none;
+  stroke: none;
+  pointer-events: none;
+}
+
+.ph-planet.is-today .ph-mark,
+.ph-planet:focus-visible .ph-mark {
+  stroke: var(--gold-light);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(243, 223, 166, 0.8));
+}
+
+.ph-name,
+.ph-keys {
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #12051c;
+  stroke-linejoin: round;
+  transition: fill 0.2s;
+}
+
+.ph-name {
+  font-family: "Cinzel", serif;
+  font-size: 26px;
+  letter-spacing: 0.08em;
+  fill: var(--gold-light);
+  stroke-width: 6px;
+}
+
+.ph-keys {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  font-style: italic;
+  fill: var(--lilac);
+  stroke-width: 5px;
+}
+
+.ph-planet:hover .ph-name,
+.ph-planet:focus-visible .ph-name {
+  fill: #fff;
+}
+
+.ph-planet:hover .ph-keys,
+.ph-planet:focus-visible .ph-keys {
+  fill: var(--gold-light);
+}
+
+.ph-today {
+  margin: -14px 0 26px;
+  text-align: center;
+  font-style: italic;
+  color: var(--lilac);
+}
+
+/* Each planet's box keeps its picture beside the words (.stone-entry), and ends with the day it rules */
+.element-entry .ph-day {
+  margin-top: 10px;
+  font-style: italic;
+  color: var(--lilac);
+}
+
+/* The week: each day under its ruling planet, today lit up */
+.ph-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 18px 0 22px;
+}
+
+.ph-week a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 2px 8px;
+  border: 1px solid rgba(214, 179, 106, 0.28);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(214, 179, 106, 0.14), rgba(10, 3, 16, 0.35) 70%);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--lilac);
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.ph-week a:hover,
+.ph-week a:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.ph-week a.is-today {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 14px rgba(214, 179, 106, 0.45);
+  color: var(--gold-light);
+}
+
+.ph-weekday {
+  font-family: "Cinzel", serif;
+  font-size: 0.7rem;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ph-glyph {
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols", "DejaVu Sans", serif;
+  font-size: 1.6rem;
+  font-style: normal;
+  line-height: 1.2;
+  color: var(--gold-light);
+  text-shadow: 0 0 8px rgba(214, 179, 106, 0.55);
+}
+
+@media (max-width: 600px) {
+  .ph-keys {
+    display: none;
+  }
+
+  .ph-name {
+    font-size: 28px;
+  }
+
+  .ph-week {
+    gap: 3px;
+  }
+
+  .ph-week a {
+    padding: 8px 0 6px;
+    font-size: 0.78rem;
+  }
+
+  .ph-weekday {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+  }
+
+  .ph-glyph {
+    font-size: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-orbit {
+    animation: none;
+  }
+
+  .ph-planet image,
+  .ph-week a {
+    transition: none;
+  }
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<title>Mars, with two red cayenne peppers</title>
+<style>
+.ring{transform-box:view-box;transform-origin:100px 100px;animation:turn 90s linear infinite}
+.aura{animation:breathe 7s ease-in-out infinite}
+.tw{animation:tw 3.6s ease-in-out infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{opacity:.68}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<radialGradient id="aura"><stop offset="0" stop-color="#ff5a3c" stop-opacity="0.62"/><stop offset="0.55" stop-color="#ff5a3c" stop-opacity="0.2"/><stop offset="1" stop-color="#ff5a3c" stop-opacity="0"/></radialGradient>
+<radialGradient id="body" cx="0.36" cy="0.32" r="0.8"><stop offset="0" stop-color="#ffc7a2"/><stop offset="0.4" stop-color="#ec7a46"/><stop offset="0.78" stop-color="#b23e1f"/><stop offset="1" stop-color="#6a1d0f"/></radialGradient>
+<radialGradient id="shade" cx="0.3" cy="0.3" r="0.95"><stop offset="0.55" stop-color="#1a0729" stop-opacity="0"/><stop offset="1" stop-color="#1a0729" stop-opacity="0.6"/></radialGradient>
+<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="200"><stop offset="0" stop-color="#f3dfa6"/><stop offset="0.55" stop-color="#d6b36a"/><stop offset="1" stop-color="#a47e36"/></linearGradient>
+<linearGradient id="chili" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a3a"/><stop offset="0.5" stop-color="#e0201a"/><stop offset="1" stop-color="#8e0c0c"/></linearGradient>
+<clipPath id="disc"><circle cx="100" cy="100" r="44"/></clipPath>
+<path id="spark" d="M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z"/>
+</defs>
+<circle class="aura" cx="100" cy="100" r="99" fill="url(#aura)"/>
+<circle class="ring" cx="100" cy="100" r="92" fill="none" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0.1 7"/>
+<circle cx="100" cy="100" r="44" fill="url(#body)"/>
+<g clip-path="url(#disc)">
+<path d="M70 96C78 90 90 94 98 92C108 90 116 96 122 104C114 108 104 104 96 108C86 112 74 106 70 96Z" fill="#6e2412" fill-opacity="0.42"/>
+<path d="M110 74C118 72 126 78 124 86C118 88 110 84 110 74Z" fill="#6e2412" fill-opacity="0.35"/>
+<path d="M84 120C92 116 104 120 108 128C100 132 88 130 84 120Z" fill="#6e2412" fill-opacity="0.32"/>
+<ellipse cx="96" cy="58" rx="16" ry="5.5" fill="#fff4ee" fill-opacity="0.85"/>
+<g fill="#7c2a16" fill-opacity="0.35"><circle cx="128" cy="112" r="2.6"/><circle cx="76" cy="80" r="2"/><circle cx="114" cy="124" r="1.6"/></g>
+</g>
+<circle cx="100" cy="100" r="44" fill="url(#shade)"/>
+<circle cx="100" cy="100" r="44" fill="none" stroke="#ffc7a2" stroke-width="1" stroke-opacity="0.45"/>
+<!-- Two cayenne peppers hanging from their stems -->
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M51 136C51 128 56 123 63 122M68 146C68 138 66 130 63 122" fill="none" stroke="#12051c" stroke-width="4.6"/>
+<path d="M51 136C51 128 56 123 63 122M68 146C68 138 66 130 63 122" fill="none" stroke="#4f8f45" stroke-width="2"/>
+<g fill="url(#chili)" stroke="#12051c" stroke-width="2" paint-order="stroke">
+<path d="M47 140C57 140 60 156 54 170C50 180 44 186 37 189C43 178 45 166 44 154C44 146 44 141 47 140Z"/>
+<path d="M65 149C72 149 76 160 76 170C76 178 78 184 83 189C74 187 67 179 65 168C63 160 63 151 65 149Z"/>
+</g>
+<g fill="#5ea24e" stroke="#12051c" stroke-width="1.6" paint-order="stroke">
+<path d="M43 140C45 134 52 134 54 140C51 144 46 144 43 140Z"/>
+<path d="M61 149C63 144 69 144 71 150C68 153 64 153 61 149Z"/>
+</g>
+<path d="M48 147Q52 156 49 168M68 156Q71 164 71 172" fill="none" stroke="#ffd0c0" stroke-width="1.2" stroke-opacity="0.7"/>
+</g>
+<use class="tw" href="#spark" transform="translate(174 24)" fill="url(#gold)"/>
+<use class="tw" style="animation-delay:-1.3s" href="#spark" transform="translate(26 30) scale(0.6)" fill="url(#gold)"/>
+<use class="tw" style="animation-delay:-2.4s" href="#spark" transform="translate(176 172) scale(0.7)" fill="url(#gold)"/>
+</svg>

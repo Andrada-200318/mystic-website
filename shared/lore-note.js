@@ -88,6 +88,15 @@ const loreNotes = {
       text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe despre plante rătăcind prin grădini și pajiști, prin bucătăriile bunicilor și prin aburul oalelor care fierb încet pe foc. Niciun fir de rozmarin nu poate lua locul grijii unui medic, iar nu orice plantă se potrivește oricărui trup, oricărui tratament sau unei sarcini, așa că ai grijă la flacără, păstrează aceste vrăji pentru reflecție și încântare, iar grijile legate de sănătate, minte, lege și bani du-le la un specialist calificat.",
     },
   },
+  mandrake: {
+    picture: "mandrake.svg",
+    title: "A word from the mandrakes",
+    text: "This guide is intended for cosmic inspiration and entertainment, rather than a professional or scholarly review. We have gathered its herb lore with our roots deep in the old physic garden and our leaves turned up to the planets, listening as the herbalists named each plant after its star. Not every herb agrees with every body, medicine or pregnancy, and no cup of tea can take the place of a doctor's care, so keep these brews for reflection and delight, and carry matters of body, mind, law and coins to a qualified professional.",
+    ro: {
+      title: "Un cuvânt de la mătrăgune",
+      text: "Acest ghid este menit să inspire și să încânte, nu să fie o lucrare profesională sau academică. Am adunat aceste credințe despre plante cu rădăcinile adânc înfipte în grădina de leacuri și cu frunzele întoarse spre planete, ascultând cum herbaliștii numeau fiecare plantă după steaua ei. Nu orice plantă se potrivește oricărui trup, oricărui tratament sau unei sarcini, iar nicio cană de ceai nu poate lua locul grijii unui medic, așa că păstrează aceste ceaiuri pentru reflecție și încântare, iar grijile legate de sănătate, minte, lege și bani du-le la un specialist calificat.",
+    },
+  },
   ursitoare: {
     picture: "ursitoare.svg",
     title: "A word from the Ursitoare",
