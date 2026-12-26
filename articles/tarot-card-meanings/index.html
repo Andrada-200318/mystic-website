@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Meaning of All 78 Tarot Cards | Mystic Space</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <meta name="description" content="The upright and reversed meaning of all 78 tarot cards, from the Fool to the King of Pentacles, across the Major and Minor Arcana.">
+    <meta name="author" content="Ștefan Murariu">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/style.css">
+
+    <script src="../../shared/consent.js" defer></script>
+    <script src="../../shared/menu.js" defer></script>
+    <script src="tarot-flip.js?v=2026-12-26" defer></script>
+
+    <script data-goatcounter="https://mystic-space-website.goatcounter.com/count"
+           async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body>
+    <!-- The tarot cards, drawn in gold lines. Every card is the frame (tc-frame) with its number at the top,
+         its picture in the middle and a small mark at the bottom: a sparkle for the Major Arcana,
+         or the sign of the suit's element for the Minor Arcana.
+         The Major Arcana each have their own picture (tc-fool to tc-world, drawn in a 50 x 50 square).
+         The Minor Arcana use the four suit signs (tc-wand, tc-cup, tc-sword, tc-pentacle, drawn in a 20 x 20 square):
+         one large sign with rays for the Ace, the sign counted out for Two to Ten,
+         and the sign under a headpiece (tc-page, tc-knight, tc-queen, tc-king) for the court cards. -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="gold-sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120">
+          <stop offset="0" stop-color="#f3dfa6"/>
+          <stop offset="0.55" stop-color="#d6b36a"/>
+          <stop offset="1" stop-color="#a47e36"/>
+        </linearGradient>
+        <linearGradient id="tc-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
+          <stop offset="0" stop-color="#d6b36a" stop-opacity="0"/>
+          <stop offset="0.3" stop-color="#d6b36a"/>
+          <stop offset="0.5" stop-color="#f3dfa6"/>
+          <stop offset="0.7" stop-color="#d6b36a"/>
+          <stop offset="1" stop-color="#d6b36a" stop-opacity="0"/>
+        </linearGradient>
+
+        <!-- Two small cards fanned between two fading gold lines, drawn above each section heading -->
+        <symbol id="tc-divider" viewBox="0 0 320 28">
+          <g stroke="url(#tc-line)" stroke-width="1" fill="none">
+            <path d="M8 14H136M184 14H312"/>
+            <path d="M40 10.5H136M184 17.5H280" stroke-opacity="0.45"/>
+          </g>
+          <g stroke="url(#gold-sheen)" stroke-width="1.3" fill="#12051c" stroke-linejoin="round">
+            <rect x="146" y="3" width="14" height="22" rx="1.6" transform="rotate(-12 153 14)"/>
+            <rect x="160" y="3" width="14" height="22" rx="1.6" transform="rotate(12 167 14)"/>
+          </g>
+          <path d="M167 9.5Q167 14 171.5 14Q167 14 167 18.5Q167 14 162.5 14Q167 14 167 9.5Z" fill="url(#gold-sheen)" transform="rotate(12 167 14)"/>
+        </symbol>
+
+        <!-- The border of every card -->
+        <symbol id="tc-frame" viewBox="0 0 70 120">
+          <rect x="4" y="4" width="62" height="112" rx="3.5" stroke-opacity="0.6"/>
+          <rect x="7" y="7" width="56" height="106" rx="2" stroke-dasharray="0.6 2.2" stroke-opacity="0.75"/>
+          <path d="M25 24H45M25 96H45" stroke-opacity="0.4"/>
+        </symbol>
+
+        <!-- ===== The four suits ===== -->
+        <!-- Wands: a sprouting staff -->
+        <symbol id="tc-wand" viewBox="0 0 20 20">
+          <path d="M10 18.5V3.3M8.6 18.5H11.4"/>
+          <circle cx="10" cy="2.2" r="1.1"/>
+          <path d="M10 9.5C8 9.8 6.4 8.8 5.8 6.8C7.8 6.6 9.4 7.6 10 9.5Z"/>
+          <path d="M10 13.5C12 13.8 13.6 12.8 14.2 10.8C12.2 10.6 10.6 11.6 10 13.5Z"/>
+        </symbol>
+        <!-- Cups: a chalice -->
+        <symbol id="tc-cup" viewBox="0 0 20 20">
+          <path d="M4.5 3.5H15.5Q15.5 11 10 12Q4.5 11 4.5 3.5Z"/>
+          <path d="M4.8 5.5Q10 7.3 15.2 5.5" stroke-opacity="0.6"/>
+          <path d="M10 12V15.5M7.5 15.5H12.5M6.5 17.5H13.5"/>
+        </symbol>
+        <!-- Swords: an upright sword -->
+        <symbol id="tc-sword" viewBox="0 0 20 20">
+          <path d="M10 1.5L11.6 4V12.5H8.4V4Z"/>
+          <path d="M10 4.5V11.5" stroke-opacity="0.5"/>
+          <path d="M5.5 12.5H14.5M10 12.5V16.5"/>
+          <circle cx="10" cy="17.8" r="1.3"/>
+        </symbol>
+        <!-- Pentacles: a five-pointed star in a coin -->
+        <symbol id="tc-pentacle" viewBox="0 0 20 20">
+          <circle cx="10" cy="10" r="8.2"/>
+          <path d="M10 3.5L13.82 15.26L3.82 7.99L16.18 7.99L6.18 15.26Z"/>
+        </symbol>
+
+        <!-- The rays around an Ace -->
+        <symbol id="tc-rays" viewBox="0 0 50 50">
+          <circle cx="25" cy="25" r="16.5" stroke-dasharray="0.6 2.4"/>
+          <path d="M25 6V2M34.5 8.55L36.5 5.08M41.45 15.5L44.92 13.5M44 25H48M41.45 34.5L44.92 36.5M34.5 41.45L36.5 44.92M25 44V48M15.5 41.45L13.5 44.92M8.55 34.5L5.08 36.5M6 25H2M8.55 15.5L5.08 13.5M15.5 8.55L13.5 5.08"/>
+        </symbol>
+
+        <!-- The headpieces of the court cards -->
+        <!-- Page: a quill for the messenger -->
+        <symbol id="tc-page" viewBox="0 0 30 16">
+          <path d="M7 15C11 9 18 4 26 1.5C22.5 8 16 12.5 7 15Z"/>
+          <path d="M7 15L21 5.5" stroke-opacity="0.6"/>
+        </symbol>
+        <!-- Knight: a plumed helmet -->
+        <symbol id="tc-knight" viewBox="0 0 30 16">
+          <path d="M9 15.5V9.5A6 6 0 0 1 21 9.5V15.5Z"/>
+          <path d="M9 11.5H21M15 11.5V15.5" stroke-opacity="0.7"/>
+          <path d="M15 3.5C18.5 0.5 24.5 0.8 27 4.6C23 3.6 19 4.6 15 3.5Z"/>
+        </symbol>
+        <!-- Queen: a rounded crown -->
+        <symbol id="tc-queen" viewBox="0 0 30 16">
+          <path d="M6 15V8Q9 11 11 5.5Q13 10 15 3.5Q17 10 19 5.5Q21 11 24 8V15Z"/>
+          <path d="M6 12.5H24" stroke-opacity="0.7"/>
+          <circle cx="15" cy="2.3" r="1"/>
+        </symbol>
+        <!-- King: a pointed crown with a cross -->
+        <symbol id="tc-king" viewBox="0 0 30 16">
+          <path d="M5 15.5V7.5L10 11.5L15 5.5L20 11.5L25 7.5V15.5Z"/>
+          <path d="M5 12.5H25" stroke-opacity="0.7"/>
+          <path d="M15 5.5V0.8M13 2.6H17"/>
+        </symbol>
+
+        <!-- ===== The Major Arcana ===== -->
+        <!-- 0 The Fool: a bindle on a stick, a white rose and the edge of the cliff under a small sun -->
+        <symbol id="tc-fool" viewBox="0 0 50 50">
+          <circle cx="10" cy="9" r="4"/>
+          <path d="M10 2V3.2M10 14.8V16M3 9H4.2M15.8 9H17M5 4l0.9 0.9M14.1 13.1l0.9 0.9M15 4l-0.9 0.9M5.9 13.1L5 14" stroke-opacity="0.8"/>
+          <path d="M3 44H24L28 49"/>
+          <path d="M28 49Q20 47 16 49" stroke-dasharray="0.6 2" stroke-opacity="0.7"/>
+          <path d="M11 41L33 14"/>
+          <path d="M33 14C29 11.5 29.5 5 34.5 5C39.5 5 40 11.5 35.5 13.8Z"/>
+          <circle cx="13" cy="28" r="3.6"/>
+          <path d="M13 28c-1-1 0-2.2 1-1.6c1 0.6 0.8 2.2-0.6 2.3c-1.8 0.1-2.4-1.8-1.4-3"/>
+          <path d="M13 31.6V36M13 34l2.2-1.4"/>
+        </symbol>
+        <!-- I The Magician: the infinity sign above a raised wand, and his table -->
+        <symbol id="tc-magician" viewBox="0 0 50 50">
+          <path d="M25 9C21 4.5 15 4.5 15 9C15 13.5 21 13.5 25 9C29 4.5 35 4.5 35 9C35 13.5 29 13.5 25 9Z"/>
+          <path d="M25 18V38"/>
+          <circle cx="25" cy="16.4" r="1.6"/>
+          <circle cx="25" cy="39.6" r="1.6"/>
+          <path d="M19.5 21l-2-2M30.5 21l2-2M18.5 27H16M31.5 27H34" stroke-opacity="0.8"/>
+          <path d="M6 44H44M9 44V49M41 44V49"/>
+          <circle cx="13" cy="40.5" r="3"/>
+          <path d="M33 37.5H39Q39 41 36 41Q33 41 33 37.5Z"/>
+        </symbol>
+        <!-- II The High Priestess: the dark and light pillars, a crescent moon and her scroll -->
+        <symbol id="tc-priestess" viewBox="0 0 50 50">
+          <path d="M6 9H14V47H6Z" fill="url(#gold-sheen)" fill-opacity="0.35"/>
+          <path d="M36 9H44V47H36Z"/>
+          <path d="M4.5 9H15.5M34.5 9H45.5M4.5 47H15.5M34.5 47H45.5"/>
+          <path d="M28.5 9A7.5 7.5 0 1 0 28.5 24A6 6 0 0 1 28.5 9Z"/>
+          <path d="M19 30H31V43H19Z"/>
+          <path d="M21.5 34H28.5M21.5 37H28.5M21.5 40H26" stroke-opacity="0.7"/>
+        </symbol>
+        <!-- III The Empress: a crown of stars over the sign of Venus, between two ears of wheat -->
+        <symbol id="tc-empress" viewBox="0 0 50 50">
+          <g fill="url(#gold-sheen)" stroke="none"><circle cx="15" cy="10" r="1.2"/><circle cx="19.5" cy="6.6" r="1.2"/><circle cx="25" cy="5.2" r="1.2"/><circle cx="30.5" cy="6.6" r="1.2"/><circle cx="35" cy="10" r="1.2"/></g>
+          <circle cx="25" cy="21" r="8"/>
+          <path d="M25 29V46M18.5 38H31.5"/>
+          <path d="M8 47V26M8 30l-3-3M8 30l3-3M8 35l-3-3M8 35l3-3M8 40l-3-3M8 40l3-3"/>
+          <path d="M42 47V26M42 30l-3-3M42 30l3-3M42 35l-3-3M42 35l3-3M42 40l-3-3M42 40l3-3"/>
+        </symbol>
+        <!-- IV The Emperor: a crown above his stone throne with its rams' horns -->
+        <symbol id="tc-emperor" viewBox="0 0 50 50">
+          <path d="M14 18V9L19.5 14L25 6L30.5 14L36 9V18Z"/>
+          <path d="M12 22H38V47H12Z"/>
+          <path d="M16 26H34V38H16Z" stroke-opacity="0.7"/>
+          <path d="M12 22C7.5 22 6 16.5 10 15.5C13 15 13.5 18.5 11 18.5"/>
+          <path d="M38 22C42.5 22 44 16.5 40 15.5C37 15 36.5 18.5 39 18.5"/>
+          <path d="M12 42H38" stroke-opacity="0.7"/>
+        </symbol>
+        <!-- V The Hierophant: the triple cross and two crossed keys -->
+        <symbol id="tc-hierophant" viewBox="0 0 50 50">
+          <path d="M25 4V40"/>
+          <path d="M20 10H30M18 15H32M16 20H34"/>
+          <path d="M15 46L31 30M35 46L19 30"/>
+          <circle cx="13.5" cy="47.3" r="2.2"/>
+          <circle cx="36.5" cy="47.3" r="2.2"/>
+          <path d="M31 30l2.2 2.2M29 32l2.2 2.2M19 30l-2.2 2.2M21 32l-2.2 2.2"/>
+        </symbol>
+        <!-- VI The Lovers: two hearts beneath a shining sun -->
+        <symbol id="tc-lovers" viewBox="0 0 50 50">
+          <path d="M13 17A12 12 0 0 1 37 17Z"/>
+          <path d="M25 1.5V3.5M14.5 6.5L16 8M35.5 6.5L34 8M9 14.5H11M39 14.5H41" stroke-opacity="0.8"/>
+          <path d="M17 41C9.5 35.5 9.5 28.5 13.5 28.5C15.5 28.5 17 30.5 17 32C17 30.5 18.5 28.5 20.5 28.5C24.5 28.5 24.5 35.5 17 41Z"/>
+          <path d="M33 41C25.5 35.5 25.5 28.5 29.5 28.5C31.5 28.5 33 30.5 33 32C33 30.5 34.5 28.5 36.5 28.5C40.5 28.5 40.5 35.5 33 41Z"/>
+          <path d="M18 45Q25 49 32 45" stroke-dasharray="0.6 2"/>
+        </symbol>
+        <!-- VII The Chariot: a canopy of stars over the chariot and its two wheels -->
+        <symbol id="tc-chariot" viewBox="0 0 50 50">
+          <g fill="url(#gold-sheen)" stroke="none"><circle cx="15" cy="6" r="1"/><circle cx="21.5" cy="5" r="1"/><circle cx="28.5" cy="5" r="1"/><circle cx="35" cy="6" r="1"/></g>
+          <path d="M9 10Q25 6 41 10"/>
+          <path d="M12 9.6V24M38 9.6V24"/>
+          <path d="M9 24H41V35H9Z"/>
+          <path d="M22 29.5H28" stroke-opacity="0.7"/>
+          <circle cx="16" cy="40.5" r="6"/>
+          <circle cx="34" cy="40.5" r="6"/>
+          <path d="M16 34.5V46.5M10 40.5H22M34 34.5V46.5M28 40.5H40" stroke-opacity="0.7"/>
+        </symbol>
+        <!-- VIII Strength: the infinity sign above a lion's head -->
+        <symbol id="tc-strength" viewBox="0 0 50 50">
+          <path d="M25 7C22 4 17 4 17 7C17 10 22 10 25 7C28 4 33 4 33 7C33 10 28 10 25 7Z"/>
+          <path d="M25 16L29.59 19.91L35.61 20.39L36.09 26.41L40 31L36.09 35.59L35.61 41.61L29.59 42.09L25 46L20.41 42.09L14.39 41.61L13.91 35.59L10 31L13.91 26.41L14.39 20.39L20.41 19.91Z"/>
+          <circle cx="25" cy="31" r="8.5" fill="#12051c"/>
+          <path d="M21.5 29q1.2-1 2.4 0M26.1 29q1.2-1 2.4 0"/>
+          <path d="M23.5 32.5H26.5L25 34.5Z"/>
+          <path d="M25 34.5V36M25 36q-1.6 1.4-3 0.4M25 36q1.6 1.4 3 0.4"/>
+        </symbol>
+        <!-- IX The Hermit: his staff and the lantern with a star inside -->
+        <symbol id="tc-hermit" viewBox="0 0 50 50">
+          <path d="M13 5V48"/>
+          <path d="M13 9Q24 5 35 12"/>
+          <path d="M31 15H39L42 20V29L39 34H31L28 29V20Z"/>
+          <path d="M33 12H37V15"/>
+          <path d="M35 19.5L38.3 25.3H31.7Z M35 29.5L31.7 23.7H38.3Z"/>
+          <path d="M44.5 24.5H47.5M35 37V40M43.6 31.6l2 2M43.6 17.4l2-2" stroke-opacity="0.8"/>
+          <path d="M5 48H24" stroke-opacity="0.7"/>
+        </symbol>
+        <!-- X Wheel of Fortune: the turning wheel -->
+        <symbol id="tc-wheel" viewBox="0 0 50 50">
+          <circle cx="25" cy="25" r="19"/>
+          <circle cx="25" cy="25" r="13" stroke-dasharray="0.6 2.2"/>
+          <circle cx="25" cy="25" r="4"/>
+          <path d="M25 6V21M25 29V44M6 25H21M29 25H44M11.57 11.57L22.17 22.17M27.83 27.83L38.43 38.43M38.43 11.57L27.83 22.17M22.17 27.83L11.57 38.43"/>
+          <g fill="url(#gold-sheen)" stroke="none"><circle cx="25" cy="3" r="1.2"/><circle cx="47" cy="25" r="1.2"/><circle cx="25" cy="47" r="1.2"/><circle cx="3" cy="25" r="1.2"/></g>
+        </symbol>
+        <!-- XI Justice: the sword and the scales -->
+        <symbol id="tc-justice" viewBox="0 0 50 50">
+          <path d="M25 3L27 7V36H23V7Z"/>
+          <path d="M19 36H31M25 36V42"/>
+          <circle cx="25" cy="44" r="1.8"/>
+          <path d="M8 14H42"/>
+          <path d="M10 14L6 26M10 14L14 26M40 14L36 26M40 14L44 26" stroke-opacity="0.8"/>
+          <path d="M5 26H15Q15 31 10 31Q5 31 5 26Z"/>
+          <path d="M35 26H45Q45 31 40 31Q35 31 35 26Z"/>
+        </symbol>
+        <!-- XII The Hanged Man: hanging by one foot from the living tree, his head ringed with light -->
+        <symbol id="tc-hanged" viewBox="0 0 50 50">
+          <path d="M6 7H44M10 7V48M40 7V48"/>
+          <path d="M10 20l-3-2M10 31l3-2M40 24l3-2M40 36l-3-2" stroke-opacity="0.8"/>
+          <path d="M25 7V14"/>
+          <path d="M25 14V26M25 18H30.5L25 23.5"/>
+          <path d="M25 26V35"/>
+          <path d="M25 28L20.5 32.5L25 34.5M25 28L29.5 32.5L25 34.5"/>
+          <circle cx="25" cy="39" r="3.5"/>
+          <circle cx="25" cy="39" r="6.5" stroke-dasharray="0.6 2"/>
+        </symbol>
+        <!-- XIII Death: the banner with its white rose, and the sun rising beyond -->
+        <symbol id="tc-death" viewBox="0 0 50 50">
+          <path d="M12 4V48"/>
+          <path d="M12 6H40L36 14L40 22H12"/>
+          <circle cx="24" cy="14" r="5"/>
+          <path d="M24 10.6L27.2 12.9L26 16.6H22L20.8 12.9Z"/>
+          <circle cx="24" cy="14" r="1" fill="url(#gold-sheen)"/>
+          <path d="M20 48A8 8 0 0 1 36 48"/>
+          <path d="M28 36.5V38.5M20.5 40.5L22 42M35.5 40.5L34 42" stroke-opacity="0.8"/>
+          <path d="M40 48V35H44V48M40 35L42 32L44 35"/>
+          <path d="M4 48H46"/>
+        </symbol>
+        <!-- XIV Temperance: water poured from one cup into another -->
+        <symbol id="tc-temperance" viewBox="0 0 50 50">
+          <path d="M7 9H18Q18 18 12.5 18Q7 18 7 9Z"/>
+          <path d="M12.5 18V21M9.5 21.5H15.5"/>
+          <path d="M32 27H43Q43 36 37.5 36Q32 36 32 27Z"/>
+          <path d="M37.5 36V39M34.5 39.5H40.5"/>
+          <path d="M17.5 10.5Q31 10 36 26" stroke-dasharray="1.6 1.8"/>
+          <path d="M4 46Q14 43 24 46T46 46" stroke-opacity="0.8"/>
+          <path d="M20 37.5Q20 41 23.5 41Q20 41 20 44.5Q20 41 16.5 41Q20 41 20 37.5Z" fill="url(#gold-sheen)" stroke="none"/>
+        </symbol>
+        <!-- XV The Devil: the horned, inverted star and the loose chain beneath it -->
+        <symbol id="tc-devil" viewBox="0 0 50 50">
+          <path d="M18 10C14 7 13 4 15 1M32 10C36 7 37 4 35 1"/>
+          <circle cx="25" cy="18" r="10"/>
+          <path d="M25 28L30.88 9.91L15.49 21.09L34.51 21.09L19.12 9.91Z"/>
+          <path d="M25 28V33"/>
+          <ellipse cx="25" cy="35.5" rx="3" ry="2"/>
+          <ellipse cx="25" cy="40.5" rx="2" ry="3"/>
+          <ellipse cx="25" cy="45.5" rx="3" ry="2"/>
+          <path d="M31 46.5l2.4 1.6M19 46.5l-2.4 1.6" stroke-opacity="0.7"/>
+        </symbol>
+        <!-- XVI The Tower: lightning strikes and the crown falls -->
+        <symbol id="tc-tower" viewBox="0 0 50 50">
+          <path d="M18.5 46V18H31.5V46"/>
+          <path d="M17 18H33M17 18V14H20V16H23.5V14H26.5V16H30V14H33V18"/>
+          <path d="M22.5 46V40.5A2.5 2.5 0 0 1 27.5 40.5V46"/>
+          <path d="M24 24H26V28.5H24Z"/>
+          <path d="M45 2L37 12.5H42L33 23"/>
+          <path d="M7 13V8L9.5 10.5L12 7L14.5 10.5L17 8V13Z" transform="rotate(-25 12 10)"/>
+          <g fill="url(#gold-sheen)" stroke="none"><circle cx="10" cy="25" r="1"/><circle cx="40" cy="30" r="1"/><circle cx="8" cy="35" r="0.8"/><circle cx="42" cy="40" r="0.8"/></g>
+          <path d="M6 46H44"/>
+        </symbol>
+        <!-- XVII The Star: a great eight-pointed star over the water -->
+        <symbol id="tc-star" viewBox="0 0 50 50">
+          <path d="M25 5L26.72 12.84L33.49 8.51L29.16 15.28L37 17L29.16 18.72L33.49 25.49L26.72 21.16L25 29L23.28 21.16L16.51 25.49L20.84 18.72L13 17L20.84 15.28L16.51 8.51L23.28 12.84Z"/>
+          <g fill="url(#gold-sheen)" stroke="none">
+            <path d="M7 4Q7 7 10 7Q7 7 7 10Q7 7 4 7Q7 7 7 4Z"/>
+            <path d="M43 4Q43 7 46 7Q43 7 43 10Q43 7 40 7Q43 7 43 4Z"/>
+            <path d="M6 21Q6 23.5 8.5 23.5Q6 23.5 6 26Q6 23.5 3.5 23.5Q6 23.5 6 21Z"/>
+            <path d="M44 21Q44 23.5 46.5 23.5Q44 23.5 44 26Q44 23.5 41.5 23.5Q44 23.5 44 21Z"/>
+          </g>
+          <path d="M4 39Q10 36 16 39T28 39T40 39T46 39"/>
+          <path d="M8 45Q14 42 20 45T32 45T42 45" stroke-opacity="0.7"/>
+        </symbol>
+        <!-- XVIII The Moon: the moon above two towers, the drops falling, the path winding away -->
+        <symbol id="tc-moon" viewBox="0 0 50 50">
+          <circle cx="25" cy="15" r="11"/>
+          <path d="M25 4A11 11 0 0 1 25 26A6.5 11 0 0 0 25 4Z" fill="url(#gold-sheen)" fill-opacity="0.35"/>
+          <path d="M17 29.5q1 2 0 3.2q-1-1.2 0-3.2Z M25 30.5q1 2 0 3.2q-1-1.2 0-3.2Z M33 29.5q1 2 0 3.2q-1-1.2 0-3.2Z"/>
+          <path d="M4 48V35H10V48M4 35L7 32L10 35"/>
+          <path d="M40 48V35H46V48M40 35L43 32L46 35"/>
+          <path d="M25 48Q19 45 24 41.5Q29 38.5 25 36" stroke-dasharray="0.6 2"/>
+          <path d="M2 48H48"/>
+        </symbol>
+        <!-- XIX The Sun: a smiling sun above the garden wall -->
+        <symbol id="tc-sun" viewBox="0 0 50 50">
+          <circle cx="25" cy="22" r="9"/>
+          <path d="M21.5 20.5h1.5M27 20.5h1.5M22 25q3 2 6 0"/>
+          <path d="M25 10V5M33.49 13.51L37.02 9.98M37 22H42M33.49 30.49L37.02 34.02M25 34V39M16.51 30.49L12.98 34.02M13 22H8M16.51 13.51L12.98 9.98"/>
+          <path d="M29.59 10.91L30.74 8.14M36.09 17.41L38.86 16.26M36.09 26.59L38.86 27.74M29.59 33.09L30.74 35.86M20.41 33.09L19.26 35.86M13.91 26.59L11.14 27.74M13.91 17.41L11.14 16.26M20.41 10.91L19.26 8.14" stroke-opacity="0.75"/>
+          <path d="M4 47H46M4 43.5H46" stroke-opacity="0.8"/>
+          <circle cx="11" cy="40" r="2.4"/>
+          <circle cx="39" cy="40" r="2.4"/>
+        </symbol>
+        <!-- XX Judgement: the trumpet and its banner above the clouds, and the figures rising -->
+        <symbol id="tc-judgement" viewBox="0 0 50 50">
+          <path d="M6 17Q6 11 12 12Q14 7 20 9Q24 5 29 9Q35 7 37 12Q44 11 44 17Z"/>
+          <path d="M16 13L32 29"/>
+          <path d="M30 31L34.5 26.5L41 37Z"/>
+          <path d="M21 18V27H28.5L28.5 25.5" stroke-opacity="0.9"/>
+          <path d="M24.8 20.5V25.5M22.5 23H27" stroke-opacity="0.9"/>
+          <path d="M12 48V42M12 43.5l-3-4M12 43.5l3-4M25 48V42M25 43.5l-3-4M25 43.5l3-4M38 48V42M38 43.5l-3-4M38 43.5l3-4"/>
+          <circle cx="12" cy="40" r="1.5"/>
+          <circle cx="25" cy="40" r="1.5"/>
+          <circle cx="38" cy="40" r="1.5"/>
+          <path d="M4 48H46" stroke-opacity="0.8"/>
+        </symbol>
+        <!-- XXI The World: the laurel wreath tied with ribbons, a star at its heart -->
+        <symbol id="tc-world" viewBox="0 0 50 50">
+          <ellipse cx="25" cy="25" rx="13" ry="19"/>
+          <ellipse cx="25" cy="25" rx="15.5" ry="21.5" stroke-dasharray="3 2"/>
+          <path d="M20 3.5L25 6L30 3.5M20 8.5L25 6L30 8.5M20 41.5L25 44L30 41.5M20 46.5L25 44L30 46.5"/>
+          <path d="M25 17Q25 25 33 25Q25 25 25 33Q25 25 17 25Q25 25 25 17Z" fill="url(#gold-sheen)" stroke="none"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <h1>Mystic Space</h1>
+      <nav>
+        <a href="../../">Home</a>
+        <details class="nav-menu">
+          <summary>Mystic Games</summary>
+          <div class="nav-menu-list">
+            <a href="../../tarot/">Daily Tarot</a>
+            <a href="../../wish/">Wish Globe</a>
+            <a href="../../moon/">Moon Altar</a>
+            <a href="../../stars/">Star Weaver</a>
+            <a href="../../tea/">Tea Leaves</a>
+            <a href="../../tide/">Tide Pool</a>
+          </div>
+        </details>
+        <details class="nav-menu">
+          <summary>Zodiac</summary>
+          <div class="nav-menu-list">
+            <a href="../../zodiac/">Sun, Moon &amp; Rising</a>
+            <a href="../../zodiac/#compatibility">Love Compatibility</a>
+            <a href="../../chinese-zodiac/">Chinese Zodiac</a>
+          </div>
+        </details>
+        <a href="../../articles/" class="active">Articles</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="article-back"><a href="../../articles/">← Back to the Hanging Garden</a></p>
+
+      <article class="prose article">
+        <p class="ornament">☾ ✦ ☽</p>
+        <p class="article-collection">Tarot Basics</p>
+        <h2>The Meaning of All 78 Tarot Cards</h2>
+        <p class="article-subtitle">What every card of the deck says, upright and reversed.</p>
+        <p class="article-byline">By Ștefan Murariu · <time datetime="2026-12-26">26 December 2026</time></p>
+        <p class="ornament article-divider">✦</p>
+
+        <div class="article-body">
+          <p>A standard Tarot deck consists of 78 cards, divided into two categories: the Major Arcana and the Minor Arcana. Each card carries different meanings depending on its orientation, whether upright or reversed.</p>
+
+          <figure class="article-figure">
+            <img src="tarot-reading-web.jpg" alt="A hand with red nails and a pearl ring laying out Rider–Waite tarot cards on a dark wooden table, The Sun card on top" width="1600" height="900">
+            <figcaption>Photo by Petr Sidorov</figcaption>
+          </figure>
+
+          <svg class="article-section-divider" aria-hidden="true" focusable="false"><use href="#tc-divider"/></svg>
+          <h3>What does each Tarot card mean?</h3>
+
+          <!-- The deck in five parts: each jumps down to its cards -->
+          <nav class="tc-index" aria-label="The parts of the tarot deck">
+            <a class="tc-major" href="#major-arcana"><span class="tc-card tc-mini"><svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false"><use href="#tc-frame"/><use class="tc-emblem" href="#tc-star" x="10" y="36" width="50" height="50"/><path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/></svg></span>Major Arcana</a>
+            <a class="tc-wands" href="#wands"><span class="tc-card tc-mini"><svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false"><use href="#tc-frame"/><use class="tc-rays" href="#tc-rays" x="10" y="36" width="50" height="50"/><use class="tc-ace" href="#tc-wand" x="20" y="46" width="30" height="30"/><path class="tc-foot-line" d="M35 100L39 107H31Z"/></svg></span>Wands</a>
+            <a class="tc-cups" href="#cups"><span class="tc-card tc-mini"><svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false"><use href="#tc-frame"/><use class="tc-rays" href="#tc-rays" x="10" y="36" width="50" height="50"/><use class="tc-ace" href="#tc-cup" x="20" y="46" width="30" height="30"/><path class="tc-foot-line" d="M31 100H39L35 107Z"/></svg></span>Cups</a>
+            <a class="tc-swords" href="#swords"><span class="tc-card tc-mini"><svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false"><use href="#tc-frame"/><use class="tc-rays" href="#tc-rays" x="10" y="36" width="50" height="50"/><use class="tc-ace" href="#tc-sword" x="20" y="46" width="30" height="30"/><path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/></svg></span>Swords</a>
+            <a class="tc-pentacles" href="#pentacles"><span class="tc-card tc-mini"><svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false"><use href="#tc-frame"/><use class="tc-rays" href="#tc-rays" x="10" y="36" width="50" height="50"/><use class="tc-ace" href="#tc-pentacle" x="20" y="46" width="30" height="30"/><path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/></svg></span>Pentacles</a>
+          </nav>
+          <!-- tarot-flip.js shows this hint and turns a card upside down when it is tapped -->
+          <p class="tc-hint" hidden>Tap a card to turn it upside down and read its reversed meaning.</p>
+
+          <svg class="article-section-divider" aria-hidden="true" focusable="false"><use href="#tc-divider"/></svg>
+          <h3 id="major-arcana">Major Arcana</h3>
+          <div class="tc-list tc-major">
+            <div class="tc-entry" id="the-fool">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Fool, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">0</text>
+                  <use class="tc-emblem" href="#tc-fool" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">0</span> The Fool</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> New beginnings, freedom, spontaneity.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Recklessness, fear of the unknown, poor decisions.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-magician">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Magician, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">I</text>
+                  <use class="tc-emblem" href="#tc-magician" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">I</span> The Magician</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Manifestation, creativity, personal power.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Manipulation, untapped potential, deception.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-high-priestess">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The High Priestess, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">II</text>
+                  <use class="tc-emblem" href="#tc-priestess" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">II</span> The High Priestess</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Intuition, mystery, hidden knowledge.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Ignoring intuition, secrets, confusion.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-empress">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Empress, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">III</text>
+                  <use class="tc-emblem" href="#tc-empress" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">III</span> The Empress</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Abundance, nurturing, creativity, fertility.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Dependence, neglecting yourself, creative blocks.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-emperor">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Emperor, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">IV</text>
+                  <use class="tc-emblem" href="#tc-emperor" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">IV</span> The Emperor</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Authority, stability, structure, leadership.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Control, rigidity, domination.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-hierophant">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Hierophant, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">V</text>
+                  <use class="tc-emblem" href="#tc-hierophant" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">V</span> The Hierophant</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Tradition, education, spiritual guidance.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Rebellion, unconventional beliefs, questioning rules.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-lovers">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Lovers, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">VI</text>
+                  <use class="tc-emblem" href="#tc-lovers" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">VI</span> The Lovers</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Love, connection, harmony, important choices.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Disharmony, separation, misaligned values.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-chariot">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Chariot, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">VII</text>
+                  <use class="tc-emblem" href="#tc-chariot" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">VII</span> The Chariot</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Determination, victory, willpower.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Lack of direction, aggression, losing control.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="strength">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Strength, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">VIII</text>
+                  <use class="tc-emblem" href="#tc-strength" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">VIII</span> Strength</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Courage, patience, inner strength.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Self-doubt, insecurity, emotional weakness.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-hermit">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Hermit, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">IX</text>
+                  <use class="tc-emblem" href="#tc-hermit" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">IX</span> The Hermit</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Introspection, solitude, self-discovery.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Isolation, loneliness, avoiding self-reflection.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="wheel-of-fortune">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Wheel of Fortune, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">X</text>
+                  <use class="tc-emblem" href="#tc-wheel" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">X</span> Wheel of Fortune</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Luck, destiny, turning points, change.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Bad luck, resistance to change, setbacks.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="justice">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Justice, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">XI</text>
+                  <use class="tc-emblem" href="#tc-justice" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">XI</span> Justice</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Fairness, truth, accountability.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Dishonesty, injustice, avoiding responsibility.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-hanged-man">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Hanged Man, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">XII</text>
+                  <use class="tc-emblem" href="#tc-hanged" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">XII</span> The Hanged Man</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Surrender, patience, new perspectives.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Stalling, resistance, unnecessary sacrifice.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="death">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Death, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">XIII</text>
+                  <use class="tc-emblem" href="#tc-death" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">XIII</span> Death</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Transformation, endings, rebirth.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Fear of change, resistance, stagnation.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="temperance">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Temperance, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">XIV</text>
+                  <use class="tc-emblem" href="#tc-temperance" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">XIV</span> Temperance</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Balance, moderation, healing.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Excess, imbalance, impatience.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-devil">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Devil, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">XV</text>
+                  <use class="tc-emblem" href="#tc-devil" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">XV</span> The Devil</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Addiction, attachment, temptation, unhealthy patterns.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Liberation, breaking free, self-awareness.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-tower">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Tower, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">XVI</text>
+                  <use class="tc-emblem" href="#tc-tower" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">XVI</span> The Tower</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Sudden change, chaos, shocking revelations.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Avoiding disaster, resisting necessary change.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-star">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Star, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">XVII</text>
+                  <use class="tc-emblem" href="#tc-star" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">XVII</span> The Star</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Hope, inspiration, healing, faith.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Hopelessness, insecurity, discouragement.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-moon">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Moon, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">XVIII</text>
+                  <use class="tc-emblem" href="#tc-moon" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">XVIII</span> The Moon</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Illusion, uncertainty, subconscious fears.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Clarity, revealing secrets, overcoming confusion.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-sun">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The Sun, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">XIX</text>
+                  <use class="tc-emblem" href="#tc-sun" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">XIX</span> The Sun</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Happiness, success, vitality, optimism.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Temporary sadness, delayed success, pessimism.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="judgement">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Judgement, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">XX</text>
+                  <use class="tc-emblem" href="#tc-judgement" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">XX</span> Judgement</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Awakening, reflection, second chances.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Self-doubt, harsh self-judgment, refusing growth.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="the-world">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="The World, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num" x="35" y="19">XXI</text>
+                  <use class="tc-emblem" href="#tc-world" x="10" y="36" width="50" height="50"/>
+                  <path class="tc-foot" d="M35 99Q35 103.5 39.5 103.5Q35 103.5 35 108Q35 103.5 30.5 103.5Q35 103.5 35 99Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h4 class="tc-name"><span class="tc-roman">XXI</span> The World</h4>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Completion, achievement, fulfilment.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Unfinished business, delays, lack of closure.</p>
+              </div>
+            </div>
+          </div>
+
+          <svg class="article-section-divider" aria-hidden="true" focusable="false"><use href="#tc-divider"/></svg>
+          <h3>Minor Arcana</h3>
+
+          <h4 class="tc-suit-name" id="wands">Wands (Fire)</h4>
+          <div class="tc-list tc-wands">
+            <div class="tc-entry" id="ace-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Ace of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">ACE</text>
+                  <use class="tc-rays" href="#tc-rays" x="10" y="36" width="50" height="50"/>
+                  <use class="tc-ace" href="#tc-wand" x="20" y="46" width="30" height="30"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Ace of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Inspiration, new opportunities, passion.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Delays, lack of motivation, missed opportunities.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="two-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Two of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">II</text>
+                  <use class="tc-pip" href="#tc-wand" x="28.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="28.5" y="73.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Two of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Planning, future possibilities, decisions.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Fear of change, poor planning.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="three-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Three of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">III</text>
+                  <use class="tc-pip" href="#tc-wand" x="28.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="28.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="28.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Three of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Progress, expansion, foresight.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Delays, obstacles, frustration.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="four-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Four of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">IV</text>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="73.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="73.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Four of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Celebration, stability, homecoming.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Domestic tension, instability, lack of support.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="five-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Five of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">V</text>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="28.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="73.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="73.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Five of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Competition, conflict, disagreements.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Avoiding conflict, resolving disagreements.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="six-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Six of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">VI</text>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="79.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Six of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Victory, recognition, public success.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Lack of recognition, ego, self-doubt.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="seven-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Seven of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">VII</text>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="28.5" y="42" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="79.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Seven of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Defending yourself, perseverance, courage.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Overwhelm, giving up, exhaustion.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="eight-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Eight of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">VIII</text>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="28.5" y="42" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="28.5" y="67" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="79.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Eight of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Speed, movement, incoming news.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Delays, frustration, miscommunication.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="nine-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Nine of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">IX</text>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="28.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="81.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="81.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Nine of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Resilience, persistence, determination.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Burnout, exhaustion, defensiveness.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="ten-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Ten of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">X</text>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="28.5" y="36.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="28.5" y="72.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="17.5" y="81.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-wand" x="39.5" y="81.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Ten of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Burden, responsibility, hard work.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Letting go, overwhelm, delegating responsibilities.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="page-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Page of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">PAGE</text>
+                  <use class="tc-crown" href="#tc-page" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-wand" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Page of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Exploration, enthusiasm, creative news.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Procrastination, immaturity, lack of direction.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="knight-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Knight of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">KNIGHT</text>
+                  <use class="tc-crown" href="#tc-knight" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-wand" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Knight of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Adventure, confidence, passion.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Impulsiveness, impatience, inconsistency.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="queen-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Queen of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">QUEEN</text>
+                  <use class="tc-crown" href="#tc-queen" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-wand" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Queen of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Confidence, charisma, independence.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Jealousy, insecurity, demanding behaviour.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="king-of-wands">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="King of Wands, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">KING</text>
+                  <use class="tc-crown" href="#tc-king" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-wand" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">King of Wands</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Leadership, vision, entrepreneurship.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Arrogance, impulsiveness, domination.</p>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="tc-suit-name" id="cups">Cups (Water)</h4>
+          <div class="tc-list tc-cups">
+            <div class="tc-entry" id="ace-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Ace of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">ACE</text>
+                  <use class="tc-rays" href="#tc-rays" x="10" y="36" width="50" height="50"/>
+                  <use class="tc-ace" href="#tc-cup" x="20" y="46" width="30" height="30"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Ace of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> New love, emotional beginnings, compassion.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Emotional blockage, emptiness, suppressed feelings.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="two-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Two of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">II</text>
+                  <use class="tc-pip" href="#tc-cup" x="28.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="28.5" y="73.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Two of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Mutual attraction, partnership, connection.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Breakup, imbalance, disconnection.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="three-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Three of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">III</text>
+                  <use class="tc-pip" href="#tc-cup" x="28.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="28.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="28.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Three of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Friendship, celebration, community.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Gossip, overindulgence, social tension.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="four-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Four of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">IV</text>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="73.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="73.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Four of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Apathy, contemplation, dissatisfaction.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Renewed interest, awareness, new opportunities.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="five-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Five of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">V</text>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="28.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="73.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="73.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Five of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Grief, regret, disappointment.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Acceptance, healing, moving forward.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="six-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Six of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">VI</text>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="79.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Six of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Nostalgia, childhood, memories, reunion.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Living in the past, unrealistic expectations.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="seven-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Seven of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">VII</text>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="28.5" y="42" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="79.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Seven of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Choices, fantasies, confusion.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Clarity, decision-making, facing reality.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="eight-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Eight of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">VIII</text>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="28.5" y="42" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="28.5" y="67" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="79.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Eight of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Walking away, emotional growth, seeking meaning.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Fear of leaving, avoidance, returning.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="nine-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Nine of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">IX</text>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="28.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="81.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="81.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Nine of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Wish fulfilment, satisfaction, happiness.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Dissatisfaction, greed, emotional emptiness.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="ten-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Ten of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">X</text>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="28.5" y="36.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="28.5" y="72.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="17.5" y="81.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-cup" x="39.5" y="81.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Ten of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Emotional fulfilment, family happiness, harmony.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Family conflict, broken expectations, disharmony.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="page-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Page of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">PAGE</text>
+                  <use class="tc-crown" href="#tc-page" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-cup" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Page of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Romantic messages, sensitivity, creativity.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Emotional immaturity, insecurity, disappointment.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="knight-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Knight of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">KNIGHT</text>
+                  <use class="tc-crown" href="#tc-knight" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-cup" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Knight of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Romance, charm, emotional offers.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Moodiness, unrealistic romance, manipulation.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="queen-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Queen of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">QUEEN</text>
+                  <use class="tc-crown" href="#tc-queen" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-cup" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Queen of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Empathy, intuition, emotional maturity.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Emotional dependency, insecurity, self-neglect.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="king-of-cups">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="King of Cups, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">KING</text>
+                  <use class="tc-crown" href="#tc-king" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-cup" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107Z"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">King of Cups</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Emotional balance, compassion, diplomacy.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Emotional manipulation, moodiness, repression.</p>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="tc-suit-name" id="swords">Swords (Air)</h4>
+          <div class="tc-list tc-swords">
+            <div class="tc-entry" id="ace-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Ace of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">ACE</text>
+                  <use class="tc-rays" href="#tc-rays" x="10" y="36" width="50" height="50"/>
+                  <use class="tc-ace" href="#tc-sword" x="20" y="46" width="30" height="30"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Ace of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Clarity, truth, breakthrough, new ideas.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Confusion, misinformation, poor judgment.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="two-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Two of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">II</text>
+                  <use class="tc-pip" href="#tc-sword" x="28.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="28.5" y="73.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Two of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Indecision, stalemate, difficult choices.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Overthinking, confusion, information overload.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="three-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Three of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">III</text>
+                  <use class="tc-pip" href="#tc-sword" x="28.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="28.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="28.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Three of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Heartbreak, betrayal, emotional pain.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Healing, forgiveness, releasing pain.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="four-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Four of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">IV</text>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="73.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="73.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Four of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Rest, recovery, reflection.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Restlessness, burnout, inability to relax.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="five-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Five of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">V</text>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="28.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="73.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="73.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Five of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Conflict, defeat, selfish behaviour.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Reconciliation, remorse, ending conflict.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="six-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Six of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">VI</text>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="79.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Six of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Transition, moving on, leaving difficulties behind.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Resistance to change, emotional baggage.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="seven-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Seven of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">VII</text>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="28.5" y="42" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="79.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Seven of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Deception, secrecy, strategy, dishonesty.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Confession, exposure, self-deception.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="eight-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Eight of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">VIII</text>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="28.5" y="42" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="28.5" y="67" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="79.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Eight of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Feeling trapped, fear, limiting beliefs.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Freedom, empowerment, new perspective.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="nine-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Nine of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">IX</text>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="28.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="81.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="81.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Nine of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Anxiety, nightmares, guilt, worry.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Recovery, seeking help, internalised anxiety.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="ten-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Ten of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">X</text>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="28.5" y="36.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="28.5" y="72.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="17.5" y="81.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-sword" x="39.5" y="81.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Ten of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Painful endings, betrayal, rock bottom.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Recovery, survival, gradual improvement.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="page-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Page of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">PAGE</text>
+                  <use class="tc-crown" href="#tc-page" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-sword" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Page of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Curiosity, communication, alertness.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Gossip, impulsive speech, misinformation.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="knight-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Knight of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">KNIGHT</text>
+                  <use class="tc-crown" href="#tc-knight" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-sword" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Knight of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Ambition, determination, direct action.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Aggression, recklessness, impatience.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="queen-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Queen of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">QUEEN</text>
+                  <use class="tc-crown" href="#tc-queen" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-sword" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Queen of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Independence, honesty, clear judgment.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Bitterness, coldness, excessive criticism.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="king-of-swords">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="King of Swords, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">KING</text>
+                  <use class="tc-crown" href="#tc-king" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-sword" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M35 100L39 107H31ZM32.4 104.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">King of Swords</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Logic, intelligence, authority, fairness.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Manipulation, abuse of power, coldness.</p>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="tc-suit-name" id="pentacles">Pentacles (Earth)</h4>
+          <div class="tc-list tc-pentacles">
+            <div class="tc-entry" id="ace-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Ace of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">ACE</text>
+                  <use class="tc-rays" href="#tc-rays" x="10" y="36" width="50" height="50"/>
+                  <use class="tc-ace" href="#tc-pentacle" x="20" y="46" width="30" height="30"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Ace of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Financial opportunity, prosperity, new beginnings.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Missed opportunities, financial setbacks.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="two-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Two of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">II</text>
+                  <use class="tc-pip" href="#tc-pentacle" x="28.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="28.5" y="73.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Two of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Balance, adaptability, managing priorities.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Overwhelm, disorganisation, imbalance.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="three-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Three of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">III</text>
+                  <use class="tc-pip" href="#tc-pentacle" x="28.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="28.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="28.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Three of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Teamwork, skill, collaboration.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Poor teamwork, lack of quality, disagreement.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="four-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Four of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">IV</text>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="73.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="73.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Four of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Security, control, holding on.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Greed, fear of loss, learning to let go.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="five-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Five of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">V</text>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="35.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="28.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="73.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="73.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Five of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Financial hardship, exclusion, insecurity.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Recovery, financial improvement, receiving support.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="six-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Six of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">VI</text>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="79.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Six of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Generosity, charity, giving and receiving.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Debt, selfishness, unequal exchanges.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="seven-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Seven of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">VII</text>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="28.5" y="42" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="79.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Seven of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Patience, long-term investment, evaluation.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Impatience, disappointing results, wasted effort.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="eight-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Eight of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">VIII</text>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="29.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="28.5" y="42" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="28.5" y="67" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="79.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="79.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Eight of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Dedication, hard work, skill development.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Perfectionism, laziness, lack of commitment.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="nine-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Nine of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">IX</text>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="28.5" y="54.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="81.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="81.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Nine of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Independence, luxury, financial success.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Financial dependence, overspending, insecurity.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="ten-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Ten of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">X</text>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="27.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="28.5" y="36.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="45.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="63.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="28.5" y="72.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="17.5" y="81.5" width="13" height="13"/>
+                  <use class="tc-pip" href="#tc-pentacle" x="39.5" y="81.5" width="13" height="13"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Ten of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Wealth, legacy, long-term stability.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Financial instability, family disputes, inheritance issues.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="page-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Page of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">PAGE</text>
+                  <use class="tc-crown" href="#tc-page" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-pentacle" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Page of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Learning, financial opportunities, ambition.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Procrastination, poor planning, lack of progress.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="knight-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Knight of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">KNIGHT</text>
+                  <use class="tc-crown" href="#tc-knight" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-pentacle" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Knight of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Reliability, patience, responsibility.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Stagnation, stubbornness, monotony.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="queen-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="Queen of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">QUEEN</text>
+                  <use class="tc-crown" href="#tc-queen" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-pentacle" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">Queen of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Practicality, generosity, financial security.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Self-neglect, financial insecurity, imbalance.</p>
+              </div>
+            </div>
+            <div class="tc-entry" id="king-of-pentacles">
+              <button class="tc-card" type="button" aria-pressed="false" aria-label="King of Pentacles, reversed">
+                <svg class="tc-art" viewBox="0 0 70 120" aria-hidden="true" focusable="false">
+                  <use href="#tc-frame"/>
+                  <text class="tc-num tc-num-small" x="35" y="19">KING</text>
+                  <use class="tc-crown" href="#tc-king" x="20" y="34" width="30" height="16"/>
+                  <use class="tc-court" href="#tc-pentacle" x="22.5" y="55" width="25" height="25"/>
+                  <path class="tc-foot-line" d="M31 100H39L35 107ZM32.4 102.5H37.6"/>
+                </svg>
+              </button>
+              <div class="tc-text">
+                <h5 class="tc-name">King of Pentacles</h5>
+                <p class="tc-meaning tc-up"><strong>Upright:</strong> Wealth, stability, financial leadership.</p>
+                <p class="tc-meaning tc-rev"><strong>Reversed:</strong> Greed, materialism, financial irresponsibility.</p>
+              </div>
+            </div>
+          </div>
+
+          <svg class="article-section-divider" aria-hidden="true" focusable="false"><use href="#tc-divider"/></svg>
+          <h3>Source</h3>
+          <ul>
+            <li>Labyrinthos: <a href="https://labyrinthos.co/blogs/tarot-card-meanings-list">“Tarot Card Meanings List”</a></li>
+          </ul>
+        </div>
+
+        <p class="ornament article-end">☾ ✦ ☽</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p class="ornament">☾ ✦ ☽</p>
+      <nav class="footer-links">
+        <a href="../../articles/">Articles</a>
+        <a href="../../privacy/">Privacy</a>
+        <button class="footer-button" type="button" data-cookie-settings>Cookie settings</button>
+      </nav>
+      <p class="footer-note">Our readings are for reflection and entertainment. They are not a substitute for medical, legal or financial advice.</p>
+      <p class="footer-copy">© 2026 Mystic Space</p>
+    </footer>
+  </body>
+</html>

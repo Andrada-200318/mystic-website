@@ -3373,3 +3373,246 @@ h3 {
     transition: none;
   }
 }
+
+/* ---------- The tarot card meanings article (articles/tarot-card-meanings) ---------- */
+/* Every card is drawn in gold lines on a dark face that glows in its suit's colour:
+   gold for the Major Arcana, and fire, water, air and earth for the four suits. */
+.tc-major { --tone: 214 179 106; }
+.tc-wands { --tone: 236 112 89; }
+.tc-cups { --tone: 106 168 236; }
+.tc-swords { --tone: 185 196 255; }
+.tc-pentacles { --tone: 127 199 127; }
+
+.tc-card {
+  display: block;
+  flex: none;
+  width: 80px;
+  aspect-ratio: 70 / 120;
+  padding: 0;
+  border: 1px solid rgba(214, 179, 106, 0.75);
+  border-radius: 7px;
+  background:
+    radial-gradient(ellipse at 50% 52%, rgb(var(--tone) / 0.24), transparent 68%),
+    linear-gradient(160deg, #2a0d40, #12051c 70%);
+  box-shadow: 0 0 12px rgb(var(--tone) / 0.3), 0 6px 14px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.7s cubic-bezier(0.45, 0.05, 0.25, 1.15), box-shadow 0.3s;
+}
+
+.tc-card:hover {
+  box-shadow: 0 0 20px rgb(var(--tone) / 0.6), 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+.tc-card:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.tc-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: url(#gold-sheen);
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+/* The pictures are drawn at different sizes, so each gets the line weight that looks the same on the card */
+.tc-emblem { stroke-width: 1.15; }
+.tc-pip { stroke-width: 1.5; }
+.tc-ace { stroke-width: 0.95; }
+.tc-rays { stroke-width: 0.85; stroke-opacity: 0.8; }
+.tc-crown { stroke-width: 1.1; }
+.tc-court { stroke-width: 1.05; }
+
+.tc-emblem,
+.tc-ace,
+.tc-pip,
+.tc-court {
+  filter: drop-shadow(0 0 2px rgb(var(--tone) / 0.7));
+}
+
+.tc-num {
+  font-family: "Cinzel", serif;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+  fill: var(--gold-light);
+  stroke: none;
+}
+
+.tc-num-small {
+  font-size: 7px;
+}
+
+.tc-foot {
+  fill: url(#gold-sheen);
+  stroke: none;
+}
+
+.tc-foot-line {
+  stroke: rgb(var(--tone));
+  stroke-width: 0.9;
+}
+
+/* The deck in five parts at the top of the article: each small card jumps to its part */
+.tc-index {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 22px 0 10px;
+}
+
+.tc-index a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.tc-index .tc-mini {
+  width: min(84px, 100%);
+  transition: transform 0.3s ease, box-shadow 0.3s;
+}
+
+.tc-index a:hover,
+.tc-index a:focus-visible {
+  color: var(--gold-light);
+}
+
+.tc-index a:hover .tc-mini,
+.tc-index a:focus-visible .tc-mini {
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px rgb(var(--tone) / 0.6), 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.tc-hint {
+  margin: 6px 0 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--lilac);
+}
+
+.tc-suit-name {
+  margin: 34px 0 4px;
+  font-family: "Cinzel", serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  color: var(--gold);
+}
+
+/* The cards of each part, two to a row: the card beside its upright and reversed meanings */
+.tc-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.tc-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid rgba(214, 179, 106, 0.22);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 18% 40%, rgb(var(--tone) / 0.1), rgba(10, 3, 16, 0.35) 70%);
+  scroll-margin-top: 16px;
+}
+
+.tc-text {
+  min-width: 0;
+}
+
+.tc-name {
+  margin: 2px 0 8px;
+  font-family: "Cinzel", serif;
+  font-size: 0.98rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  color: var(--gold-light);
+}
+
+.tc-roman {
+  margin-right: 4px;
+  color: rgb(var(--tone));
+}
+
+.prose .tc-meaning {
+  margin: 0;
+  padding: 2px 0 2px 9px;
+  border-left: 2px solid transparent;
+  font-size: 0.95em;
+  line-height: 1.35;
+  transition: opacity 0.4s, border-color 0.4s, color 0.4s;
+}
+
+.prose .tc-meaning + .tc-meaning {
+  margin-top: 6px;
+}
+
+.tc-meaning strong {
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* Upright is lit until the card is turned; then reversed takes the light */
+.tc-up {
+  border-color: rgb(var(--tone) / 0.8);
+}
+
+.tc-entry.is-reversed .tc-card {
+  transform: rotate(180deg);
+}
+
+.tc-entry.is-reversed .tc-up {
+  border-color: transparent;
+  opacity: 0.45;
+}
+
+.tc-entry.is-reversed .tc-rev {
+  border-color: rgb(var(--tone) / 0.8);
+  color: var(--gold-light);
+}
+
+@media (max-width: 680px) {
+  .tc-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .tc-index {
+    gap: 6px;
+  }
+
+  .tc-index a {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  .tc-card {
+    width: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-card,
+  .tc-index .tc-mini,
+  .prose .tc-meaning {
+    transition: none;
+  }
+}
